@@ -125,8 +125,9 @@ def post(url, data):
 
 
 def yt_access_token(refresh):
-    r = post('https://oauth2.googleapis.com/token', {'client_id': os.environ.get('YT_CLIENT_ID', ''),
-             'client_secret': os.environ.get('YT_CLIENT_SECRET', ''), 'refresh_token': refresh, 'grant_type': 'refresh_token'})
+    clean = lambda x: ''.join((x or '').split()).strip('"\'')   # remove spaces / new lines / quotes from pasted secrets
+    r = post('https://oauth2.googleapis.com/token', {'client_id': clean(os.environ.get('YT_CLIENT_ID')),
+             'client_secret': clean(os.environ.get('YT_CLIENT_SECRET')), 'refresh_token': clean(refresh), 'grant_type': 'refresh_token'})
     return r['access_token']
 
 
