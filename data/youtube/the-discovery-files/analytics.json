@@ -1,0 +1,1387 @@
+{
+"updated": "2026-12-08",
+"videos": [
+{
+"video": "oXO2UO4LJUo",
+"views": 175,
+"engagedViews": 95,
+"estimatedMinutesWatched": 66,
+"averageViewDuration": 39,
+"averageViewPercentage": 40,
+"subscribersGained": 0,
+"shares": 0
+}
+],
+"traffic": [
+{
+"insightTrafficSourceType": "SHORTS",
+"views": 169,
+"estimatedMinutesWatched": 61
+},
+{
+"insightTrafficSourceType": "YT_SEARCH",
+"views": 6,
+"estimatedMinutesWatched": 4
+},
+{
+"insightTrafficSourceType": "NO_LINK_OTHER",
+"views": 0,
+"estimatedMinutesWatched": 0
+}
+],
+"search_terms": [
+{
+"insightTrafficSourceDetail": "discovery science",
+"views": 1
+},
+{
+"insightTrafficSourceDetail": "mitti de baway drama 23 episode",
+"views": 1
+}
+],
+"age_gender": [
+{
+"ageGroup": "age35-44",
+"gender": "female",
+"viewerPercentage": 54.3
+},
+{
+"ageGroup": "age35-44",
+"gender": "male",
+"viewerPercentage": 45.7
+}
+],
+"countries": [
+{
+"country": "PK",
+"views": 134
+},
+{
+"country": "IN",
+"views": 31
+}
+],
+"devices": [
+{
+"deviceType": "DESKTOP",
+"views": 1
+},
+{
+"deviceType": "TV",
+"views": 6
+},
+{
+"deviceType": "MOBILE",
+"views": 165
+},
+{
+"deviceType": "TABLET",
+"views": 3
+}
+],
+"subscribed": [
+{
+"subscribedStatus": "UNSUBSCRIBED",
+"views": 175,
+"averageViewPercentage": 40
+}
+],
+"daily": [
+{
+"day": "2026-09-09",
+"views": 0,
+"engagedViews": 0,
+"estimatedMinutesWatched": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0,
+"subscribersLost": 0
+},
+{
+"day": "2026-09-10",
+"views": 0,
+"engagedViews": 0,
+"estimatedMinutesWatched": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0,
+"subscribersLost": 0
+},
+{
+"day": "2026-09-11",
+"views": 0,
+"engagedViews": 0,
+"estimatedMinutesWatched": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0,
+"subscribersLost": 0
+},
+{
+"day": "2026-09-12",
+"views": 0,
+"engagedViews": 0,
+"estimatedMinutesWatched": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0,
+"subscribersLost": 0
+},
+{
+"day": "2026-09-13",
+"views": 0,
+"engagedViews": 0,
+"estimatedMinutesWatched": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0,
+"subscribersLost": 0
+},
+{
+"day": "2026-09-14",
+"views": 0,
+"engagedViews": 0,
+"estimatedMinutesWatched": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0,
+"subscribersLost": 0
+},
+{
+"day": "2026-09-15",
+"views": 0,
+"engagedViews": 0,
+"estimatedMinutesWatched": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0,
+"subscribersLost": 0
+},
+{
+"day": "2026-09-16",
+"views": 0,
+"engagedViews": 0,
+"estimatedMinutesWatched": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0,
+"subscribersLost": 0
+},
+{
+"day": "2026-09-17",
+"views": 0,
+"engagedViews": 0,
+"estimatedMinutesWatched": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0,
+"subscribersLost": 0
+},
+{
+"day": "2026-09-18",
+"views": 0,
+"engagedViews": 0,
+"estimatedMinutesWatched": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0,
+"subscribersLost": 0
+},
+{
+"day": "2026-09-19",
+"views": 0,
+"engagedViews": 0,
+"estimatedMinutesWatched": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0,
+"subscribersLost": 0
+},
+{
+"day": "2026-09-20",
+"views": 0,
+"engagedViews": 0,
+"estimatedMinutesWatched": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0,
+"subscribersLost": 0
+},
+{
+"day": "2026-09-21",
+"views": 0,
+"engagedViews": 0,
+"estimatedMinutesWatched": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0,
+"subscribersLost": 0
+},
+{
+"day": "2026-09-22",
+"views": 0,
+"engagedViews": 0,
+"estimatedMinutesWatched": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0,
+"subscribersLost": 0
+},
+{
+"day": "2026-09-23",
+"views": 0,
+"engagedViews": 0,
+"estimatedMinutesWatched": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0,
+"subscribersLost": 0
+},
+{
+"day": "2026-09-24",
+"views": 0,
+"engagedViews": 0,
+"estimatedMinutesWatched": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0,
+"subscribersLost": 0
+},
+{
+"day": "2026-09-25",
+"views": 0,
+"engagedViews": 0,
+"estimatedMinutesWatched": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0,
+"subscribersLost": 0
+},
+{
+"day": "2026-09-26",
+"views": 0,
+"engagedViews": 0,
+"estimatedMinutesWatched": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0,
+"subscribersLost": 0
+},
+{
+"day": "2026-09-27",
+"views": 0,
+"engagedViews": 0,
+"estimatedMinutesWatched": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0,
+"subscribersLost": 0
+},
+{
+"day": "2026-09-28",
+"views": 0,
+"engagedViews": 0,
+"estimatedMinutesWatched": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0,
+"subscribersLost": 0
+},
+{
+"day": "2026-09-29",
+"views": 0,
+"engagedViews": 0,
+"estimatedMinutesWatched": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0,
+"subscribersLost": 0
+},
+{
+"day": "2026-09-30",
+"views": 0,
+"engagedViews": 0,
+"estimatedMinutesWatched": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0,
+"subscribersLost": 0
+},
+{
+"day": "2026-10-01",
+"views": 0,
+"engagedViews": 0,
+"estimatedMinutesWatched": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0,
+"subscribersLost": 0
+},
+{
+"day": "2026-10-02",
+"views": 0,
+"engagedViews": 0,
+"estimatedMinutesWatched": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0,
+"subscribersLost": 0
+},
+{
+"day": "2026-10-03",
+"views": 0,
+"engagedViews": 0,
+"estimatedMinutesWatched": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0,
+"subscribersLost": 0
+},
+{
+"day": "2026-10-04",
+"views": 0,
+"engagedViews": 0,
+"estimatedMinutesWatched": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0,
+"subscribersLost": 0
+},
+{
+"day": "2026-10-05",
+"views": 0,
+"engagedViews": 0,
+"estimatedMinutesWatched": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0,
+"subscribersLost": 0
+},
+{
+"day": "2026-10-06",
+"views": 0,
+"engagedViews": 0,
+"estimatedMinutesWatched": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0,
+"subscribersLost": 0
+},
+{
+"day": "2026-10-07",
+"views": 0,
+"engagedViews": 0,
+"estimatedMinutesWatched": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0,
+"subscribersLost": 0
+},
+{
+"day": "2026-10-08",
+"views": 0,
+"engagedViews": 0,
+"estimatedMinutesWatched": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0,
+"subscribersLost": 0
+},
+{
+"day": "2026-10-09",
+"views": 0,
+"engagedViews": 0,
+"estimatedMinutesWatched": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0,
+"subscribersLost": 0
+},
+{
+"day": "2026-10-10",
+"views": 0,
+"engagedViews": 0,
+"estimatedMinutesWatched": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0,
+"subscribersLost": 0
+},
+{
+"day": "2026-10-11",
+"views": 0,
+"engagedViews": 0,
+"estimatedMinutesWatched": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0,
+"subscribersLost": 0
+},
+{
+"day": "2026-10-12",
+"views": 0,
+"engagedViews": 0,
+"estimatedMinutesWatched": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0,
+"subscribersLost": 0
+},
+{
+"day": "2026-10-13",
+"views": 0,
+"engagedViews": 0,
+"estimatedMinutesWatched": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0,
+"subscribersLost": 0
+},
+{
+"day": "2026-10-14",
+"views": 0,
+"engagedViews": 0,
+"estimatedMinutesWatched": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0,
+"subscribersLost": 0
+},
+{
+"day": "2026-10-15",
+"views": 0,
+"engagedViews": 0,
+"estimatedMinutesWatched": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0,
+"subscribersLost": 0
+},
+{
+"day": "2026-10-16",
+"views": 0,
+"engagedViews": 0,
+"estimatedMinutesWatched": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0,
+"subscribersLost": 0
+},
+{
+"day": "2026-10-17",
+"views": 0,
+"engagedViews": 0,
+"estimatedMinutesWatched": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0,
+"subscribersLost": 0
+},
+{
+"day": "2026-10-18",
+"views": 0,
+"engagedViews": 0,
+"estimatedMinutesWatched": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0,
+"subscribersLost": 0
+},
+{
+"day": "2026-10-19",
+"views": 0,
+"engagedViews": 0,
+"estimatedMinutesWatched": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0,
+"subscribersLost": 0
+},
+{
+"day": "2026-10-20",
+"views": 0,
+"engagedViews": 0,
+"estimatedMinutesWatched": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0,
+"subscribersLost": 0
+},
+{
+"day": "2026-10-21",
+"views": 0,
+"engagedViews": 0,
+"estimatedMinutesWatched": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0,
+"subscribersLost": 0
+},
+{
+"day": "2026-10-22",
+"views": 0,
+"engagedViews": 0,
+"estimatedMinutesWatched": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0,
+"subscribersLost": 0
+},
+{
+"day": "2026-10-23",
+"views": 0,
+"engagedViews": 0,
+"estimatedMinutesWatched": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0,
+"subscribersLost": 0
+},
+{
+"day": "2026-10-24",
+"views": 0,
+"engagedViews": 0,
+"estimatedMinutesWatched": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0,
+"subscribersLost": 0
+},
+{
+"day": "2026-10-25",
+"views": 0,
+"engagedViews": 0,
+"estimatedMinutesWatched": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0,
+"subscribersLost": 0
+},
+{
+"day": "2026-10-26",
+"views": 0,
+"engagedViews": 0,
+"estimatedMinutesWatched": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0,
+"subscribersLost": 0
+},
+{
+"day": "2026-10-27",
+"views": 0,
+"engagedViews": 0,
+"estimatedMinutesWatched": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0,
+"subscribersLost": 0
+},
+{
+"day": "2026-10-28",
+"views": 0,
+"engagedViews": 0,
+"estimatedMinutesWatched": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0,
+"subscribersLost": 0
+},
+{
+"day": "2026-10-29",
+"views": 0,
+"engagedViews": 0,
+"estimatedMinutesWatched": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0,
+"subscribersLost": 0
+},
+{
+"day": "2026-10-30",
+"views": 0,
+"engagedViews": 0,
+"estimatedMinutesWatched": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0,
+"subscribersLost": 0
+},
+{
+"day": "2026-10-31",
+"views": 0,
+"engagedViews": 0,
+"estimatedMinutesWatched": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0,
+"subscribersLost": 0
+},
+{
+"day": "2026-11-01",
+"views": 0,
+"engagedViews": 0,
+"estimatedMinutesWatched": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0,
+"subscribersLost": 0
+},
+{
+"day": "2026-11-02",
+"views": 0,
+"engagedViews": 0,
+"estimatedMinutesWatched": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0,
+"subscribersLost": 0
+},
+{
+"day": "2026-11-03",
+"views": 0,
+"engagedViews": 0,
+"estimatedMinutesWatched": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0,
+"subscribersLost": 0
+},
+{
+"day": "2026-11-04",
+"views": 0,
+"engagedViews": 0,
+"estimatedMinutesWatched": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0,
+"subscribersLost": 0
+},
+{
+"day": "2026-11-05",
+"views": 0,
+"engagedViews": 0,
+"estimatedMinutesWatched": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0,
+"subscribersLost": 0
+},
+{
+"day": "2026-11-06",
+"views": 0,
+"engagedViews": 0,
+"estimatedMinutesWatched": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0,
+"subscribersLost": 0
+},
+{
+"day": "2026-11-07",
+"views": 0,
+"engagedViews": 0,
+"estimatedMinutesWatched": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0,
+"subscribersLost": 0
+},
+{
+"day": "2026-11-08",
+"views": 0,
+"engagedViews": 0,
+"estimatedMinutesWatched": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0,
+"subscribersLost": 0
+},
+{
+"day": "2026-11-09",
+"views": 0,
+"engagedViews": 0,
+"estimatedMinutesWatched": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0,
+"subscribersLost": 0
+},
+{
+"day": "2026-11-10",
+"views": 0,
+"engagedViews": 0,
+"estimatedMinutesWatched": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0,
+"subscribersLost": 0
+},
+{
+"day": "2026-11-11",
+"views": 0,
+"engagedViews": 0,
+"estimatedMinutesWatched": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0,
+"subscribersLost": 0
+},
+{
+"day": "2026-11-12",
+"views": 0,
+"engagedViews": 0,
+"estimatedMinutesWatched": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0,
+"subscribersLost": 0
+},
+{
+"day": "2026-11-13",
+"views": 0,
+"engagedViews": 0,
+"estimatedMinutesWatched": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0,
+"subscribersLost": 0
+},
+{
+"day": "2026-11-14",
+"views": 0,
+"engagedViews": 0,
+"estimatedMinutesWatched": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0,
+"subscribersLost": 0
+},
+{
+"day": "2026-11-15",
+"views": 0,
+"engagedViews": 0,
+"estimatedMinutesWatched": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0,
+"subscribersLost": 0
+},
+{
+"day": "2026-11-16",
+"views": 0,
+"engagedViews": 0,
+"estimatedMinutesWatched": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0,
+"subscribersLost": 0
+},
+{
+"day": "2026-11-17",
+"views": 0,
+"engagedViews": 0,
+"estimatedMinutesWatched": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0,
+"subscribersLost": 0
+},
+{
+"day": "2026-11-18",
+"views": 0,
+"engagedViews": 0,
+"estimatedMinutesWatched": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0,
+"subscribersLost": 0
+},
+{
+"day": "2026-11-19",
+"views": 0,
+"engagedViews": 0,
+"estimatedMinutesWatched": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0,
+"subscribersLost": 0
+},
+{
+"day": "2026-11-20",
+"views": 0,
+"engagedViews": 0,
+"estimatedMinutesWatched": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0,
+"subscribersLost": 0
+},
+{
+"day": "2026-11-21",
+"views": 0,
+"engagedViews": 0,
+"estimatedMinutesWatched": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0,
+"subscribersLost": 0
+},
+{
+"day": "2026-11-22",
+"views": 0,
+"engagedViews": 0,
+"estimatedMinutesWatched": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0,
+"subscribersLost": 0
+},
+{
+"day": "2026-11-23",
+"views": 0,
+"engagedViews": 0,
+"estimatedMinutesWatched": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0,
+"subscribersLost": 0
+},
+{
+"day": "2026-11-24",
+"views": 0,
+"engagedViews": 0,
+"estimatedMinutesWatched": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0,
+"subscribersLost": 0
+},
+{
+"day": "2026-11-25",
+"views": 0,
+"engagedViews": 0,
+"estimatedMinutesWatched": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0,
+"subscribersLost": 0
+},
+{
+"day": "2026-11-26",
+"views": 0,
+"engagedViews": 0,
+"estimatedMinutesWatched": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0,
+"subscribersLost": 0
+},
+{
+"day": "2026-11-27",
+"views": 0,
+"engagedViews": 0,
+"estimatedMinutesWatched": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0,
+"subscribersLost": 0
+},
+{
+"day": "2026-11-28",
+"views": 0,
+"engagedViews": 0,
+"estimatedMinutesWatched": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0,
+"subscribersLost": 0
+},
+{
+"day": "2026-11-29",
+"views": 0,
+"engagedViews": 0,
+"estimatedMinutesWatched": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0,
+"subscribersLost": 0
+},
+{
+"day": "2026-11-30",
+"views": 0,
+"engagedViews": 0,
+"estimatedMinutesWatched": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0,
+"subscribersLost": 0
+},
+{
+"day": "2026-12-01",
+"views": 0,
+"engagedViews": 0,
+"estimatedMinutesWatched": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0,
+"subscribersLost": 0
+},
+{
+"day": "2026-12-02",
+"views": 0,
+"engagedViews": 0,
+"estimatedMinutesWatched": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0,
+"subscribersLost": 0
+},
+{
+"day": "2026-12-03",
+"views": 0,
+"engagedViews": 0,
+"estimatedMinutesWatched": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0,
+"subscribersLost": 0
+},
+{
+"day": "2026-12-04",
+"views": 0,
+"engagedViews": 0,
+"estimatedMinutesWatched": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0,
+"subscribersLost": 0
+},
+{
+"day": "2026-12-05",
+"views": 175,
+"engagedViews": 95,
+"estimatedMinutesWatched": 66,
+"averageViewPercentage": 40,
+"subscribersGained": 0,
+"subscribersLost": 0
+}
+],
+"retention": {
+"oXO2UO4LJUo": [
+[
+0.01,
+1.021,
+0.31
+],
+[
+0.02,
+1.021,
+0.241
+],
+[
+0.03,
+1.032,
+0.191
+],
+[
+0.04,
+1.032,
+0.169
+],
+[
+0.05,
+1.021,
+0.157
+],
+[
+0.06,
+0.99,
+0.147
+],
+[
+0.07,
+0.968,
+0.137
+],
+[
+0.08,
+0.884,
+0.129
+],
+[
+0.09,
+0.874,
+0.123
+],
+[
+0.1,
+0.81,
+0.119
+],
+[
+0.11,
+0.695,
+0.116
+],
+[
+0.12,
+0.684,
+0.112
+],
+[
+0.13,
+0.653,
+0.105
+],
+[
+0.14,
+0.621,
+0.095
+],
+[
+0.15,
+0.59,
+0.088
+],
+[
+0.16,
+0.526,
+0.086
+],
+[
+0.17,
+0.505,
+0.084
+],
+[
+0.18,
+0.484,
+0.08
+],
+[
+0.19,
+0.474,
+0.073
+],
+[
+0.2,
+0.453,
+0.07
+],
+[
+0.21,
+0.453,
+0.073
+],
+[
+0.22,
+0.453,
+0.078
+],
+[
+0.23,
+0.453,
+0.085
+],
+[
+0.24,
+0.453,
+0.093
+],
+[
+0.25,
+0.453,
+0.103
+],
+[
+0.26,
+0.453,
+0.113
+],
+[
+0.27,
+0.442,
+0.124
+],
+[
+0.28,
+0.432,
+0.137
+],
+[
+0.29,
+0.432,
+0.151
+],
+[
+0.3,
+0.432,
+0.162
+],
+[
+0.31,
+0.432,
+0.169
+],
+[
+0.32,
+0.432,
+0.173
+],
+[
+0.33,
+0.41,
+0.175
+],
+[
+0.34,
+0.4,
+0.175
+],
+[
+0.35,
+0.4,
+0.176
+],
+[
+0.36,
+0.4,
+0.182
+],
+[
+0.37,
+0.4,
+0.193
+],
+[
+0.38,
+0.4,
+0.201
+],
+[
+0.39,
+0.4,
+0.206
+],
+[
+0.4,
+0.4,
+0.214
+],
+[
+0.41,
+0.4,
+0.226
+],
+[
+0.42,
+0.39,
+0.237
+],
+[
+0.43,
+0.379,
+0.248
+],
+[
+0.44,
+0.358,
+0.262
+],
+[
+0.45,
+0.347,
+0.283
+],
+[
+0.46,
+0.337,
+0.308
+],
+[
+0.47,
+0.337,
+0.334
+],
+[
+0.48,
+0.337,
+0.36
+],
+[
+0.49,
+0.347,
+0.386
+],
+[
+0.5,
+0.347,
+0.407
+],
+[
+0.51,
+0.347,
+0.423
+],
+[
+0.52,
+0.326,
+0.434
+],
+[
+0.53,
+0.326,
+0.442
+],
+[
+0.54,
+0.326,
+0.449
+],
+[
+0.55,
+0.326,
+0.454
+],
+[
+0.56,
+0.326,
+0.46
+],
+[
+0.57,
+0.326,
+0.469
+],
+[
+0.58,
+0.326,
+0.479
+],
+[
+0.59,
+0.326,
+0.489
+],
+[
+0.6,
+0.326,
+0.498
+],
+[
+0.61,
+0.326,
+0.505
+],
+[
+0.62,
+0.326,
+0.508
+],
+[
+0.63,
+0.316,
+0.5
+],
+[
+0.64,
+0.316,
+0.486
+],
+[
+0.65,
+0.316,
+0.475
+],
+[
+0.66,
+0.316,
+0.472
+],
+[
+0.67,
+0.316,
+0.469
+],
+[
+0.68,
+0.316,
+0.464
+],
+[
+0.69,
+0.316,
+0.457
+],
+[
+0.7,
+0.316,
+0.446
+],
+[
+0.71,
+0.316,
+0.432
+],
+[
+0.72,
+0.316,
+0.413
+],
+[
+0.73,
+0.316,
+0.388
+],
+[
+0.74,
+0.316,
+0.359
+],
+[
+0.75,
+0.316,
+0.324
+],
+[
+0.76,
+0.316,
+0.286
+],
+[
+0.77,
+0.316,
+0.248
+],
+[
+0.78,
+0.316,
+0.211
+],
+[
+0.79,
+0.316,
+0.177
+],
+[
+0.8,
+0.316,
+0.149
+],
+[
+0.81,
+0.316,
+0.127
+],
+[
+0.82,
+0.316,
+0.11
+],
+[
+0.83,
+0.316,
+0.097
+],
+[
+0.84,
+0.305,
+0.088
+],
+[
+0.85,
+0.295,
+0.081
+],
+[
+0.86,
+0.295,
+0.077
+],
+[
+0.87,
+0.263,
+0.075
+],
+[
+0.88,
+0.221,
+0.074
+],
+[
+0.89,
+0.2,
+0.074
+],
+[
+0.9,
+0.179,
+0.074
+],
+[
+0.91,
+0.168,
+0.074
+],
+[
+0.92,
+0.168,
+0.075
+],
+[
+0.93,
+0.147,
+0.076
+],
+[
+0.94,
+0.147,
+0.079
+],
+[
+0.95,
+0.137,
+0.085
+],
+[
+0.96,
+0.137,
+0.091
+],
+[
+0.97,
+0.126,
+0.095
+],
+[
+0.98,
+0.095,
+0.099
+],
+[
+0.99,
+0.095,
+0.102
+],
+[
+1,
+0.074,
+0.103
+]
+]
+}
+}

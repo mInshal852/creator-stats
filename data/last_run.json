@@ -2,7 +2,6 @@
  "date": "2026-12-08",
  "accounts_ok": 1,
  "warnings": [
-  "YouTube Analytics The Discovery Files: HTTP 400: {\n  \"error\": \"invalid_grant\",\n  \"error_description\": \"Bad Request\"\n}",
   "Instagram thed.iscoveryfiles: IG_TOKEN_1 secret is missing"
  ]
 }
