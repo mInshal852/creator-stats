@@ -1,8 +1,7 @@
 {
  "date": "2026-12-08",
- "accounts_ok": 0,
+ "accounts_ok": 1,
  "warnings": [
-  "YouTube The Discovery Files: YOUTUBE_API_KEY secret is missing",
   "Instagram thed.iscoveryfiles: IG_TOKEN_1 secret is missing"
  ]
 }
