@@ -74,6 +74,19 @@ tr.row{cursor:pointer}tr.row:hover td{background:var(--panel2)}
 .empty{text-align:center;padding:50px 20px;color:var(--muted)}
 .acctable td:first-child{font-weight:600}
 .warnbar{background:color-mix(in srgb,var(--bad) 15%,var(--panel));border:1px solid var(--bad);border-radius:12px;padding:10px 14px;margin-bottom:12px;font-size:14px}
+.btn.ai{background:linear-gradient(135deg,#ffb020,#ff6a3d);color:#1a1200;border:0;font-weight:800}
+.aiopts{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:14px 0}
+.aiopt{display:flex;flex-direction:column;gap:4px;text-align:left;background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:14px;cursor:pointer;color:var(--text);font:inherit}
+.aiopt:hover{border-color:var(--accent)}.aiopt b{font-size:16px}.aiopt span{font-size:12.5px;color:var(--muted)}
+.aiopt.main{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--panel2))}
+textarea.aiprompt{width:100%;height:140px;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px;font:12px/1.4 ui-monospace,monospace}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--good);color:#04210f;font-weight:700;padding:10px 16px;border-radius:12px;display:none;z-index:20}
+.bars{display:flex;flex-direction:column;gap:8px}
+.barrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center;font-size:13px;cursor:pointer}
+.barrow .bt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.barrow .bn{font-weight:700}
+.barrow .track{grid-column:1/3;height:9px;border-radius:9px;background:var(--panel2);overflow:hidden}
+.barrow .fill{height:100%;border-radius:9px;background:linear-gradient(90deg,var(--accent),#ff6a3d)}
 .help{font-size:13px;color:var(--muted);margin-top:24px;text-align:center}
 </style>
 </head>
@@ -86,6 +99,7 @@ tr.row{cursor:pointer}tr.row:hover td{background:var(--panel2)}
     <div class="range" id="range">
       <button data-d="7">7 days</button><button data-d="30" class="on">30 days</button><button data-d="90">90 days</button><button data-d="0">All</button>
     </div>
+    <button class="btn ai" id="aiBtn">✨ Analyze with AI</button>
     <button class="btn" id="theme" title="Light / dark">🌙 / ☀️</button>
   </header>
   <div id="warn"></div>
@@ -95,6 +109,7 @@ tr.row{cursor:pointer}tr.row:hover td{background:var(--panel2)}
 </div>
 
 <div class="modal" id="modal"><div class="card" id="mcard"></div></div>
+<div class="toast" id="toast"></div>
 
 <script>
 const $ = s => document.querySelector(s);
@@ -117,6 +132,7 @@ function cut(dates, ...arrs) {           // keep only the chosen time range
   const i = Math.max(0, dates.findIndex(d => d >= from));
   return [dates.slice(i), ...arrs.map(a => (a || []).slice(i))];
 }
+const diffsSigned = a => a.map((v, i) => i && v != null && a[i-1] != null ? v - a[i-1] : null);
 const diffs = a => a.map((v, i) => i && v != null && a[i-1] != null ? Math.max(0, v - a[i-1]) : null);
 const pIcon = p => p === 'instagram' ? '<span class="pdot ig"></span>' : '<span class="pdot yt"></span>';
 const unit = a => a.platform === 'instagram' ? 'Followers' : 'Subscribers';
@@ -150,8 +166,8 @@ function lineChart(el, labels, sets, opt = {}) {      // tiny dependency-free SV
     labels.forEach((d, i) => { if (i % step === 0 || i === n - 1) g += `<text x="${X(i)}" y="${H - 6}" fill="${tc}" font-size="11" text-anchor="middle">${new Date(d + 'T00:00').toLocaleDateString(undefined, { day: 'numeric', month: 'short' })}</text>`; });
     sets.forEach(s => {
       const c = s.borderColor || s.backgroundColor;
-      if (opt.type === 'bar') { const bw = Math.max(2, Math.min(22, (W - L - R) / n * .6));
-        s.data.forEach((v, i) => { if (v == null) return; const y = Y(v); g += `<rect x="${X(i) - bw / 2}" y="${y}" width="${bw}" height="${Math.max(0, Y(lo) - y)}" rx="3" fill="${c}"/>`; });
+      if (opt.type === 'bar') { const m = sets.length, si = sets.indexOf(s), bw = Math.max(2, Math.min(22, (W - L - R) / n * .6 / m));
+        s.data.forEach((v, i) => { if (v == null) return; const y = Y(v); g += `<rect x="${X(i) - bw * m / 2 + si * bw}" y="${y}" width="${bw}" height="${Math.max(0, Y(lo) - y)}" rx="3" fill="${c}"/>`; });
       } else {
         const pts = s.data.map((v, i) => v == null ? null : [X(i), Y(v)]); let dline = '', started = false;
         pts.forEach(p => { if (!p) { started = s.spanGaps ? started : false; return; } dline += (started ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1); started = true; });
@@ -162,7 +178,7 @@ function lineChart(el, labels, sets, opt = {}) {      // tiny dependency-free SV
       } });
     g += `<line class="hl" x1="0" x2="0" y1="${T}" y2="${H - B}" stroke="${tc}" stroke-width="1" opacity="0"/>`;
     box.insertAdjacentHTML('beforeend', `<svg viewBox="0 0 ${W} ${H}">${g}</svg><div class="ctip"></div>`);
-    if (sets.length > 1) box.insertAdjacentHTML('afterbegin', `<div class="legend">${sets.map(s => `<span><i style="background:${s.borderColor}"></i>${esc(s.label)}</span>`).join('')}</div>`);
+    if (sets.length > 1) box.insertAdjacentHTML('afterbegin', `<div class="legend">${sets.map(s => `<span><i style="background:${s.borderColor || s.backgroundColor}"></i>${esc(s.label)}</span>`).join('')}</div>`);
     const svg = box.querySelector('svg'), tip = box.querySelector('.ctip'), hl = svg.querySelector('.hl');
     const move = e => { const r = svg.getBoundingClientRect(), x = (e.touches ? e.touches[0].clientX : e.clientX) - r.left;
       const i = Math.max(0, Math.min(n - 1, Math.round((x * W / r.width - L) / ((W - L - R) / Math.max(n - 1, 1)))));
@@ -194,6 +210,10 @@ function renderAll() {
       <td class="${(a.deltas.d7 || 0) > 0 ? 'gain' : ''}">${sgn(a.deltas.d7) || '–'}</td><td>${sgn(a.view_deltas.d7) || '–'}</td></tr>`).join('')}
     </tbody></table></div></div>
   </div>
+  <div class="grid two">
+    <div class="card"><p class="ct">New followers / subscribers per day</p><div class="chartbox"><canvas id="c3"></canvas></div></div>
+    <div class="card"><p class="ct">Views gained per day <small>all accounts</small></p><div class="chartbox"><canvas id="c4"></canvas></div></div>
+  </div>
   <div class="card" style="margin-top:14px"><p class="ct">💡 Tips for every account</p><div class="tips">
     ${A.map(a => a.tips.slice(0, 3).map(t => tipHTML(t, a.name)).join('')).join('')}</div></div>`;
   document.querySelectorAll('.acctable tr.row').forEach(r => r.onclick = () => { sel = r.dataset.k; render(); });
@@ -201,6 +221,10 @@ function renderAll() {
   const [dd] = cut(allDates);
   lineChart($('#c1'), dd, A.map((a, i) => ({ label: a.name, data: dd.map(d => { const j = a.series.dates.indexOf(d); return j < 0 ? null : a.series.followers[j]; }),
     borderColor: colors[i % colors.length], backgroundColor: colors[i % colors.length], spanGaps: true })));
+  const per = k => A.map(a => dd.map(d => { const j = a.series.dates.indexOf(d); return j < 0 ? null : a.series[k][j]; }));
+  lineChart($('#c3'), dd, per('followers').map((s, i) => ({ label: A[i].name, data: diffsSigned(s), backgroundColor: colors[i % colors.length] })), { type: 'bar', zero: true });
+  const vt = per('views'); const sumv = dd.map((_, j) => { let t = 0, ok = false; vt.forEach(s => { const g = j && s[j] != null && s[j - 1] != null ? s[j] - s[j - 1] : null; if (g != null) { t += Math.max(0, g); ok = true; } }); return ok ? t : null; });
+  lineChart($('#c4'), dd, [{ label: 'Views gained', data: sumv, backgroundColor: css('--info') }], { type: 'bar', zero: true });
 }
 
 const tipIcon = { good: '✅', warn: '⚠️', info: 'ℹ️', idea: '💡' };
@@ -231,6 +255,10 @@ function renderAcc(a) {
     <div class="card"><p class="ct">${unit(a)} over time</p><div class="chartbox"><canvas id="c1"></canvas></div></div>
     <div class="card"><p class="ct">Views gained per day</p><div class="chartbox"><canvas id="c2"></canvas></div></div>
   </div>
+  <div class="grid two">
+    <div class="card"><p class="ct">New ${unit(a).toLowerCase()} per day</p><div class="chartbox"><canvas id="c3"></canvas></div></div>
+    <div class="card"><p class="ct">Top posts by views</p><div class="bars" id="topbars"></div></div>
+  </div>
   <div class="card" style="margin-top:14px"><p class="ct">💡 What to do next</p><div class="tips">${a.tips.map(t => tipHTML(t)).join('') || '<div class="muted">Tips appear after a few days of data.</div>'}</div></div>
   <div class="card" style="margin-top:14px">
     <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><p class="ct" style="margin:0">All posts <small>${a.posts.length}</small></p><div class="spacer"></div>
@@ -238,6 +266,11 @@ function renderAcc(a) {
     <div class="tablewrap"><table id="pt"></table></div></div>`;
   lineChart($('#c1'), d, [{ label: unit(a), data: f, borderColor: css('--accent'), fill: true }]);
   lineChart($('#c2'), d, [{ label: 'Views gained', data: gained, backgroundColor: css('--info'), borderRadius: 4 }], { type: 'bar', zero: true });
+  lineChart($('#c3'), d, [{ label: 'New ' + unit(a).toLowerCase(), data: diffsSigned(f), backgroundColor: css('--good') }], { type: 'bar', zero: true });
+  const top = [...a.posts].sort((x, y) => y.views - x.views).slice(0, 8), mx = Math.max(1, ...top.map(p => p.views));
+  $('#topbars').innerHTML = top.map(p => `<div class="barrow" data-id="${esc(p.id)}"><span class="bt">${esc(p.title || '(no caption)')}</span><span class="bn">${fmt(p.views)}</span>
+    <div class="track"><div class="fill" style="width:${(p.views / mx * 100).toFixed(1)}%"></div></div></div>`).join('') || '<div class="muted">No posts yet.</div>';
+  $('#topbars').querySelectorAll('.barrow').forEach(r => r.onclick = () => openPost(a, a.posts.find(p => p.id === r.dataset.id)));
   $('#q').oninput = e => { query = e.target.value; table(a); };
   table(a);
 }
@@ -275,6 +308,57 @@ function openPost(a, p) {
 const closeM = () => $('#modal').classList.remove('on');
 $('#modal').onclick = e => { if (e.target.id === 'modal') closeM(); };
 document.onkeydown = e => { if (e.key === 'Escape') closeM(); };
+
+// ---------------- Analyze with AI ----------------
+const REPO = 'https://github.com/mInshal852/creator-stats/tree/main/data';
+function aiPrompt(maxPosts) {
+  const A = sel === 'all' ? D.accounts : D.accounts.filter(a => a.key === sel);
+  const L = [`You are my social media growth coach. I make 9:16 3D explainer Shorts/Reels in Hindi ("Mistakes That Changed the World" - science, medical and tech history).`,
+    `Below are my real stats (saved automatically every day). Please: 1) explain how each account is growing (followers, views, last 7 vs previous days), 2) which posts/topics/hooks work best and which flop and why, 3) the best day and time to post (Pakistan time), 4) any account or post where reach is dropping, 5) give me 5 clear actions for the next 7 days. Use simple English and only these numbers.`,
+    `Full day-by-day history (CSV files): ${REPO}`, ''];
+  A.forEach(a => {
+    const s = a.series, n = s.dates.length, k0 = Math.max(0, n - 30);
+    L.push(`### ${a.platform === 'instagram' ? 'Instagram' : 'YouTube'}: ${a.name} (${a.handle || ''})`);
+    L.push(`${unit(a)} now: ${a.latest.followers ?? '?'} | change 1d/7d/30d: ${a.deltas.d1 ?? '?'}/${a.deltas.d7 ?? '?'}/${a.deltas.d30 ?? '?'} | total views: ${a.latest.views ?? '?'} | posts: ${a.latest.posts}`);
+    L.push(`Daily ${unit(a).toLowerCase()} (date=value): ` + s.dates.slice(k0).map((d, i) => `${d.slice(5)}=${s.followers[k0 + i] ?? '?'}`).join(', '));
+    L.push(`Daily total views: ` + s.dates.slice(k0).map((d, i) => `${d.slice(5)}=${s.views[k0 + i] ?? '?'}`).join(', '));
+    const ig = a.platform === 'instagram';
+    L.push(`Posts (newest first) - published | title | views | +7d | likes | comments` + (ig ? ' | reach | saves | shares | avg watch s' : ''));
+    a.posts.slice(0, maxPosts).forEach(p => L.push(`- ${(p.published || '').slice(0, 16).replace('T', ' ')} | ${(p.title || '').replace(/\s+/g, ' ').slice(0, 70)} | ${p.views} | ${p.gain7 ?? '?'} | ${p.likes ?? '?'} | ${p.comments ?? '?'}`
+      + (ig ? ` | ${p.reach ?? '?'} | ${p.saves ?? '?'} | ${p.shares ?? '?'} | ${p.avg_watch_s ?? '?'}` : '')));
+    L.push('');
+  });
+  return L.join('\n');
+}
+function toast(t) { const e = $('#toast'); e.textContent = t; e.style.display = 'block'; setTimeout(() => e.style.display = 'none', 2600); }
+async function copyText(t) { try { await navigator.clipboard.writeText(t); return true; } catch (e) { const ta = $('#aiTA'); if (ta) { ta.select(); try { return document.execCommand('copy'); } catch (x) {} } return false; } }
+function openAI() {
+  const who = sel === 'all' ? 'all accounts' : (D.accounts.find(a => a.key === sel) || {}).name;
+  const full = aiPrompt(40);
+  $('#mcard').innerHTML = `<div style="display:flex;align-items:center;gap:10px"><b style="font-size:18px">✨ Analyze with AI</b><div class="spacer"></div><button class="btn" id="mx">✕</button></div>
+    <div class="muted" style="font-size:13.5px;margin-top:4px">Your stats for <b>${esc(who)}</b> are packed into a ready prompt. Pick an AI: it opens in a new tab with everything filled in. Log in there with the account you want to use.</div>
+    <div class="aiopts">
+      <button class="aiopt main" data-ai="claude"><b>Claude</b><span>Opens claude.ai with your stats - choose your Claude account there</span></button>
+      <button class="aiopt" data-ai="chatgpt"><b>ChatGPT</b><span>Opens chatgpt.com with your stats</span></button>
+      <button class="aiopt" data-ai="gemini"><b>Gemini / any AI</b><span>Copies the prompt, then opens Gemini - just paste (Ctrl+V)</span></button>
+      <button class="aiopt" data-ai="copy"><b>📋 Copy prompt</b><span>Paste it into any AI chat you like</span></button>
+    </div>
+    <details><summary class="muted" style="cursor:pointer;font-size:13px">See what will be sent</summary><textarea class="aiprompt" id="aiTA" readonly>${esc(full)}</textarea></details>`;
+  $('#modal').classList.add('on'); $('#mx').onclick = closeM;
+  $('#mcard').querySelectorAll('.aiopt').forEach(b => b.onclick = async () => {
+    const ai = b.dataset.ai; let p = full;
+    if (ai === 'claude' || ai === 'chatgpt') {                    // keep the link short enough for the browser
+      for (const n of [40, 25, 15, 8, 3]) { p = aiPrompt(n); if (encodeURIComponent(p).length < 7500) break; }
+      await copyText(full);
+      window.open((ai === 'claude' ? 'https://claude.ai/new?q=' : 'https://chatgpt.com/?q=') + encodeURIComponent(p), '_blank', 'noopener');
+      toast('Opened ' + (ai === 'claude' ? 'Claude' : 'ChatGPT') + ' - full prompt also copied');
+    } else {
+      const ok = await copyText(full); toast(ok ? 'Prompt copied - paste it into the AI' : 'Select the text below and copy it');
+      if (ai === 'gemini') window.open('https://gemini.google.com/app', '_blank', 'noopener');
+    }
+  });
+}
+$('#aiBtn').onclick = () => { if (D) openAI(); };
 
 function render() {
   charts.forEach(c => c.destroy()); charts = [];
