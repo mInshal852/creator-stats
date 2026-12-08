@@ -140,11 +140,11 @@ function lineChart(el, labels, sets, opt = {}) {      // tiny dependency-free SV
     const W = Math.max(box.clientWidth, 200), H = box.clientHeight, L = 46, R = 10, T = 10, B = 26;
     const vals = sets.flatMap(s => s.data).filter(v => v != null);
     if (!labels.length || !vals.length) { box.insertAdjacentHTML('beforeend', '<div class="empty" style="padding:80px 0">Chart fills in as days pass</div>'); return; }
-    let lo = opt.zero ? 0 : Math.min(...vals), hi = Math.max(...vals); if (hi === lo) { hi += 1; lo = Math.max(0, lo - 1); }
+    let lo = opt.zero ? 0 : Math.min(...vals), hi = Math.max(...vals); if (hi - lo < 4) { hi = Math.ceil(hi) + 2; lo = Math.max(0, Math.floor(lo) - 2); }
     const pad = (hi - lo) * .08; hi += pad; if (!opt.zero) lo = Math.max(0, lo - pad);
     const n = labels.length, X = i => L + (n === 1 ? (W - L - R) / 2 : i * (W - L - R) / (n - 1)), Y = v => T + (1 - (v - lo) / (hi - lo)) * (H - T - B);
     const gc = css('--line'), tc = css('--muted'); let g = '';
-    for (let k = 0; k <= 4; k++) { const v = lo + (hi - lo) * k / 4, y = Y(v);
+    for (let k = 0; k <= 4; k++) { const v = Math.round(lo + (hi - lo) * k / 4), y = Y(v);
       g += `<line x1="${L}" x2="${W - R}" y1="${y}" y2="${y}" stroke="${gc}" stroke-dasharray="3 4"/><text x="${L - 6}" y="${y + 4}" fill="${tc}" font-size="11" text-anchor="end">${fmt(v)}</text>`; }
     const step = Math.max(1, Math.ceil(n / 7));
     labels.forEach((d, i) => { if (i % step === 0 || i === n - 1) g += `<text x="${X(i)}" y="${H - 6}" fill="${tc}" font-size="11" text-anchor="middle">${new Date(d + 'T00:00').toLocaleDateString(undefined, { day: 'numeric', month: 'short' })}</text>`; });
@@ -179,13 +179,13 @@ const colors = ['#ffb020', '#4da3ff', '#2fbf71', '#c58cff', '#ff5c5c', '#20c5c5'
 
 function renderAll() {
   const A = D.accounts; const tf = A.reduce((s, a) => s + (a.latest.followers || 0), 0);
-  const t7 = A.reduce((s, a) => s + (a.deltas.d7 || 0), 0), vv = A.reduce((s, a) => s + (a.latest.views || 0), 0);
-  const v7 = A.reduce((s, a) => s + (a.view_deltas.d7 || 0), 0), np = A.reduce((s, a) => s + (a.latest.posts || 0), 0);
+  const has = k => A.some(a => a[k].d7 != null); const t7 = has('deltas') ? A.reduce((s, a) => s + (a.deltas.d7 || 0), 0) : null, vv = A.reduce((s, a) => s + (a.latest.views || 0), 0);
+  const v7 = has('view_deltas') ? A.reduce((s, a) => s + (a.view_deltas.d7 || 0), 0) : null, np = A.reduce((s, a) => s + (a.latest.posts || 0), 0);
   $('#main').innerHTML = `
   <div class="grid kpis">
     <div class="card kpi"><div class="lab">👥 Total audience (all accounts)</div><div class="val">${fmt(tf)}</div><div class="dl">${pill(t7, '7d')}</div></div>
     <div class="card kpi"><div class="lab">👁 Total views</div><div class="val">${fmt(vv)}</div><div class="dl">${pill(v7, '7d')}</div></div>
-    <div class="card kpi"><div class="lab">🎬 Posts tracked</div><div class="val">${fmt(np)}</div><div class="dl"><span class="pill">${A.length} accounts</span></div></div>
+    <div class="card kpi"><div class="lab">🎬 Posts tracked</div><div class="val">${fmt(np)}</div><div class="dl"><span class="pill">${A.length} account${A.length === 1 ? '' : 's'}</span></div></div>
   </div>
   <div class="grid two">
     <div class="card"><p class="ct">Audience growth <small>followers / subscribers</small></p><div class="chartbox"><canvas id="c1"></canvas></div></div>
