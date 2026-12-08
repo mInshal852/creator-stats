@@ -1,7 +1,7 @@
 {
-  "_help": "Add as many accounts as you like. YouTube: just the @handle. Instagram: one token per account, saved as a GitHub secret (IG_TOKEN_1, IG_TOKEN_2 ...).",
+  "_help": "Add as many accounts as you like. YouTube: just the @handle. Instagram: one token per account, saved as a GitHub secret (IG_TOKEN_1, IG_TOKEN_2 ...). YouTube retention/traffic/search data: one refresh token per channel (YT_REFRESH_TOKEN_1, _2 ...), see README.",
   "youtube": [
-    { "name": "The Discovery Files", "handle": "@theDiscoveryFiles-f6e" }
+    { "name": "The Discovery Files", "handle": "@theDiscoveryFiles-f6e", "analytics_secret": "YT_REFRESH_TOKEN_1" }
   ],
   "instagram": [
     { "name": "thed.iscoveryfiles", "token_secret": "IG_TOKEN_1" }

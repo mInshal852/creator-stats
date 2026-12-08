@@ -38,5 +38,33 @@ Instagram must be a **Professional** (Creator or Business) account. The Meta app
 
 Then: **Settings → Pages → Deploy from branch → `main` / `/docs`**, and **Actions → Daily stats → Run workflow** once.
 
+## YouTube Analytics setup
+Free, one time, about 5 minutes. It unlocks: % watched, retention graph per video, stayed vs swiped away,
+where viewers find you (Shorts feed, search...), what people searched, age / gender / country, subscribers vs new people.
+
+1. Open https://console.cloud.google.com/ and pick the **same project** you used for the YouTube API key.
+2. Search **"YouTube Analytics API"** → **Enable**.
+3. Left menu → **Google Auth Platform** (or "OAuth consent screen") → **Get started**.
+   App name: `Creator Stats`, support email: your email, Audience: **External**, contact email: your email → Create.
+4. **Audience** → **Test users → Add users** → add your own Gmail. Then press **Publish app** → Confirm
+   (so the login does not expire after 7 days; only you use it, Google review is not needed).
+5. **Clients → Create client** → type **Web application**, name `creator-stats`.
+   Under **Authorised redirect URIs** add: `https://developers.google.com/oauthplayground` → Create.
+   Keep the **Client ID** and **Client secret** window open.
+6. Open https://developers.google.com/oauthplayground → gear icon ⚙ (top right) → tick **Use your own OAuth credentials** →
+   paste the Client ID and Client secret.
+7. In the left box "Input your own scopes" paste:
+   `https://www.googleapis.com/auth/yt-analytics.readonly https://www.googleapis.com/auth/youtube.readonly`
+   → **Authorize APIs** → choose your Google account → **choose the YouTube channel** (The Discovery Files) →
+   if you see "Google hasn't verified this app": Advanced → Go to Creator Stats → Continue.
+8. Press **Exchange authorization code for tokens** → copy the **Refresh token**.
+9. In this repo: Settings → Secrets and variables → Actions → New repository secret, add three secrets:
+   `YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN_1` (the refresh token).
+10. Actions → Daily stats → Run workflow. The new sections appear on the dashboard in ~2 minutes.
+
+More channels: repeat step 7-8 choosing the other channel, save as `YT_REFRESH_TOKEN_2`, and put
+`"analytics_secret": "YT_REFRESH_TOKEN_2"` on that channel in `accounts.json`.
+Note: YouTube's analytics numbers are 2-3 days behind (same as YouTube Studio).
+
 ## If something breaks
 The website shows a red box with the problem. Most common: an Instagram token expired → generate a new one and paste it into the secret again.

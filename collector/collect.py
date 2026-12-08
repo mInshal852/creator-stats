@@ -107,7 +107,92 @@ def collect_youtube(acc, key):
                rows, key_fields=('date', 'video_id'))
     json.dump(meta, open(os.path.join(folder, 'meta.json'), 'w'), indent=1)
     log(f'  YouTube {name}: {st.get("subscriberCount")} subs, {len(rows)} videos')
+    return folder
 
+
+
+# ----------------------------------------------------------------------------- YouTube Analytics (owner only, free, needs OAuth)
+YTA = 'https://youtubeanalytics.googleapis.com/v2/reports'
+
+
+def post(url, data):
+    req = urllib.request.Request(url, data=urllib.parse.urlencode(data).encode(), headers={'User-Agent': UA})
+    try:
+        with urllib.request.urlopen(req, timeout=40) as r:
+            return json.loads(r.read().decode())
+    except urllib.error.HTTPError as e:
+        raise RuntimeError(f'HTTP {e.code}: {e.read().decode(errors="ignore")[:300]}')
+
+
+def yt_access_token(refresh):
+    r = post('https://oauth2.googleapis.com/token', {'client_id': os.environ.get('YT_CLIENT_ID', ''),
+             'client_secret': os.environ.get('YT_CLIENT_SECRET', ''), 'refresh_token': refresh, 'grant_type': 'refresh_token'})
+    return r['access_token']
+
+
+def yta(tok, **q):
+    q.setdefault('ids', 'channel==MINE'); q.setdefault('endDate', TODAY)
+    url = YTA + '?' + urllib.parse.urlencode(q)
+    req = urllib.request.Request(url, headers={'User-Agent': UA, 'Authorization': 'Bearer ' + tok})
+    try:
+        with urllib.request.urlopen(req, timeout=40) as r:
+            d = json.loads(r.read().decode())
+    except urllib.error.HTTPError as e:
+        raise RuntimeError(f'HTTP {e.code}: {e.read().decode(errors="ignore")[:300]}')
+    cols = [c['name'] for c in d.get('columnHeaders', [])]
+    return [dict(zip(cols, row)) for row in d.get('rows', []) or []]
+
+
+def collect_youtube_analytics(acc, folder, refresh):
+    """Retention, % viewed, traffic sources, search terms, who watches. Data from YouTube lags ~2 days."""
+    tok = yt_access_token(refresh)
+    since = '2015-01-01'; d28 = (dt.date.fromisoformat(TODAY) - dt.timedelta(days=28)).isoformat()
+    out = {'updated': TODAY}
+    def safe(name, fn):
+        try: out[name] = fn()
+        except Exception as e: WARN.append(f"YouTube Analytics {acc.get('name')}: {name}: {e}")
+    # per video, lifetime
+    safe('videos', lambda: yta(tok, startDate=since, dimensions='video', sort='-views', maxResults=200,
+         metrics='views,engagedViews,estimatedMinutesWatched,averageViewDuration,averageViewPercentage,subscribersGained,shares'))
+    # where viewers found the videos (last 28 days)
+    safe('traffic', lambda: yta(tok, startDate=d28, dimensions='insightTrafficSourceType', sort='-views', metrics='views,estimatedMinutesWatched'))
+    # what people typed in YouTube search (last 28 days)
+    safe('search_terms', lambda: yta(tok, startDate=d28, dimensions='insightTrafficSourceDetail', filters='insightTrafficSourceType==YT_SEARCH',
+         sort='-views', maxResults=25, metrics='views'))
+    # who watches
+    safe('age_gender', lambda: yta(tok, startDate=d28, dimensions='ageGroup,gender', metrics='viewerPercentage'))
+    safe('countries', lambda: yta(tok, startDate=d28, dimensions='country', sort='-views', maxResults=10, metrics='views'))
+    safe('devices', lambda: yta(tok, startDate=d28, dimensions='deviceType', metrics='views'))
+    safe('subscribed', lambda: yta(tok, startDate=d28, dimensions='subscribedStatus', metrics='views,averageViewPercentage'))
+    # daily channel numbers (last 90 days)
+    safe('daily', lambda: yta(tok, startDate=(dt.date.fromisoformat(TODAY) - dt.timedelta(days=90)).isoformat(), dimensions='day', sort='day',
+         metrics='views,engagedViews,estimatedMinutesWatched,averageViewPercentage,subscribersGained,subscribersLost'))
+    # retention curve (how many are still watching at each moment) for the newest 15 videos
+    ret = {}
+    vids = [r['video_id'] for r in rows_for(os.path.join(folder, 'videos.csv'))][:15]
+    for v in vids:
+        try:
+            r = yta(tok, startDate=since, dimensions='elapsedVideoTimeRatio', filters=f'video=={v}',
+                    metrics='audienceWatchRatio,relativeRetentionPerformance')
+            if r: ret[v] = [[round(x['elapsedVideoTimeRatio'], 2), round(x['audienceWatchRatio'], 3), round(x.get('relativeRetentionPerformance') or 0, 3)] for x in r]
+        except Exception:
+            pass
+    out['retention'] = ret
+    json.dump(out, open(os.path.join(folder, 'analytics.json'), 'w'), indent=0)
+    # keep a daily history of the per-video numbers too (any AI can read it)
+    write_rows(os.path.join(folder, 'video_analytics.csv'),
+               ['date', 'video_id', 'views', 'engagedViews', 'estimatedMinutesWatched', 'averageViewDuration', 'averageViewPercentage', 'subscribersGained', 'shares'],
+               [{'date': TODAY, 'video_id': r.get('video'), **{k: r.get(k, '') for k in ('views', 'engagedViews', 'estimatedMinutesWatched',
+                 'averageViewDuration', 'averageViewPercentage', 'subscribersGained', 'shares')}} for r in out.get('videos', [])],
+               key_fields=('date', 'video_id'))
+    log(f"  YouTube Analytics {acc.get('name')}: {len(out.get('videos', []))} videos, {len(ret)} retention curves")
+
+
+def rows_for(path):
+    if not os.path.exists(path): return []
+    with open(path, newline='', encoding='utf-8') as f:
+        rs = [r for r in csv.DictReader(f) if r['date'] == TODAY]
+    return sorted(rs, key=lambda r: r.get('published_at', ''), reverse=True)
 
 # ----------------------------------------------------------------------------- Instagram
 IG = 'https://graph.instagram.com/v22.0/'
@@ -152,7 +237,7 @@ def collect_instagram(acc, token):
         r = get(url, p); p = None; pages += 1
         for m in r.get('data', []):
             reel = m.get('media_product_type') == 'REELS'
-            mets = ['views', 'reach', 'saved', 'shares', 'total_interactions'] + (['ig_reels_avg_watch_time', 'ig_reels_video_view_total_time'] if reel else [])
+            mets = ['views', 'reach', 'saved', 'shares', 'total_interactions', 'reposts', 'follows', 'profile_visits'] + (['ig_reels_avg_watch_time', 'ig_reels_video_view_total_time', 'reels_skip_rate'] if reel else [])
             mi = ig_insight(m['id'], mets, token)
             cap = (m.get('caption') or '').replace('\n', ' ')
             rows.append({'date': TODAY, 'media_id': m['id'], 'caption': cap[:140], 'type': m.get('media_product_type') or m.get('media_type'),
@@ -161,11 +246,31 @@ def collect_instagram(acc, token):
                          'likes': m.get('like_count', ''), 'comments': m.get('comments_count', ''),
                          'views': mi.get('views', ''), 'reach': mi.get('reach', ''), 'saves': mi.get('saved', ''),
                          'shares': mi.get('shares', ''), 'interactions': mi.get('total_interactions', ''),
-                         'avg_watch_ms': mi.get('ig_reels_avg_watch_time', ''), 'total_watch_ms': mi.get('ig_reels_video_view_total_time', '')})
+                         'avg_watch_ms': mi.get('ig_reels_avg_watch_time', ''), 'total_watch_ms': mi.get('ig_reels_video_view_total_time', ''),
+                         'skip_rate': mi.get('reels_skip_rate', ''), 'reposts': mi.get('reposts', ''), 'follows': mi.get('follows', ''), 'profile_visits': mi.get('profile_visits', '')})
         url = r.get('paging', {}).get('next')
     write_rows(os.path.join(folder, 'media.csv'),
                ['date', 'media_id', 'caption', 'type', 'published_at', 'permalink', 'thumbnail', 'likes', 'comments', 'views', 'reach',
-                'saves', 'shares', 'interactions', 'avg_watch_ms', 'total_watch_ms'], rows, key_fields=('date', 'media_id'))
+                'saves', 'shares', 'interactions', 'avg_watch_ms', 'total_watch_ms', 'skip_rate', 'reposts', 'follows', 'profile_visits'], rows, key_fields=('date', 'media_id'))
+    aud = {'updated': TODAY}
+    w28 = {'period': 'day', 'metric_type': 'total_value', 'since': since - 27 * 86400, 'until': since + 86400}
+    for key, metric, bd in (('follow_type_views', 'views', 'follow_type'), ('follow_type_reach', 'reach', 'follow_type'),
+                            ('surface_views', 'views', 'media_product_type')):
+        try:
+            r = get(IG + 'me/insights', {'metric': metric, 'breakdown': bd, 'access_token': token, **w28}, tries=1)
+            res = (r['data'][0]['total_value'].get('breakdowns') or [{}])[0].get('results', [])
+            aud[key] = {x['dimension_values'][0]: x['value'] for x in res}
+        except Exception:
+            pass
+    for bd in ('age', 'gender', 'country', 'city'):
+        try:
+            r = get(IG + 'me/insights', {'metric': 'follower_demographics', 'period': 'lifetime', 'metric_type': 'total_value',
+                                          'timeframe': 'this_month', 'breakdown': bd, 'access_token': token}, tries=1)
+            res = (r['data'][0]['total_value'].get('breakdowns') or [{}])[0].get('results', [])
+            aud['followers_' + bd] = {x['dimension_values'][0]: x['value'] for x in res}
+        except Exception:
+            pass   # Instagram only shows this after 100 followers
+    json.dump(aud, open(os.path.join(folder, 'audience.json'), 'w'), indent=0)
     meta = {'platform': 'instagram', 'name': name, 'handle': '@' + me.get('username', ''),
             'url': f"https://www.instagram.com/{me.get('username', '')}/", 'avatar': me.get('profile_picture_url', '')}
     json.dump(meta, open(os.path.join(folder, 'meta.json'), 'w'), indent=1)
@@ -189,9 +294,13 @@ def main():
     for acc in cfg.get('youtube', []):
         try:
             if not yt_key: raise RuntimeError('YOUTUBE_API_KEY secret is missing')
-            collect_youtube(acc, yt_key); ok += 1
+            folder = collect_youtube(acc, yt_key); ok += 1
         except Exception as e:
-            WARN.append(f"YouTube {acc.get('name') or acc.get('handle')}: {e}")
+            WARN.append(f"YouTube {acc.get('name') or acc.get('handle')}: {e}"); continue
+        ref = os.environ.get(acc.get('analytics_secret', 'YT_REFRESH_TOKEN_1'), '')
+        if ref and os.environ.get('YT_CLIENT_ID'):
+            try: collect_youtube_analytics(acc, folder, ref)
+            except Exception as e: WARN.append(f"YouTube Analytics {acc.get('name')}: {e}")
     for acc in cfg.get('instagram', []):
         sec = acc.get('token_secret', 'IG_TOKEN_1'); tok = os.environ.get(sec, '')
         try:

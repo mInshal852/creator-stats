@@ -87,6 +87,16 @@ textarea.aiprompt{width:100%;height:140px;background:var(--panel2);color:var(--t
 .barrow .bn{font-weight:700}
 .barrow .track{grid-column:1/3;height:9px;border-radius:9px;background:var(--panel2);overflow:hidden}
 .barrow .fill{height:100%;border-radius:9px;background:linear-gradient(90deg,var(--accent),#ff6a3d)}
+.split{display:flex;height:34px;border-radius:10px;overflow:hidden;margin:10px 0 6px;font-size:13px;font-weight:800}
+.split div{display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden;min-width:0}
+.split .a{background:var(--good);color:#04210f}.split .b{background:color-mix(in srgb,var(--bad) 75%,var(--panel2));color:#fff}
+.big{font-size:34px;font-weight:800;letter-spacing:-.5px;line-height:1.1}
+.note{font-size:12px;color:var(--muted);margin-top:8px}
+.three{grid-template-columns:repeat(auto-fit,minmax(280px,1fr));margin-top:14px}
+.barrow.small{cursor:default}.barrow .fill.g{background:var(--good)}.barrow .fill.b{background:var(--info)}.barrow .fill.p{background:var(--idea)}
+.setup{border:1px dashed var(--accent);background:color-mix(in srgb,var(--accent) 7%,var(--panel))}
+.setup ol{margin:8px 0 0;padding-left:20px;font-size:14px}.setup li{margin:4px 0}
+.sec{margin:26px 0 0;font-size:17px;font-weight:800}
 .help{font-size:13px;color:var(--muted);margin-top:24px;text-align:center}
 </style>
 </head>
@@ -156,14 +166,15 @@ function lineChart(el, labels, sets, opt = {}) {      // tiny dependency-free SV
     const W = Math.max(box.clientWidth, 200), H = box.clientHeight, L = 46, R = 10, T = 10, B = 26;
     const vals = sets.flatMap(s => s.data).filter(v => v != null);
     if (!labels.length || !vals.length) { box.insertAdjacentHTML('beforeend', '<div class="empty" style="padding:80px 0">Chart fills in as days pass</div>'); return; }
-    let lo = opt.zero ? 0 : Math.min(...vals), hi = Math.max(...vals); if (hi - lo < 4) { hi = Math.ceil(hi) + 2; lo = Math.max(0, Math.floor(lo) - 2); }
-    const pad = (hi - lo) * .08; hi += pad; if (!opt.zero) lo = Math.max(0, lo - pad);
+    let lo = opt.zero ? 0 : Math.min(...vals), hi = opt.max != null ? Math.max(opt.max, ...vals) : Math.max(...vals); if (hi - lo < 4) { hi = Math.ceil(hi) + 2; lo = Math.max(0, Math.floor(lo) - 2); }
+    const pad = opt.max != null ? 0 : (hi - lo) * .08; hi += pad; if (!opt.zero) lo = Math.max(0, lo - pad);
     const n = labels.length, X = i => L + (n === 1 ? (W - L - R) / 2 : i * (W - L - R) / (n - 1)), Y = v => T + (1 - (v - lo) / (hi - lo)) * (H - T - B);
     const gc = css('--line'), tc = css('--muted'); let g = '';
     for (let k = 0; k <= 4; k++) { const v = Math.round(lo + (hi - lo) * k / 4), y = Y(v);
-      g += `<line x1="${L}" x2="${W - R}" y1="${y}" y2="${y}" stroke="${gc}" stroke-dasharray="3 4"/><text x="${L - 6}" y="${y + 4}" fill="${tc}" font-size="11" text-anchor="end">${fmt(v)}</text>`; }
+      g += `<line x1="${L}" x2="${W - R}" y1="${y}" y2="${y}" stroke="${gc}" stroke-dasharray="3 4"/><text x="${L - 6}" y="${y + 4}" fill="${tc}" font-size="11" text-anchor="end">${opt.yf ? opt.yf(v) : fmt(v)}</text>`; }
     const step = Math.max(1, Math.ceil(n / 7));
-    labels.forEach((d, i) => { if (i % step === 0 || i === n - 1) g += `<text x="${X(i)}" y="${H - 6}" fill="${tc}" font-size="11" text-anchor="middle">${new Date(d + 'T00:00').toLocaleDateString(undefined, { day: 'numeric', month: 'short' })}</text>`; });
+    const xl = opt.xl || (d => new Date(d + 'T00:00').toLocaleDateString(undefined, { day: 'numeric', month: 'short' }));
+    labels.forEach((d, i) => { if (i % step === 0 || i === n - 1) g += `<text x="${X(i)}" y="${H - 6}" fill="${tc}" font-size="11" text-anchor="middle">${xl(d)}</text>`; });
     sets.forEach(s => {
       const c = s.borderColor || s.backgroundColor;
       if (opt.type === 'bar') { const m = sets.length, si = sets.indexOf(s), bw = Math.max(2, Math.min(22, (W - L - R) / n * .6 / m));
@@ -183,8 +194,8 @@ function lineChart(el, labels, sets, opt = {}) {      // tiny dependency-free SV
     const move = e => { const r = svg.getBoundingClientRect(), x = (e.touches ? e.touches[0].clientX : e.clientX) - r.left;
       const i = Math.max(0, Math.min(n - 1, Math.round((x * W / r.width - L) / ((W - L - R) / Math.max(n - 1, 1)))));
       hl.setAttribute('x1', X(i)); hl.setAttribute('x2', X(i)); hl.setAttribute('opacity', .5);
-      tip.innerHTML = `<b>${new Date(labels[i] + 'T00:00').toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' })}</b><br>` +
-        sets.map(s => `${esc(s.label)}: <b>${fmt(s.data[i])}</b>`).join('<br>');
+      tip.innerHTML = `<b>${opt.xl ? opt.xl(labels[i]) : new Date(labels[i] + 'T00:00').toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' })}</b><br>` +
+        sets.map(s => `${esc(s.label)}: <b>${opt.yf ? opt.yf(s.data[i]) : fmt(s.data[i])}</b>`).join('<br>');
       tip.style.display = 'block'; const px = X(i) * r.width / W; tip.style.left = Math.min(px + 12, r.width - tip.offsetWidth) + 'px'; tip.style.top = '8px'; };
     svg.onmousemove = move; svg.ontouchstart = move; svg.ontouchmove = move;
     svg.onmouseleave = () => { tip.style.display = 'none'; hl.setAttribute('opacity', 0); };
@@ -232,7 +243,8 @@ const tipHTML = (t, who) => `<div class="tip ${t.level}"><span class="ic">${tipI
 
 function cols(a) {
   const c = [['title', 'Post'], ['published', 'Date'], ['views', 'Views'], ['gain7', '+7 days'], ['likes', 'Likes'], ['comments', 'Comments']];
-  if (a.platform === 'instagram') c.push(['reach', 'Reach'], ['saves', 'Saves'], ['shares', 'Shares'], ['avg_watch_s', 'Watch (s)']);
+  if (a.platform === 'instagram') c.push(['reach', 'Reach'], ['skip_rate', 'Skip %'], ['avg_watch_s', 'Watch (s)'], ['saves', 'Saves'], ['shares', 'Shares'], ['follows', 'Follows']);
+  else if (a.posts.some(p => p.avg_pct != null)) c.push(['avg_pct', '% watched'], ['avg_dur', 'Avg watch (s)'], ['subs_gained', 'Subs gained']);
   c.push(['er', 'Engage %']); return c;
 }
 const er = p => p.views >= 50 ? ((p.likes || 0) + (p.comments || 0) + (p.saves || 0) + (p.shares || 0)) / p.views * 100 : null;
@@ -259,6 +271,7 @@ function renderAcc(a) {
     <div class="card"><p class="ct">New ${unit(a).toLowerCase()} per day</p><div class="chartbox"><canvas id="c3"></canvas></div></div>
     <div class="card"><p class="ct">Top posts by views</p><div class="bars" id="topbars"></div></div>
   </div>
+  ${audienceHTML(a)}
   <div class="card" style="margin-top:14px"><p class="ct">💡 What to do next</p><div class="tips">${a.tips.map(t => tipHTML(t)).join('') || '<div class="muted">Tips appear after a few days of data.</div>'}</div></div>
   <div class="card" style="margin-top:14px">
     <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><p class="ct" style="margin:0">All posts <small>${a.posts.length}</small></p><div class="spacer"></div>
@@ -272,7 +285,7 @@ function renderAcc(a) {
     <div class="track"><div class="fill" style="width:${(p.views / mx * 100).toFixed(1)}%"></div></div></div>`).join('') || '<div class="muted">No posts yet.</div>';
   $('#topbars').querySelectorAll('.barrow').forEach(r => r.onclick = () => openPost(a, a.posts.find(p => p.id === r.dataset.id)));
   $('#q').oninput = e => { query = e.target.value; table(a); };
-  table(a);
+  table(a); audienceCharts(a);
 }
 
 function table(a) {
@@ -286,6 +299,7 @@ function table(a) {
     if (k === 'published') return `<td class="muted">${p.published ? new Date(p.published).toLocaleDateString(undefined, { day: 'numeric', month: 'short' }) : '–'}</td>`;
     if (k === 'gain7') return `<td class="${p.gain7 > 0 ? 'gain' : 'muted'}">${p.gain7 == null ? '–' : sgn(p.gain7)}</td>`;
     if (k === 'er') return `<td>${p.er == null ? '–' : p.er.toFixed(1) + '%'}</td>`;
+    if (k === 'avg_pct' || k === 'skip_rate') return `<td>${p[k] == null ? '–' : `<b style="color:var(${(k === 'avg_pct' ? p[k] >= 60 : p[k] <= 30) ? '--good' : (k === 'avg_pct' ? p[k] < 40 : p[k] > 50) ? '--bad' : '--text'})">${p[k].toFixed(0)}%</b>`}</td>`;
     return `<td>${fmt(p[k])}</td>`; }).join('')}</tr>`).join('') || `<tr><td colspan="${C.length}" class="muted">No posts found.</td></tr>`}</tbody>`;
   $('#pt').querySelectorAll('th').forEach(th => th.onclick = () => { const k = th.dataset.k; sortDir = sortKey === k ? -sortDir : -1; sortKey = k; table(a); });
   $('#pt').querySelectorAll('tr.row').forEach(tr => tr.onclick = () => openPost(a, a.posts.find(p => p.id === tr.dataset.id)));
@@ -293,28 +307,123 @@ function table(a) {
 
 function openPost(a, p) {
   const stats = [['Views', p.views], ['Likes', p.likes], ['Comments', p.comments], ['+ today', p.gain1], ['+ 7 days', p.gain7]];
-  if (a.platform === 'instagram') stats.push(['Reach', p.reach], ['Saves', p.saves], ['Shares', p.shares], ['Avg watch (s)', p.avg_watch_s]);
+  if (a.platform === 'instagram') stats.push(['Reach', p.reach], ['Skip rate %', p.skip_rate], ['Avg watch (s)', p.avg_watch_s], ['Saves', p.saves], ['Shares', p.shares], ['New follows', p.follows]);
+  else stats.push(['% watched', p.avg_pct], ['Avg watch (s)', p.avg_dur], ['Subs gained', p.subs_gained]);
   $('#mcard').innerHTML = `<div style="display:flex;gap:12px;align-items:flex-start">
     ${thumb(a, p) ? `<img src="${esc(thumb(a, p))}" style="width:120px;border-radius:10px" alt="">` : ''}
     <div style="flex:1"><b>${esc(p.title || '(no caption)')}</b><div class="muted" style="font-size:13px">${p.published ? new Date(p.published).toLocaleString() : ''}</div>
     <a class="pill" style="display:inline-block;margin-top:6px" href="${esc(p.url)}" target="_blank" rel="noopener">Open post ↗</a></div>
     <button class="btn" id="mx">✕</button></div>
-    <div class="mgrid">${stats.map(([l, v]) => `<div class="mstat"><b>${l === 'Avg watch (s)' ? (v ?? '–') : (l.startsWith('+') ? (v == null ? '–' : sgn(v)) : fmt(v))}</b><span>${l}</span></div>`).join('')}
+    <div class="mgrid">${stats.map(([l, v]) => `<div class="mstat"><b>${['Avg watch (s)', '% watched', 'Skip rate %'].includes(l) ? (v == null ? '–' : (+v).toFixed(l === 'Avg watch (s)' ? 1 : 0) + (l === 'Avg watch (s)' ? '' : '%')) : (l.startsWith('+') ? (v == null ? '–' : sgn(v)) : fmt(v))}</b><span>${l}</span></div>`).join('')}
     <div class="mstat"><b>${er(p) == null ? '–' : er(p).toFixed(1) + '%'}</b><span>Engagement</span></div></div>
+    ${p.retention ? `<p class="ct">How long people keep watching <small>% of viewers still watching at each moment</small></p><div class="chartbox" style="height:220px"><canvas id="mr"></canvas></div>
+      <div class="note" style="margin-top:18px">A drop at the start = people swipe away. Above 100% = people replay that part. Grey line = how you compare with similar YouTube videos (50% = average, higher = better).</div><br>` : ''}
     <p class="ct">Views over time</p><div class="chartbox" style="height:220px"><canvas id="mc"></canvas></div>`;
   $('#modal').classList.add('on'); $('#mx').onclick = closeM;
+  if (p.retention) { const R = p.retention, dur = p.duration_s || 0;
+    lineChart($('#mr'), R.map(r => r[0]), [{ label: 'Still watching', data: R.map(r => Math.round(r[1] * 100)), borderColor: css('--good'), fill: true },
+      { label: 'vs similar videos (0.5 = average)', data: R.map(r => Math.round(r[2] * 100)), borderColor: css('--muted') }],
+      { zero: true, xl: x => dur ? Math.round(x * dur) + 's' : Math.round(x * 100) + '%', yf: v => v == null ? '–' : v + '%' }); }
   lineChart($('#mc'), p.hist.dates, [{ label: 'Views', data: p.hist.views, borderColor: css('--accent'), fill: true }]);
 }
 const closeM = () => $('#modal').classList.remove('on');
 $('#modal').onclick = e => { if (e.target.id === 'modal') closeM(); };
 document.onkeydown = e => { if (e.key === 'Escape') closeM(); };
 
+// ---------------- Audience: how people watch, where they come from, who they are ----------------
+const SRC = { SHORTS: 'Shorts feed (swiping)', YT_SEARCH: 'YouTube search', RELATED_VIDEO: 'Suggested next to other videos', SUBSCRIBER: 'Home / subscriptions',
+  YT_CHANNEL: 'Your channel page', EXT_URL: 'Outside websites & apps', NO_LINK_OTHER: 'Direct / unknown', PLAYLIST: 'Playlists', NOTIFICATION: 'Notifications',
+  YT_OTHER_PAGE: 'Other YouTube pages', BROWSE: 'Home / browse', END_SCREEN: 'End screens', HASHTAGS: 'Hashtag pages', SOUND_PAGE: 'Sound pages',
+  ANNOTATION: 'Cards', CAMPAIGN_CARD: 'Campaign cards', VIDEO_REMIXES: 'Remixes', SHORTS_CONTENT_LINKS: 'Links in Shorts', LIVE_REDIRECT: 'Live redirect', PRODUCT_PAGE: 'Product pages', YT_PLAYLIST_PAGE: 'Playlist page' };
+const AGE = { 'age13-17': '13-17', 'age18-24': '18-24', 'age25-34': '25-34', 'age35-44': '35-44', 'age45-54': '45-54', 'age55-64': '55-64', 'age65-': '65+' };
+const IGSURF = { REEL: 'Reels', FEED: 'Feed posts', STORY: 'Stories', CAROUSEL_CONTAINER: 'Carousels', POST: 'Posts', AD: 'Ads' };
+let regionName = c => c; try { const dn = new Intl.DisplayNames(['en'], { type: 'region' }); regionName = c => { try { return dn.of(c) || c; } catch (e) { return c; } }; } catch (e) {}
+function barsHTML(items, cls = '', suffix = '') {           // items: [[label, value]]
+  const tot = items.reduce((s, x) => s + (x[1] || 0), 0) || 1, mx = Math.max(1, ...items.map(x => x[1] || 0));
+  return `<div class="bars">${items.map(([l, v]) => `<div class="barrow small"><span class="bt">${esc(l)}</span><span class="bn">${suffix ? (+v).toFixed(0) + suffix : fmt(v) + ` <span class="muted" style="font-weight:500">${Math.round(v / tot * 100)}%</span>`}</span>
+    <div class="track"><div class="fill ${cls}" style="width:${(v / mx * 100).toFixed(1)}%"></div></div></div>`).join('') || '<div class="muted">No data yet.</div>'}</div>`;
+}
+const splitHTML = (a, b, la, lb) => `<div class="split"><div class="a" style="width:${a}%">${a >= 25 ? `${Math.round(a)}% ${la}` : ''}</div><div class="b" style="width:${b}%">${b >= 25 ? `${Math.round(b)}% ${lb}` : ''}</div></div>`;
+const mean = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : null;
+
+function ytSetupHTML() {
+  return `<div class="card setup" style="margin-top:14px"><p class="ct">🔓 Turn on "How people watch" for YouTube <small>free · one-time · 5 minutes</small></p>
+  <div style="font-size:14px">To show <b>% watched, retention graphs, where viewers come from (Shorts feed, search…), what people searched, and their age / gender / country</b>,
+  YouTube needs your permission once. Follow the steps in <a href="https://github.com/mInshal852/creator-stats#youtube-analytics-setup" target="_blank" rel="noopener"><b>README → YouTube Analytics setup</b></a>.
+  After that it updates by itself 3 times a day.</div></div>`;
+}
+
+function audienceHTML(a) {
+  if (a.platform === 'youtube') {
+    const an = a.analytics || {}; if (!an.updated) return ytSetupHTML();
+    const P = a.posts.filter(p => p.avg_pct != null), shorts = P.filter(p => p.is_short === 1);
+    const avgPct = mean(P.map(p => p.avg_pct)), avgDur = mean(P.map(p => p.avg_dur || 0));
+    const dly = an.daily || [], v = dly.reduce((s, r) => s + (r.views || 0), 0), ev = dly.reduce((s, r) => s + (r.engagedViews || 0), 0);
+    const stay = v ? Math.min(100, ev / v * 100) : null;
+    const sub = an.subscribed || [], subV = sub.reduce((s, r) => s + r.views, 0);
+    return `<p class="sec">👀 How people watch</p>
+    <div class="grid three">
+      <div class="card"><p class="ct">Average % watched</p><div class="big">${avgPct == null ? '–' : avgPct.toFixed(0) + '%'}</div>
+        ${avgPct == null ? '' : splitHTML(Math.min(100, avgPct), Math.max(0, 100 - avgPct), 'watched', 'left')}
+        <div class="note">Average watch time: <b>${avgDur ? avgDur.toFixed(1) + ' s' : '–'}</b>. Shorts above 70-80% get pushed to more people.</div></div>
+      <div class="card"><p class="ct">Stayed vs swiped away <small>last 90 days</small></p><div class="big">${stay == null ? '–' : stay.toFixed(0) + '%'}</div>
+        ${stay == null ? '' : splitHTML(stay, 100 - stay, 'stayed', 'swiped')}
+        <div class="note">Engaged views ÷ all views. YouTube Studio's exact "viewed vs swiped away" number is not shared with apps, so this is the closest free number.</div></div>
+      <div class="card"><p class="ct">Subscribers vs new people <small>28 days</small></p>
+        ${subV ? (() => { const s1 = (sub.find(r => r.subscribedStatus === 'SUBSCRIBED') || {}).views || 0; const pc = s1 / subV * 100; return `<div class="big">${(100 - pc).toFixed(0)}%</div>${splitHTML(100 - pc, pc, 'new people', 'subscribers')}<div class="note">Share of views from people who are <b>not</b> subscribed yet = how much YouTube shows you to new people.</div>`; })() : '<div class="muted">No data yet.</div>'}</div>
+    </div>
+    <div class="grid two">
+      <div class="card"><p class="ct">% watched per video <small>green = good, red = people leave early</small></p>${barsHTML([...P].sort((x, y) => y.avg_pct - x.avg_pct).slice(0, 12).map(p => [p.title, p.avg_pct]), 'g', '%')}</div>
+      <div class="card"><p class="ct">🧭 Where viewers find you <small>28 days</small></p>${barsHTML((an.traffic || []).map(r => [SRC[r.insightTrafficSourceType] || r.insightTrafficSourceType, r.views]), 'b')}</div>
+    </div>
+    <div class="grid two">
+      <div class="card"><p class="ct">🔎 What people searched to find you <small>28 days</small></p>${(an.search_terms || []).length ? barsHTML(an.search_terms.map(r => [r.insightTrafficSourceDetail, r.views]), 'p') : '<div class="muted">No search views yet. Use clear search words in titles (e.g. "anesthesia kaise bana", "x-ray ki khoj").</div>'}</div>
+      <div class="card"><p class="ct">👥 Who is watching <small>28 days</small></p><div id="who"></div></div>
+    </div>`;
+  }
+  // Instagram
+  const au = a.audience || {}, P = a.posts.filter(p => p.skip_rate != null);
+  const sk = mean(P.map(p => p.skip_rate)), wt = mean(a.posts.filter(p => p.avg_watch_s).map(p => p.avg_watch_s));
+  const ft = au.follow_type_views || au.follow_type_reach || {}, fT = (ft.FOLLOWER || 0) + (ft.NON_FOLLOWER || 0);
+  const ages = Object.entries(au.followers_age || {}), gen = au.followers_gender || {}, ctry = Object.entries(au.followers_country || {}).sort((x, y) => y[1] - x[1]).slice(0, 8);
+  return `<p class="sec">👀 How people watch</p>
+  <div class="grid three">
+    <div class="card"><p class="ct">Watched vs skipped <small>first 3 seconds</small></p><div class="big">${sk == null ? '–' : (100 - sk).toFixed(0) + '%'}</div>
+      ${sk == null ? '<div class="muted">Appears after the next update (Reels only).</div>' : splitHTML(100 - sk, sk, 'kept watching', 'skipped')}
+      <div class="note">Average watch time per Reel: <b>${wt ? wt.toFixed(1) + ' s' : '–'}</b>. Skip rate under 30% is strong.</div></div>
+    <div class="card"><p class="ct">Shown to new people <small>28 days</small></p><div class="big">${fT ? Math.round((ft.NON_FOLLOWER || 0) / fT * 100) + '%' : '–'}</div>
+      ${fT ? splitHTML((ft.NON_FOLLOWER || 0) / fT * 100, (ft.FOLLOWER || 0) / fT * 100, 'non-followers', 'followers') : '<div class="muted">Appears after the next update.</div>'}
+      <div class="note">Views from people who don't follow you yet = how much Instagram pushes you in Reels / Explore feeds.</div></div>
+    <div class="card"><p class="ct">Where views come from <small>28 days</small></p>${barsHTML(Object.entries(au.surface_views || {}).sort((x, y) => y[1] - x[1]).map(([k, v]) => [IGSURF[k] || k, v]), 'b')}</div>
+  </div>
+  <div class="grid two">
+    <div class="card"><p class="ct">Skip rate per Reel <small>lower = better hook</small></p>${barsHTML([...P].sort((x, y) => x.skip_rate - y.skip_rate).slice(0, 12).map(p => [p.title || '(no caption)', p.skip_rate]), 'b', '%')}</div>
+    <div class="card"><p class="ct">👥 Who follows you</p>${ages.length || ctry.length ? `
+      ${ages.length ? `<div class="muted" style="font-size:12px;margin-bottom:6px">Age</div>${barsHTML(ages.sort().map(([k, v]) => [k, v]), 'p')}` : ''}
+      ${Object.keys(gen).length ? `<div class="muted" style="font-size:12px;margin:12px 0 6px">Gender</div>${barsHTML(Object.entries(gen).map(([k, v]) => [{ M: 'Men', F: 'Women', U: 'Unknown' }[k] || k, v]), 'g')}` : ''}
+      ${ctry.length ? `<div class="muted" style="font-size:12px;margin:12px 0 6px">Countries</div>${barsHTML(ctry.map(([k, v]) => [regionName(k), v]), 'b')}` : ''}`
+      : '<div class="muted">Instagram shares age / gender / country only after an account has 100 followers.</div>'}</div>
+  </div>`;
+}
+
+function audienceCharts(a) {
+  if (a.platform !== 'youtube' || !$('#who')) return;
+  const an = a.analytics || {}, ag = {}, gd = {};
+  (an.age_gender || []).forEach(r => { const k = AGE[r.ageGroup] || r.ageGroup; ag[k] = (ag[k] || 0) + r.viewerPercentage; gd[r.gender] = (gd[r.gender] || 0) + r.viewerPercentage; });
+  const ages = Object.entries(ag).filter(x => x[1] > 0).sort(), ct = (an.countries || []).map(r => [regionName(r.country), r.views]);
+  const dv = (an.devices || []).map(r => [{ MOBILE: 'Phone', DESKTOP: 'Computer', TABLET: 'Tablet', TV: 'TV', GAME_CONSOLE: 'Game console' }[r.deviceType] || r.deviceType, r.views]);
+  $('#who').innerHTML = (ages.length ? `<div class="muted" style="font-size:12px;margin-bottom:6px">Age</div>${barsHTML(ages, 'p', '%')}` : '<div class="muted">Age / gender appear once enough people have watched (YouTube hides small numbers).</div>')
+    + (Object.keys(gd).length ? `<div class="muted" style="font-size:12px;margin:12px 0 6px">Gender</div>${barsHTML(Object.entries(gd).map(([k, v]) => [{ male: 'Men', female: 'Women', user_specified: 'Other' }[k] || k, v]), 'g', '%')}` : '')
+    + (ct.length ? `<div class="muted" style="font-size:12px;margin:12px 0 6px">Countries</div>${barsHTML(ct, 'b')}` : '')
+    + (dv.length ? `<div class="muted" style="font-size:12px;margin:12px 0 6px">Devices</div>${barsHTML(dv, '')}` : '');
+}
+
 // ---------------- Analyze with AI ----------------
 const REPO = 'https://github.com/mInshal852/creator-stats/tree/main/data';
 function aiPrompt(maxPosts) {
   const A = sel === 'all' ? D.accounts : D.accounts.filter(a => a.key === sel);
   const L = [`You are my social media growth coach. I make 9:16 3D explainer Shorts/Reels in Hindi ("Mistakes That Changed the World" - science, medical and tech history).`,
-    `Below are my real stats (saved automatically every day). Please: 1) explain how each account is growing (followers, views, last 7 vs previous days), 2) which posts/topics/hooks work best and which flop and why, 3) the best day and time to post (Pakistan time), 4) any account or post where reach is dropping, 5) give me 5 clear actions for the next 7 days. Use simple English and only these numbers.`,
+    `Below are my real stats (saved automatically every day). Please: 1) explain how each account is growing (followers, views, last 7 vs previous days), 2) which posts/topics/hooks work best and which flop and why (use % watched, skip rate and the retention points: where do people leave?), 3) where my viewers come from and what they search, and what that means for titles and hooks, 4) the best day and time to post (Pakistan time), 5) any account or post where reach is dropping, 6) if you can open links or search the web: open my best and worst video, and look at 3 popular videos by other creators on the same topics, and tell me what they do differently. 7) give me 5 clear actions for the next 7 days. Use simple English and only these numbers.`,
     `Full day-by-day history (CSV files): ${REPO}`, ''];
   A.forEach(a => {
     const s = a.series, n = s.dates.length, k0 = Math.max(0, n - 30);
@@ -322,10 +431,25 @@ function aiPrompt(maxPosts) {
     L.push(`${unit(a)} now: ${a.latest.followers ?? '?'} | change 1d/7d/30d: ${a.deltas.d1 ?? '?'}/${a.deltas.d7 ?? '?'}/${a.deltas.d30 ?? '?'} | total views: ${a.latest.views ?? '?'} | posts: ${a.latest.posts}`);
     L.push(`Daily ${unit(a).toLowerCase()} (date=value): ` + s.dates.slice(k0).map((d, i) => `${d.slice(5)}=${s.followers[k0 + i] ?? '?'}`).join(', '));
     L.push(`Daily total views: ` + s.dates.slice(k0).map((d, i) => `${d.slice(5)}=${s.views[k0 + i] ?? '?'}`).join(', '));
-    const ig = a.platform === 'instagram';
-    L.push(`Posts (newest first) - published | title | views | +7d | likes | comments` + (ig ? ' | reach | saves | shares | avg watch s' : ''));
-    a.posts.slice(0, maxPosts).forEach(p => L.push(`- ${(p.published || '').slice(0, 16).replace('T', ' ')} | ${(p.title || '').replace(/\s+/g, ' ').slice(0, 70)} | ${p.views} | ${p.gain7 ?? '?'} | ${p.likes ?? '?'} | ${p.comments ?? '?'}`
-      + (ig ? ` | ${p.reach ?? '?'} | ${p.saves ?? '?'} | ${p.shares ?? '?'} | ${p.avg_watch_s ?? '?'}` : '')));
+    const ig = a.platform === 'instagram', an = a.analytics || {}, au = a.audience || {};
+    if (!ig && an.updated) {
+      if ((an.traffic || []).length) L.push('Where viewers found me (28d): ' + an.traffic.map(r => `${SRC[r.insightTrafficSourceType] || r.insightTrafficSourceType}=${r.views}`).join(', '));
+      if ((an.search_terms || []).length) L.push('Search terms (28d): ' + an.search_terms.map(r => `"${r.insightTrafficSourceDetail}"=${r.views}`).join(', '));
+      if ((an.subscribed || []).length) L.push('Views by subscribed status (28d): ' + an.subscribed.map(r => `${r.subscribedStatus}=${r.views} (avg ${Math.round(r.averageViewPercentage)}% watched)`).join(', '));
+      if ((an.age_gender || []).length) L.push('Viewers age/gender %: ' + an.age_gender.filter(r => r.viewerPercentage > 0).map(r => `${AGE[r.ageGroup] || r.ageGroup} ${r.gender}=${r.viewerPercentage}`).join(', '));
+      if ((an.countries || []).length) L.push('Top countries (views): ' + an.countries.map(r => `${r.country}=${r.views}`).join(', '));
+    }
+    if (ig) {
+      if (au.follow_type_views) L.push('Views from followers vs non-followers (28d): ' + JSON.stringify(au.follow_type_views));
+      if (au.surface_views) L.push('Views by surface (28d): ' + JSON.stringify(au.surface_views));
+      ['age', 'gender', 'country'].forEach(k => { if (au['followers_' + k]) L.push(`Followers by ${k}: ` + JSON.stringify(au['followers_' + k])); });
+    }
+    L.push(`Posts (newest first) - published | title | link | views | +7d | likes | comments` + (ig ? ' | reach | skip rate % | avg watch s | saves | shares | new follows' : ' | % watched | avg watch s | subs gained'));
+    a.posts.slice(0, maxPosts).forEach(p => {
+      L.push(`- ${(p.published || '').slice(0, 16).replace('T', ' ')} | ${(p.title || '').replace(/\s+/g, ' ').slice(0, 70)} | ${p.url || ''} | ${p.views} | ${p.gain7 ?? '?'} | ${p.likes ?? '?'} | ${p.comments ?? '?'}`
+        + (ig ? ` | ${p.reach ?? '?'} | ${p.skip_rate ?? '?'} | ${p.avg_watch_s ?? '?'} | ${p.saves ?? '?'} | ${p.shares ?? '?'} | ${p.follows ?? '?'}` : ` | ${p.avg_pct ?? '?'} | ${p.avg_dur ?? '?'} | ${p.subs_gained ?? '?'}`));
+      if (p.retention && maxPosts >= 25) L.push(`  retention (% of video : % still watching): ` + p.retention.filter((_, i) => i % 10 === 0).map(r => `${Math.round(r[0] * 100)}:${Math.round(r[1] * 100)}`).join(' '));
+    });
     L.push('');
   });
   return L.join('\n');

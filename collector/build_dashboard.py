@@ -109,6 +109,17 @@ def tips(acc):
         bd = max(byday, key=lambda k: stt.mean(byday[k]))
         bh = max(byhr, key=lambda k: stt.mean(byhr[k]))
         out.append(('idea', f'Your posts did best on {DAYS[bd]} and around {bh % 12 or 12} {"AM" if bh < 12 else "PM"} (Pakistan time).'))
+    pct = [p for p in recent if p.get('avg_pct')]
+    if len(pct) >= 2:
+        avg = stt.mean(p['avg_pct'] for p in pct); best = max(pct, key=lambda p: p['avg_pct'])
+        out.append(('good' if avg >= 70 else 'warn' if avg < 45 else 'info', f"People watch {avg:.0f}% of your videos on average. "
+                    + ('Great retention.' if avg >= 70 else 'Cut slow parts and show the most surprising thing in the first 2 seconds.')))
+        out.append(('idea', f"Best kept-watching video: \"{(best.get('title') or '')[:50]}\" ({best['avg_pct']:.0f}% watched). Copy its opening style."))
+    sk = [p for p in recent if p.get('skip_rate') is not None]
+    if sk:
+        avs = stt.mean(p['skip_rate'] for p in sk)
+        out.append(('good' if avs < 30 else 'warn', f"{avs:.0f}% of viewers swipe away in the first 3 seconds (skip rate). "
+                    + ('Strong hooks.' if avs < 30 else 'Make the first frame and first sentence more surprising.')))
     if acc['platform'] == 'instagram':
         sv = [p for p in recent if p.get('shares') is not None and p['views']]
         if len(sv) >= 3:
@@ -132,7 +143,18 @@ def main():
         posts = build_posts(rows(os.path.join(folder, 'videos.csv')), 'video_id', 'views',
                             {'title': 'title', 'is_short': 'is_short', 'duration_s': 'duration_s'})
         for p in posts: p['url'] = f"https://www.youtube.com/{'shorts/' if p.get('is_short') == 1 else 'watch?v='}{p['id']}"
-        acc = {**meta, 'key': 'yt:' + os.path.basename(folder), 'series': {'dates': dates, 'followers': subs, 'views': tv},
+        an = {}
+        if os.path.exists(os.path.join(folder, 'analytics.json')):
+            an = json.load(open(os.path.join(folder, 'analytics.json')))
+            byv = {r.get('video'): r for r in an.get('videos', [])}
+            for p in posts:
+                r = byv.get(p['id'])
+                if r:
+                    p['avg_pct'] = round(r.get('averageViewPercentage') or 0, 1); p['avg_dur'] = round(r.get('averageViewDuration') or 0, 1)
+                    p['engaged'] = r.get('engagedViews'); p['subs_gained'] = r.get('subscribersGained'); p['watch_min'] = r.get('estimatedMinutesWatched')
+                if p['id'] in an.get('retention', {}): p['retention'] = an['retention'][p['id']]
+            an = {k: v for k, v in an.items() if k not in ('videos', 'retention')}
+        acc = {**meta, 'analytics': an, 'key': 'yt:' + os.path.basename(folder), 'series': {'dates': dates, 'followers': subs, 'views': tv},
                'latest': {'followers': subs[-1] if subs else None, 'views': tv[-1] if tv else None, 'posts': len(posts)},
                'deltas': deltas(dates, subs), 'view_deltas': deltas(dates, tv), 'posts': posts}
         acc['tips'] = tips(acc); accounts.append(acc)
@@ -142,15 +164,18 @@ def main():
         dates = [r['date'] for r in ac]; fol = [num(r['followers']) for r in ac]
         posts = build_posts(rows(os.path.join(folder, 'media.csv')), 'media_id', 'views',
                             {'title': 'caption', 'url': 'permalink', 'type': 'type', 'thumb': 'thumbnail', 'reach': 'reach',
-                             'saves': 'saves', 'shares': 'shares', 'avg_watch_ms': 'avg_watch_ms'})
+                             'saves': 'saves', 'shares': 'shares', 'avg_watch_ms': 'avg_watch_ms', 'skip_rate': 'skip_rate',
+                             'reposts': 'reposts', 'follows': 'follows', 'profile_visits': 'profile_visits'})
         for p in posts:
             if p.get('avg_watch_ms'): p['avg_watch_s'] = round(p['avg_watch_ms'] / 1000, 1)
+            if p.get('skip_rate') is not None: p['skip_rate'] = round(p['skip_rate'], 1)
+        aud = json.load(open(os.path.join(folder, 'audience.json'))) if os.path.exists(os.path.join(folder, 'audience.json')) else {}
         tot = [sum(num(x) or 0 for x in []) for _ in dates]
         # total views over time = sum of all posts' views on each date
         vd = defaultdict(float)
         for r in rows(os.path.join(folder, 'media.csv')): vd[r['date']] += num(r.get('views')) or 0
         tot = [vd.get(d) for d in dates]
-        acc = {**meta, 'key': 'ig:' + os.path.basename(folder), 'series': {'dates': dates, 'followers': fol, 'views': tot,
+        acc = {**meta, 'audience': aud, 'key': 'ig:' + os.path.basename(folder), 'series': {'dates': dates, 'followers': fol, 'views': tot,
                'reach_day': [num(r.get('reach_day')) for r in ac], 'views_day': [num(r.get('views_day')) for r in ac]},
                'latest': {'followers': fol[-1] if fol else None, 'views': tot[-1] if tot else None, 'posts': len(posts)},
                'deltas': deltas(dates, fol), 'view_deltas': deltas(dates, tot), 'posts': posts}

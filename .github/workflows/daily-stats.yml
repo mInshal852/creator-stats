@@ -27,6 +27,11 @@ jobs:
       - name: Collect today's stats
         env:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN_1: ${{ secrets.YT_REFRESH_TOKEN_1 }}
+          YT_REFRESH_TOKEN_2: ${{ secrets.YT_REFRESH_TOKEN_2 }}
+          YT_REFRESH_TOKEN_3: ${{ secrets.YT_REFRESH_TOKEN_3 }}
           IG_TOKEN_1: ${{ secrets.IG_TOKEN_1 }}
           IG_TOKEN_2: ${{ secrets.IG_TOKEN_2 }}
           IG_TOKEN_3: ${{ secrets.IG_TOKEN_3 }}
