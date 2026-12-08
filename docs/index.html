@@ -371,7 +371,9 @@ function openPost(a, p) {
   (an.daily || []).forEach(r => { dmap[r.day] = r.views; });
   p.hist.dates.forEach((d, i) => { if (dmap[d] == null && i && p.hist.views[i] != null && p.hist.views[i - 1] != null) dmap[d] = Math.max(0, p.hist.views[i] - p.hist.views[i - 1]); });
   let days = Object.keys(dmap).sort();
-  const pub = p.published ? p.published.slice(0, 10) : null; if (pub) days = days.filter(d => d >= pub);
+  const pub = p.published ? new Date(new Date(p.published) - 864e5).toISOString().slice(0, 10) : null;   // YouTube days are US time
+  if (pub) days = days.filter(d => d >= pub);
+  while (days.length && !dmap[days[0]]) days.shift();
   if (days.length) { const all = []; for (let t = new Date(days[0] + 'T00:00Z'); t <= new Date(days[days.length - 1] + 'T00:00Z'); t = new Date(+t + 864e5)) all.push(t.toISOString().slice(0, 10));
     lineChart($('#mc'), all, [{ label: 'Views', data: all.map(d => dmap[d] ?? null), backgroundColor: css('--info') }], { type: 'bar', zero: true }); }
   else if (p.hist.dates.length > 1) lineChart($('#mc'), p.hist.dates, [{ label: 'Total views', data: p.hist.views, borderColor: css('--accent'), fill: true }]);
