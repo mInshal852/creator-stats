@@ -195,6 +195,8 @@ def main():
                 if p['id'] in an.get('per_video', {}): p['an'] = an['per_video'][p['id']]
                 if r and r.get('views'): p['stay_pct'] = round(min(100, (r.get('engagedViews') or 0) / r['views'] * 100), 1)
             an = {k: v for k, v in an.items() if k not in ('videos', 'retention', 'per_video')}
+            done = [r['day'] for r in (an.get('daily') or []) if r.get('views') is not None]
+            an['data_until'] = max(done) if done else None   # YouTube's detailed numbers are ready up to this day (US time)
             dates, subs, tv, extra = fill_from_analytics(dates, subs, tv, an.get('daily') or [], an.get('before'))
         acc = {**meta, 'analytics': an, 'key': 'yt:' + os.path.basename(folder), 'series': {'dates': dates, 'followers': subs, 'views': tv, **extra},
                'latest': {'followers': subs[-1] if subs else None, 'views': tv[-1] if tv else None, 'posts': len(posts)},

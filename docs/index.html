@@ -154,6 +154,12 @@ function cut(dates, ...arrs) {           // keep only the chosen time range
   const i = Math.max(0, dates.findIndex(d => d >= from));
   return [dates.slice(i), ...arrs.map(a => (a || []).slice(i))];
 }
+const fdate = d => d ? new Date(d.length === 10 ? d + 'T12:00' : d).toLocaleDateString(undefined, { day: 'numeric', month: 'short' }) : '';
+function waitInfo(a, p) {        // YouTube sends detailed numbers 2-3 days late: explain instead of showing '–'
+  if (a.platform !== 'youtube' || p.avg_pct != null || !(a.analytics || {}).updated) return null;
+  const until = a.analytics.data_until, exp = p.published ? new Date(+new Date(p.published) + 3 * 864e5) : null;
+  return { until, exp: exp ? fdate(exp.toISOString()) : '', short: '⏳ ' + (exp ? '~' + fdate(exp.toISOString()) : 'soon') };
+}
 const dayViews = a => a.series.views_day || diffs(a.series.views);
 const daySubs = a => a.series.subs_day || diffsSigned(a.series.followers);
 const diffsSigned = a => a.map((v, i) => i && v != null && a[i-1] != null ? v - a[i-1] : null);
@@ -282,6 +288,7 @@ function renderAcc(a) {
     <div class="card"><p class="ct">${unit(a)} over time</p><div class="chartbox"><canvas id="c1"></canvas></div></div>
     <div class="card"><p class="ct">Views gained per day</p><div class="chartbox"><canvas id="c2"></canvas></div></div>
   </div>
+  ${(a.series.views_day || []).some(x => x == null) && a.analytics && a.analytics.data_until ? `<div class="note" style="margin-top:8px">Blank days = YouTube hasn't sent those days yet (ready up to ${fdate(a.analytics.data_until)}). The line still shows today's live total.</div>` : ''}
   <div class="grid two">
     <div class="card"><p class="ct">New ${unit(a).toLowerCase()} per day</p><div class="chartbox"><canvas id="c3"></canvas></div></div>
     <div class="card"><p class="ct">Top posts by views</p><div class="bars" id="topbars"></div></div>
@@ -303,6 +310,7 @@ function renderAcc(a) {
   $('#topbars').querySelectorAll('.barrow').forEach(r => r.onclick = () => openPost(a, a.posts.find(p => p.id === r.dataset.id)));
   $('#q').oninput = e => { query = e.target.value; table(a); };
   table(a); audienceCharts(a);
+  document.querySelectorAll('#main .barrow[data-id]').forEach(r => r.onclick = () => openPost(a, a.posts.find(p => p.id === r.dataset.id)));
 }
 
 function table(a) {
@@ -316,6 +324,7 @@ function table(a) {
     if (k === 'published') return `<td class="muted">${p.published ? new Date(p.published).toLocaleDateString(undefined, { day: 'numeric', month: 'short' }) : '–'}</td>`;
     if (k === 'gain7') return `<td class="${p.gain7 > 0 ? 'gain' : 'muted'}">${p.gain7 == null ? '–' : sgn(p.gain7)}</td>`;
     if (k === 'er') return `<td>${p.er == null ? '–' : p.er.toFixed(1) + '%'}</td>`;
+    if ((k === 'stay_pct' || k === 'avg_pct' || k === 'avg_dur' || k === 'subs_gained') && waitInfo(a, p)) return `<td class="muted" title="YouTube sends this 2-3 days after posting">${k === 'avg_pct' ? waitInfo(a, p).short : '⏳'}</td>`;
     if (k === 'stay_pct') return `<td>${p[k] == null ? '–' : `<b style="color:var(${p[k] >= 60 ? '--good' : p[k] < 40 ? '--bad' : '--text'})">${p[k].toFixed(0)}%</b>`}</td>`;
     if (k === 'avg_pct' || k === 'skip_rate') return `<td>${p[k] == null ? '–' : `<b style="color:var(${(k === 'avg_pct' ? p[k] >= 60 : p[k] <= 30) ? '--good' : (k === 'avg_pct' ? p[k] < 40 : p[k] > 50) ? '--bad' : '--text'})">${p[k].toFixed(0)}%</b>`}</td>`;
     return `<td>${fmt(p[k])}</td>`; }).join('')}</tr>`).join('') || `<tr><td colspan="${C.length}" class="muted">No posts found.</td></tr>`}</tbody>`;
@@ -332,20 +341,22 @@ function openPost(a, p) {
   else tiles.push(tile(p.skip_rate == null ? '–' : Math.round(100 - p.skip_rate) + '%', 'Kept watching (3s)', 1), tile(fmt(p.reach), 'Reach'), tile(p.avg_watch_s == null ? '–' : p.avg_watch_s + 's', 'Avg watch time'), tile(p.follows == null ? '–' : fmt(p.follows), 'New follows'));
   tiles.push(tile(fmt(p.likes), 'Likes'), tile(fmt(p.comments), 'Comments'));
   if (!yt) tiles.push(tile(fmt(p.saves), 'Saves'), tile(fmt(p.shares), 'Shares'));
-  tiles.push(tile(er(p) == null ? '–' : er(p).toFixed(1) + '%', 'Engagement'), tile(p.gain7 == null ? '–' : sgn(p.gain7), 'Views last 7 days'));
+  tiles.push(tile(er(p) == null ? '–' : er(p).toFixed(1) + '%', 'Engagement'), tile(p.gain7 != null ? sgn(p.gain7) : (p.published && Date.now() - new Date(p.published) < 7 * 864e5 ? sgn(p.views) : '–'), 'Views last 7 days'));
   const stayed = yt ? p.stay_pct : (p.skip_rate == null ? null : 100 - p.skip_rate);
   const ag = {}, gd = {};
   (an.age_gender || []).forEach(r => { const k = AGE[r.ageGroup] || r.ageGroup; ag[k] = (ag[k] || 0) + r.viewerPercentage; gd[r.gender] = (gd[r.gender] || 0) + r.viewerPercentage; });
   const subV = (an.subscribed || []).reduce((t, r) => t + r.views, 0), s1 = ((an.subscribed || []).find(r => r.subscribedStatus === 'SUBSCRIBED') || {}).views || 0;
   const box = (title, inner) => `<div class="sub2"><p class="ct">${title}</p>${inner}</div>`;
   const none = t => `<div class="muted" style="font-size:13px">${t}</div>`;
-  const wait = yt ? 'YouTube adds this 2-3 days after posting.' : 'Not available for this post.';
+  const wait = yt ? `⏳ Coming${waitInfo(a, p) ? ' around ' + waitInfo(a, p).exp : ''} - YouTube adds this 2-3 days after posting.` : 'Not available for this post.';
   $('#mcard').innerHTML = `<div class="mhead ${yt && p.is_short !== 1 ? 'wide' : ''}">
     ${thumb(a, p) ? `<img src="${esc(thumb(a, p))}" alt="">` : ''}
     <div style="flex:1;min-width:0"><div class="mtitle">${esc(p.title || '(no caption)')}</div>
       <div class="muted" style="font-size:13px;margin-top:3px">${p.published ? new Date(p.published).toLocaleString(undefined, { weekday: 'short', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }) : ''}${dur ? ' · ' + dur + 's long' : ''}</div>
       <a class="pill" style="display:inline-block;margin-top:8px" href="${esc(p.url)}" target="_blank" rel="noopener">Open ${yt ? 'on YouTube' : 'on Instagram'} ↗</a></div>
     <button class="btn" id="mx">✕</button></div>
+    ${waitInfo(a, p) ? `<div class="warnbar" style="background:color-mix(in srgb,var(--info) 12%,var(--panel));border-color:var(--info);margin:12px 0 0">⏳ <b>YouTube hasn't sent the detailed numbers for this video yet</b> (% watched, swiped, searches, who watched).
+      YouTube sends them 2-3 days after posting${a.analytics.data_until ? ` - right now its data is ready up to ${fdate(a.analytics.data_until)}` : ''}. Expected around <b>${waitInfo(a, p).exp}</b>; this page fills in by itself. Views, likes and comments below are live.</div>` : ''}
     <div class="mgrid">${tiles.join('')}</div>
     ${stayed != null ? `<div class="sub2"><p class="ct">${yt ? 'Stayed vs swiped away' : 'Kept watching vs skipped in first 3 s'}</p>${splitHTML(stayed, 100 - stayed, yt ? 'stayed' : 'kept watching', yt ? 'swiped' : 'skipped')}
       <div class="note" style="margin-top:4px">${stayed >= 60 ? 'Strong hook - most people stay.' : stayed >= 45 ? 'OK hook. A more surprising first 2 seconds can push this higher.' : 'Many people swipe away early: change the first frame and first sentence.'}</div></div>` : ''}
@@ -354,7 +365,7 @@ function openPost(a, p) {
     <div class="sub2" style="margin-top:12px"><p class="ct">Views per day</p><div class="chartbox" style="height:190px"><canvas id="mc"></canvas></div></div>
     <div class="mg2">
       ${box('🧭 Where viewers found it', (an.traffic || []).filter(r => r.views).length ? barsHTML(an.traffic.filter(r => r.views).map(r => [SRC[r.insightTrafficSourceType] || r.insightTrafficSourceType, r.views]), 'b') : none(yt ? wait : 'Instagram does not share this per post.'))}
-      ${box('🔎 What people searched', (an.search_terms || []).length ? barsHTML(an.search_terms.map(r => [r.insightTrafficSourceDetail, r.views]), 'p') : none(yt ? 'No search views yet. Put the words people search (e.g. "x-ray kaise bana") in the title.' : 'Instagram does not share this.'))}
+      ${box('🔎 What people searched', (an.search_terms || []).length ? barsHTML(an.search_terms.map(r => [r.insightTrafficSourceDetail, r.views]), 'p') : none(yt && waitInfo(a, p) ? wait : yt ? 'No search views yet. Put the words people search (e.g. "x-ray kaise bana") in the title.' : 'Instagram does not share this.'))}
       ${box('👥 Who watched', Object.keys(ag).length || (an.countries || []).length ?
         (Object.keys(ag).length ? `<div class="muted" style="font-size:12px;margin-bottom:6px">Age</div>${barsHTML(Object.entries(ag).filter(x => x[1] > 0).sort(), 'p', '%')}` : '') +
         (Object.keys(gd).length ? `<div class="muted" style="font-size:12px;margin:10px 0 6px">Gender</div>${barsHTML(Object.entries(gd).map(([k, v]) => [{ male: 'Men', female: 'Women', user_specified: 'Other' }[k] || k, v]), 'g', '%')}` : '') +
@@ -414,7 +425,7 @@ function audienceHTML(a) {
     const dly = an.daily || [], v = dly.reduce((s, r) => s + (r.views || 0), 0), ev = dly.reduce((s, r) => s + (r.engagedViews || 0), 0);
     const stay = v ? Math.min(100, ev / v * 100) : null;
     const sub = an.subscribed || [], subV = sub.reduce((s, r) => s + r.views, 0);
-    return `<p class="sec">👀 How people watch</p>
+    return `<p class="sec">👀 How people watch <small>from YouTube Analytics · ready up to ${fdate(an.data_until)} (YouTube is 2-3 days behind)</small></p>
     <div class="grid three">
       <div class="card"><p class="ct">Average % watched</p><div class="big">${avgPct == null ? '–' : avgPct.toFixed(0) + '%'}</div>
         ${avgPct == null ? '' : splitHTML(Math.min(100, avgPct), Math.max(0, 100 - avgPct), 'watched', 'left')}
@@ -425,9 +436,11 @@ function audienceHTML(a) {
       <div class="card"><p class="ct">Subscribers vs new people <small>28 days</small></p>
         ${subV ? (() => { const s1 = (sub.find(r => r.subscribedStatus === 'SUBSCRIBED') || {}).views || 0; const pc = s1 / subV * 100; return `<div class="big">${(100 - pc).toFixed(0)}%</div>${splitHTML(100 - pc, pc, 'new people', 'subscribers')}<div class="note">Share of views from people who are <b>not</b> subscribed yet = how much YouTube shows you to new people.</div>`; })() : '<div class="muted">No data yet.</div>'}</div>
     </div>
-    ${(a.series.pct_day || []).some(x => x != null) ? `<div class="card" style="margin-top:14px"><p class="ct">% watched per day <small>higher = people stay longer</small></p><div class="chartbox" style="height:200px"><canvas id="c5"></canvas></div></div>` : ''}
+    ${(a.series.pct_day || []).filter(x => x != null).length >= 2 ? `<div class="card" style="margin-top:14px"><p class="ct">% watched per day <small>higher = people stay longer</small></p><div class="chartbox" style="height:200px"><canvas id="c5"></canvas></div></div>` : ''}
     <div class="grid two">
-      <div class="card"><p class="ct">% watched per video <small>click a video below for its full analysis</small></p>${barsHTML([...P].sort((x, y) => y.avg_pct - x.avg_pct).slice(0, 12).map(p => [p.title, p.avg_pct]), 'g', '%')}</div>
+      <div class="card"><p class="ct">% watched per video <small>click a video below for its full analysis</small></p>${[...P].sort((x, y) => y.avg_pct - x.avg_pct).map(p => `<div class="barrow" data-id="${esc(p.id)}"><span class="bt">${esc(p.title)}</span><span class="bn">${p.avg_pct.toFixed(0)}% <span class="muted" style="font-weight:500">· ${p.stay_pct == null ? '' : p.stay_pct.toFixed(0) + '% stayed'}</span></span><div class="track"><div class="fill g" style="width:${Math.min(100, p.avg_pct)}%"></div></div></div>`).join('')}
+        ${a.posts.filter(p => p.avg_pct == null).map(p => `<div class="barrow" data-id="${esc(p.id)}"><span class="bt">${esc(p.title)}</span><span class="bn muted" style="font-weight:600">${waitInfo(a, p).short}</span><div class="track"></div></div>`).join('')}
+        <div class="note">⏳ = YouTube sends these numbers 2-3 days after posting${an.data_until ? ` (ready up to ${fdate(an.data_until)} so far)` : ''}. They fill in by themselves.</div></div>
       <div class="card"><p class="ct">🧭 Where viewers find you <small>28 days</small></p>${barsHTML((an.traffic || []).filter(r => r.views > 0).map(r => [SRC[r.insightTrafficSourceType] || r.insightTrafficSourceType, r.views]), 'b')}</div>
     </div>
     <div class="grid two">
