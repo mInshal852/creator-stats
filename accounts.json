@@ -1,0 +1,9 @@
+{
+  "_help": "Add as many accounts as you like. YouTube: just the @handle. Instagram: one token per account, saved as a GitHub secret (IG_TOKEN_1, IG_TOKEN_2 ...).",
+  "youtube": [
+    { "name": "The Discovery Files", "handle": "@theDiscoveryFiles-f6e" }
+  ],
+  "instagram": [
+    { "name": "thed.iscoveryfiles", "token_secret": "IG_TOKEN_1" }
+  ]
+}

@@ -1,0 +1,166 @@
+"""Turns the CSV history in /data into docs/data/dashboard.json (what the website shows) and smart tips."""
+import csv, json, os, glob, statistics as stt, datetime as dt
+from collections import defaultdict
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DATA = os.path.join(ROOT, 'data')
+OUT = os.path.join(ROOT, 'docs', 'data', 'dashboard.json')
+DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']
+PKT = dt.timezone(dt.timedelta(hours=5))   # show posting times in Pakistan time
+
+
+def num(x):
+    try: return float(x)
+    except (TypeError, ValueError): return None
+
+
+def rows(path):
+    if not os.path.exists(path): return []
+    with open(path, newline='', encoding='utf-8') as f: return list(csv.DictReader(f))
+
+
+def at_or_before(series, dates, target):
+    """value on the latest date <= target"""
+    best = None
+    for d, v in zip(dates, series):
+        if d <= target and v is not None: best = v
+    return best
+
+
+def deltas(dates, vals):
+    if not dates: return {}
+    last_d = dates[-1]; last = vals[-1]; out = {}
+    for k, n in (('d1', 1), ('d7', 7), ('d30', 30)):
+        tgt = (dt.date.fromisoformat(last_d) - dt.timedelta(days=n)).isoformat()
+        prev = at_or_before(vals, dates, tgt)
+        out[k] = None if prev is None or last is None else last - prev
+    return out
+
+
+def build_posts(prow, idf, viewf, extra):
+    by = defaultdict(list)
+    for r in prow: by[r[idf]].append(r)
+    posts = []
+    for pid, rs in by.items():
+        rs.sort(key=lambda r: r['date']); last = rs[-1]
+        p = {'id': pid, 'published': last.get('published_at', ''), 'views': num(last.get(viewf)) or 0,
+             'likes': num(last.get('likes')), 'comments': num(last.get('comments')),
+             'hist': {'dates': [r['date'] for r in rs], 'views': [num(r.get(viewf)) for r in rs]}}
+        for k, src in extra.items():
+            p[k] = num(last.get(src)) if k not in ('title', 'url', 'type', 'thumb') else last.get(src, '')
+        if len(rs) >= 2:
+            # views gained in the last day / last 7 days
+            p['gain1'] = (p['views'] - (num(rs[-2].get(viewf)) or 0))
+            t7 = (dt.date.fromisoformat(rs[-1]['date']) - dt.timedelta(days=7)).isoformat()
+            v7 = at_or_before(p['hist']['views'], p['hist']['dates'], t7)
+            p['gain7'] = None if v7 is None else p['views'] - v7
+        posts.append(p)
+    posts.sort(key=lambda p: p['published'], reverse=True)
+    return posts
+
+
+def eng_rate(p):
+    v = p.get('views') or 0
+    if v < 50: return None
+    e = sum(x or 0 for x in (p.get('likes'), p.get('comments'), p.get('saves'), p.get('shares')))
+    return e / v
+
+
+def tips(acc):
+    """Simple, honest rules. Each tip = (level, text). level: good / warn / info / idea"""
+    out = []; posts = acc['posts']; plat = 'Instagram' if acc['platform'] == 'instagram' else 'YouTube'
+    unit = 'followers' if acc['platform'] == 'instagram' else 'subscribers'
+    d = acc['deltas']
+    if d.get('d7') is not None:
+        if d['d7'] > 0: out.append(('good', f"+{int(d['d7'])} {unit} in the last 7 days. Keep the same posting rhythm."))
+        elif d['d7'] < 0: out.append(('warn', f"{int(d['d7'])} {unit} in the last 7 days. Check which recent post made people unfollow."))
+        else: out.append(('info', f'No {unit} change in 7 days. Try a stronger hook in the first 2 seconds.'))
+    now = dt.datetime.now(dt.timezone.utc)
+    pub = [p for p in posts if p['published']]
+    if pub:
+        last = max(dt.datetime.fromisoformat(p['published'].replace('Z', '+00:00').replace('+0000', '+00:00')) for p in pub)
+        gap = (now - last).days
+        if gap >= 3: out.append(('warn', f'No new post for {gap} days. Daily posting grows faster: aim for 1 post a day.'))
+        wk = sum(1 for p in pub if (now - dt.datetime.fromisoformat(p['published'].replace('Z', '+00:00').replace('+0000', '+00:00'))).days < 7)
+        out.append(('info', f'{wk} post(s) in the last 7 days.'))
+    recent = [p for p in posts[:12] if p['views']]
+    if len(recent) >= 4:
+        med = stt.median(p['views'] for p in recent)
+        top = max(recent, key=lambda p: p['views'])
+        out.append(('idea', f"Best recent post: \"{(top.get('title') or '')[:60]}\" with {int(top['views']):,} views "
+                            f"({top['views'] / max(med, 1):.1f}x your usual). Make more on this topic / with this hook."))
+        for p in recent[:5]:
+            age = (now - dt.datetime.fromisoformat(p['published'].replace('Z', '+00:00').replace('+0000', '+00:00'))).days if p['published'] else 0
+            if age >= 2 and p['views'] < 0.5 * med:
+                out.append(('warn', f"Low reach: \"{(p.get('title') or '')[:50]}\" has {int(p['views']):,} views, less than half your usual "
+                                    f"({int(med):,}). Check the first 2 seconds, the cover and the caption."))
+                break
+    ers = [(eng_rate(p), p) for p in recent if eng_rate(p) is not None]
+    if len(ers) >= 4:
+        avg = stt.mean(e for e, _ in ers)
+        out.append(('info', f'Average engagement: {avg * 100:.1f}% (likes + comments + saves + shares per view). '
+                            + ('Good.' if avg >= 0.05 else 'Ask a question in the video and pin a comment to raise it.')))
+    # best day / hour to post (needs enough posts)
+    if len(pub) >= 6:
+        byday = defaultdict(list); byhr = defaultdict(list)
+        for p in pub:
+            t = dt.datetime.fromisoformat(p['published'].replace('Z', '+00:00').replace('+0000', '+00:00')).astimezone(PKT)
+            byday[t.weekday()].append(p['views']); byhr[t.hour].append(p['views'])
+        bd = max(byday, key=lambda k: stt.mean(byday[k]))
+        bh = max(byhr, key=lambda k: stt.mean(byhr[k]))
+        out.append(('idea', f'Your posts did best on {DAYS[bd]} and around {bh % 12 or 12} {"AM" if bh < 12 else "PM"} (Pakistan time).'))
+    if acc['platform'] == 'instagram':
+        sv = [p for p in recent if p.get('shares') is not None and p['views']]
+        if len(sv) >= 3:
+            sh = sum(p['shares'] for p in sv) / max(sum(p['views'] for p in sv), 1)
+            out.append(('info', f'Shares per 1,000 views: {sh * 1000:.1f}. Shares push Reels to new people: end with "send this to a friend who...".'))
+        wt = [p['avg_watch_s'] for p in recent if p.get('avg_watch_s')]
+        if wt: out.append(('info', f'Average watch time on recent Reels: {stt.mean(wt):.1f} s. Longer watch time = more reach.'))
+    else:
+        sh = [p for p in posts if p.get('is_short') == 1]; lg = [p for p in posts if p.get('is_short') == 0]
+        if sh and lg:
+            out.append(('info', f'Shorts average {stt.mean(p["views"] for p in sh):,.0f} views; long videos average {stt.mean(p["views"] for p in lg):,.0f}.'))
+    return [{'level': l, 'text': t} for l, t in out]
+
+
+def main():
+    accounts = []
+    for folder in sorted(glob.glob(os.path.join(DATA, 'youtube', '*'))):
+        meta = json.load(open(os.path.join(folder, 'meta.json')))
+        ch = sorted(rows(os.path.join(folder, 'channel.csv')), key=lambda r: r['date'])
+        dates = [r['date'] for r in ch]; subs = [num(r['subscribers']) for r in ch]; tv = [num(r['total_views']) for r in ch]
+        posts = build_posts(rows(os.path.join(folder, 'videos.csv')), 'video_id', 'views',
+                            {'title': 'title', 'is_short': 'is_short', 'duration_s': 'duration_s'})
+        for p in posts: p['url'] = f"https://www.youtube.com/{'shorts/' if p.get('is_short') == 1 else 'watch?v='}{p['id']}"
+        acc = {**meta, 'key': 'yt:' + os.path.basename(folder), 'series': {'dates': dates, 'followers': subs, 'views': tv},
+               'latest': {'followers': subs[-1] if subs else None, 'views': tv[-1] if tv else None, 'posts': len(posts)},
+               'deltas': deltas(dates, subs), 'view_deltas': deltas(dates, tv), 'posts': posts}
+        acc['tips'] = tips(acc); accounts.append(acc)
+    for folder in sorted(glob.glob(os.path.join(DATA, 'instagram', '*'))):
+        meta = json.load(open(os.path.join(folder, 'meta.json')))
+        ac = sorted(rows(os.path.join(folder, 'account.csv')), key=lambda r: r['date'])
+        dates = [r['date'] for r in ac]; fol = [num(r['followers']) for r in ac]
+        posts = build_posts(rows(os.path.join(folder, 'media.csv')), 'media_id', 'views',
+                            {'title': 'caption', 'url': 'permalink', 'type': 'type', 'thumb': 'thumbnail', 'reach': 'reach',
+                             'saves': 'saves', 'shares': 'shares', 'avg_watch_ms': 'avg_watch_ms'})
+        for p in posts:
+            if p.get('avg_watch_ms'): p['avg_watch_s'] = round(p['avg_watch_ms'] / 1000, 1)
+        tot = [sum(num(x) or 0 for x in []) for _ in dates]
+        # total views over time = sum of all posts' views on each date
+        vd = defaultdict(float)
+        for r in rows(os.path.join(folder, 'media.csv')): vd[r['date']] += num(r.get('views')) or 0
+        tot = [vd.get(d) for d in dates]
+        acc = {**meta, 'key': 'ig:' + os.path.basename(folder), 'series': {'dates': dates, 'followers': fol, 'views': tot,
+               'reach_day': [num(r.get('reach_day')) for r in ac], 'views_day': [num(r.get('views_day')) for r in ac]},
+               'latest': {'followers': fol[-1] if fol else None, 'views': tot[-1] if tot else None, 'posts': len(posts)},
+               'deltas': deltas(dates, fol), 'view_deltas': deltas(dates, tot), 'posts': posts}
+        acc['tips'] = tips(acc); accounts.append(acc)
+    last_run = json.load(open(os.path.join(DATA, 'last_run.json'))) if os.path.exists(os.path.join(DATA, 'last_run.json')) else {}
+    os.makedirs(os.path.dirname(OUT), exist_ok=True)
+    json.dump({'generated_at': dt.datetime.now(dt.timezone.utc).isoformat(timespec='minutes'), 'last_run': last_run,
+               'accounts': accounts}, open(OUT, 'w'), separators=(',', ':'))
+    print('dashboard.json:', len(accounts), 'accounts')
+
+
+if __name__ == '__main__':
+    main()

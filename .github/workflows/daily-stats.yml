@@ -1,0 +1,57 @@
+name: Daily stats
+
+on:
+  schedule:
+    - cron: "17 2 * * *"      # 07:17 AM Pakistan time
+    - cron: "17 10 * * *"     # 03:17 PM Pakistan time
+    - cron: "17 16 * * *"     # 09:17 PM Pakistan time
+  workflow_dispatch: {}        # "Run workflow" button for a manual update
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-stats
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Collect today's stats
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          IG_TOKEN_1: ${{ secrets.IG_TOKEN_1 }}
+          IG_TOKEN_2: ${{ secrets.IG_TOKEN_2 }}
+          IG_TOKEN_3: ${{ secrets.IG_TOKEN_3 }}
+          IG_TOKEN_4: ${{ secrets.IG_TOKEN_4 }}
+          IG_TOKEN_5: ${{ secrets.IG_TOKEN_5 }}
+        run: python collector/collect.py
+
+      - name: Build dashboard data
+        run: python collector/build_dashboard.py
+
+      - name: Keep Instagram tokens alive (optional, needs GH_PAT secret)
+        env:
+          GH_TOKEN: ${{ secrets.GH_PAT }}
+        run: |
+          if [ -f .new_tokens.json ] && [ -n "$GH_TOKEN" ]; then
+            python -c "import json;[print(k+'='+v) for k,v in json.load(open('.new_tokens.json')).items()]" | while IFS='=' read -r k v; do
+              gh secret set "$k" --body "$v" --repo "$GITHUB_REPOSITORY" && echo "refreshed $k"
+            done
+          fi
+          rm -f .new_tokens.json
+
+      - name: Save history
+        run: |
+          git config user.name "stats-bot"
+          git config user.email "stats-bot@users.noreply.github.com"
+          git add data docs/data
+          git diff --cached --quiet || git commit -m "stats: $(date -u +%F)"
+          git push
