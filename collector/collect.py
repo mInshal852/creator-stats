@@ -168,6 +168,9 @@ def collect_youtube_analytics(acc, folder, refresh):
     # daily channel numbers (last 90 days)
     safe('daily', lambda: yta(tok, startDate=(dt.date.fromisoformat(TODAY) - dt.timedelta(days=90)).isoformat(), dimensions='day', sort='day',
          metrics='views,engagedViews,estimatedMinutesWatched,averageViewPercentage,subscribersGained,subscribersLost'))
+    # lifetime totals before the 90-day window (so the charts can start from the right number)
+    w0 = (dt.date.fromisoformat(TODAY) - dt.timedelta(days=90))
+    safe('before', lambda: yta(tok, startDate=since, endDate=(w0 - dt.timedelta(days=1)).isoformat(), metrics='views,subscribersGained,subscribersLost'))
     # retention curve (how many are still watching at each moment) for the newest 15 videos
     ret = {}
     vids = [r['video_id'] for r in rows_for(os.path.join(folder, 'videos.csv'))][:15]
@@ -179,6 +182,23 @@ def collect_youtube_analytics(acc, folder, refresh):
         except Exception:
             pass
     out['retention'] = ret
+    # the same breakdowns for each recent video (shown when a video is clicked)
+    d60 = (dt.date.fromisoformat(TODAY) - dt.timedelta(days=60)).isoformat()
+    pv = {}
+    for v in vids:
+        one = {}
+        def add(name, **q):
+            try: one[name] = yta(tok, **q)
+            except Exception: pass
+        f = f'video=={v}'
+        add('traffic', startDate=since, dimensions='insightTrafficSourceType', filters=f, sort='-views', metrics='views,averageViewPercentage')
+        add('search_terms', startDate=since, dimensions='insightTrafficSourceDetail', filters=f + ';insightTrafficSourceType==YT_SEARCH', sort='-views', maxResults=15, metrics='views')
+        add('subscribed', startDate=since, dimensions='subscribedStatus', filters=f, metrics='views,averageViewPercentage')
+        add('countries', startDate=since, dimensions='country', filters=f, sort='-views', maxResults=6, metrics='views')
+        add('age_gender', startDate=since, dimensions='ageGroup,gender', filters=f, metrics='viewerPercentage')
+        add('daily', startDate=d60, dimensions='day', filters=f, sort='day', metrics='views,engagedViews,averageViewPercentage,subscribersGained')
+        pv[v] = one
+    out['per_video'] = pv
     json.dump(out, open(os.path.join(folder, 'analytics.json'), 'w'), indent=0)
     # keep a daily history of the per-video numbers too (any AI can read it)
     write_rows(os.path.join(folder, 'video_analytics.csv'),

@@ -33,8 +33,47 @@ def deltas(dates, vals):
     for k, n in (('d1', 1), ('d7', 7), ('d30', 30)):
         tgt = (dt.date.fromisoformat(last_d) - dt.timedelta(days=n)).isoformat()
         prev = at_or_before(vals, dates, tgt)
+        if n == 1 and (tgt not in dates or vals[dates.index(tgt)] is None): prev = None
+        if prev is None and n > 1 and tgt < dates[0] and vals[0] is not None and vals[0] == 0: prev = 0   # new channel: count from zero   # 'today' only when yesterday was saved
         out[k] = None if prev is None or last is None else last - prev
     return out
+
+
+def fill_from_analytics(dates, subs, tv, daily, before=None):
+    """YouTube Analytics gives 90 days of daily views / subscribers. Use it so the charts are full from day one.
+    Days YouTube has not processed yet (it is 2-3 days behind) stay empty until the next update fills them."""
+    if not daily or not dates: return dates, subs, tv, {}
+    b = (before or [{}])[0] if before else {}
+    base_v = b.get('views') or 0; base_s = (b.get('subscribersGained') or 0) - (b.get('subscribersLost') or 0)
+    ad = {r['day']: r for r in daily}
+    snap = {d: (s, t) for d, s, t in zip(dates, subs, tv)}
+    start = dt.date.fromisoformat(min(min(ad), dates[0])); end = dt.date.fromisoformat(max(dates))
+    nd, ns, nt, vday, sday, pct = [], [], [], [], [], []
+    cv, cs = base_v, base_s; prev = None
+    d = start
+    while d <= end:
+        k = d.isoformat(); r = ad.get(k)
+        if r:
+            cv += r.get('views') or 0; cs += (r.get('subscribersGained') or 0) - (r.get('subscribersLost') or 0)
+        if k in snap:
+            s_, t_ = snap[k]
+        elif r and k < dates[0]:
+            s_, t_ = max(0, cs), cv
+        else:
+            s_, t_ = None, None
+        nd.append(k); ns.append(s_); nt.append(t_)
+        if r:
+            vday.append(r.get('views')); sday.append((r.get('subscribersGained') or 0) - (r.get('subscribersLost') or 0))
+            pct.append(round(r.get('averageViewPercentage') or 0, 1) if r.get('views') else None)
+        else:
+            ok = prev is not None and nt[-1] is not None and nt[-2] is not None
+            vday.append(max(0, nt[-1] - nt[-2]) if ok else None)
+            sday.append(ns[-1] - ns[-2] if ok and ns[-1] is not None and ns[-2] is not None else None); pct.append(None)
+        prev = k; d += dt.timedelta(days=1)
+    # start the charts when the channel became active (skip a long flat line of zeros)
+    first = next((i for i in range(len(nd)) if (vday[i] or 0) > 0 or (ns[i] or 0) > 0), 0)
+    k = max(0, first - 2)
+    return nd[k:], ns[k:], nt[k:], {'views_day': vday[k:], 'subs_day': sday[k:], 'pct_day': pct[k:]}
 
 
 def build_posts(prow, idf, viewf, extra):
@@ -143,7 +182,7 @@ def main():
         posts = build_posts(rows(os.path.join(folder, 'videos.csv')), 'video_id', 'views',
                             {'title': 'title', 'is_short': 'is_short', 'duration_s': 'duration_s'})
         for p in posts: p['url'] = f"https://www.youtube.com/{'shorts/' if p.get('is_short') == 1 else 'watch?v='}{p['id']}"
-        an = {}
+        an = {}; extra = {}
         if os.path.exists(os.path.join(folder, 'analytics.json')):
             an = json.load(open(os.path.join(folder, 'analytics.json')))
             byv = {r.get('video'): r for r in an.get('videos', [])}
@@ -153,8 +192,11 @@ def main():
                     p['avg_pct'] = round(r.get('averageViewPercentage') or 0, 1); p['avg_dur'] = round(r.get('averageViewDuration') or 0, 1)
                     p['engaged'] = r.get('engagedViews'); p['subs_gained'] = r.get('subscribersGained'); p['watch_min'] = r.get('estimatedMinutesWatched')
                 if p['id'] in an.get('retention', {}): p['retention'] = an['retention'][p['id']]
-            an = {k: v for k, v in an.items() if k not in ('videos', 'retention')}
-        acc = {**meta, 'analytics': an, 'key': 'yt:' + os.path.basename(folder), 'series': {'dates': dates, 'followers': subs, 'views': tv},
+                if p['id'] in an.get('per_video', {}): p['an'] = an['per_video'][p['id']]
+                if r and r.get('views'): p['stay_pct'] = round(min(100, (r.get('engagedViews') or 0) / r['views'] * 100), 1)
+            an = {k: v for k, v in an.items() if k not in ('videos', 'retention', 'per_video')}
+            dates, subs, tv, extra = fill_from_analytics(dates, subs, tv, an.get('daily') or [], an.get('before'))
+        acc = {**meta, 'analytics': an, 'key': 'yt:' + os.path.basename(folder), 'series': {'dates': dates, 'followers': subs, 'views': tv, **extra},
                'latest': {'followers': subs[-1] if subs else None, 'views': tv[-1] if tv else None, 'posts': len(posts)},
                'deltas': deltas(dates, subs), 'view_deltas': deltas(dates, tv), 'posts': posts}
         acc['tips'] = tips(acc); accounts.append(acc)
