@@ -25,7 +25,7 @@
 "traffic": [
 {
 "insightTrafficSourceType": "SHORTS",
-"views": 1222,
+"views": 1221,
 "estimatedMinutesWatched": 623
 },
 {
@@ -45,6 +45,11 @@
 },
 {
 "insightTrafficSourceType": "NO_LINK_OTHER",
+"views": 1,
+"estimatedMinutesWatched": 0
+},
+{
+"insightTrafficSourceType": "SOUND_PAGE",
 "views": 1,
 "estimatedMinutesWatched": 0
 }
@@ -1983,6 +1988,421 @@
 ]
 },
 "per_video": {
+"WaPdlSqkZVk": {
+"traffic": [],
+"search_terms": [],
+"subscribed": [],
+"countries": [],
+"age_gender": [],
+"daily": [
+{
+"day": "2026-10-10",
+"views": 0,
+"engagedViews": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0
+},
+{
+"day": "2026-10-11",
+"views": 0,
+"engagedViews": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0
+},
+{
+"day": "2026-10-12",
+"views": 0,
+"engagedViews": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0
+},
+{
+"day": "2026-10-13",
+"views": 0,
+"engagedViews": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0
+},
+{
+"day": "2026-10-14",
+"views": 0,
+"engagedViews": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0
+},
+{
+"day": "2026-10-15",
+"views": 0,
+"engagedViews": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0
+},
+{
+"day": "2026-10-16",
+"views": 0,
+"engagedViews": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0
+},
+{
+"day": "2026-10-17",
+"views": 0,
+"engagedViews": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0
+},
+{
+"day": "2026-10-18",
+"views": 0,
+"engagedViews": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0
+},
+{
+"day": "2026-10-19",
+"views": 0,
+"engagedViews": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0
+},
+{
+"day": "2026-10-20",
+"views": 0,
+"engagedViews": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0
+},
+{
+"day": "2026-10-21",
+"views": 0,
+"engagedViews": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0
+},
+{
+"day": "2026-10-22",
+"views": 0,
+"engagedViews": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0
+},
+{
+"day": "2026-10-23",
+"views": 0,
+"engagedViews": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0
+},
+{
+"day": "2026-10-24",
+"views": 0,
+"engagedViews": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0
+},
+{
+"day": "2026-10-25",
+"views": 0,
+"engagedViews": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0
+},
+{
+"day": "2026-10-26",
+"views": 0,
+"engagedViews": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0
+},
+{
+"day": "2026-10-27",
+"views": 0,
+"engagedViews": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0
+},
+{
+"day": "2026-10-28",
+"views": 0,
+"engagedViews": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0
+},
+{
+"day": "2026-10-29",
+"views": 0,
+"engagedViews": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0
+},
+{
+"day": "2026-10-30",
+"views": 0,
+"engagedViews": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0
+},
+{
+"day": "2026-10-31",
+"views": 0,
+"engagedViews": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0
+},
+{
+"day": "2026-11-01",
+"views": 0,
+"engagedViews": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0
+},
+{
+"day": "2026-11-02",
+"views": 0,
+"engagedViews": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0
+},
+{
+"day": "2026-11-03",
+"views": 0,
+"engagedViews": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0
+},
+{
+"day": "2026-11-04",
+"views": 0,
+"engagedViews": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0
+},
+{
+"day": "2026-11-05",
+"views": 0,
+"engagedViews": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0
+},
+{
+"day": "2026-11-06",
+"views": 0,
+"engagedViews": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0
+},
+{
+"day": "2026-11-07",
+"views": 0,
+"engagedViews": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0
+},
+{
+"day": "2026-11-08",
+"views": 0,
+"engagedViews": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0
+},
+{
+"day": "2026-11-09",
+"views": 0,
+"engagedViews": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0
+},
+{
+"day": "2026-11-10",
+"views": 0,
+"engagedViews": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0
+},
+{
+"day": "2026-11-11",
+"views": 0,
+"engagedViews": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0
+},
+{
+"day": "2026-11-12",
+"views": 0,
+"engagedViews": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0
+},
+{
+"day": "2026-11-13",
+"views": 0,
+"engagedViews": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0
+},
+{
+"day": "2026-11-14",
+"views": 0,
+"engagedViews": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0
+},
+{
+"day": "2026-11-15",
+"views": 0,
+"engagedViews": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0
+},
+{
+"day": "2026-11-16",
+"views": 0,
+"engagedViews": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0
+},
+{
+"day": "2026-11-17",
+"views": 0,
+"engagedViews": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0
+},
+{
+"day": "2026-11-18",
+"views": 0,
+"engagedViews": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0
+},
+{
+"day": "2026-11-19",
+"views": 0,
+"engagedViews": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0
+},
+{
+"day": "2026-11-20",
+"views": 0,
+"engagedViews": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0
+},
+{
+"day": "2026-11-21",
+"views": 0,
+"engagedViews": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0
+},
+{
+"day": "2026-11-22",
+"views": 0,
+"engagedViews": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0
+},
+{
+"day": "2026-11-23",
+"views": 0,
+"engagedViews": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0
+},
+{
+"day": "2026-11-24",
+"views": 0,
+"engagedViews": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0
+},
+{
+"day": "2026-11-25",
+"views": 0,
+"engagedViews": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0
+},
+{
+"day": "2026-11-26",
+"views": 0,
+"engagedViews": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0
+},
+{
+"day": "2026-11-27",
+"views": 0,
+"engagedViews": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0
+},
+{
+"day": "2026-11-28",
+"views": 0,
+"engagedViews": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0
+},
+{
+"day": "2026-11-29",
+"views": 0,
+"engagedViews": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0
+},
+{
+"day": "2026-11-30",
+"views": 0,
+"engagedViews": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0
+},
+{
+"day": "2026-12-01",
+"views": 0,
+"engagedViews": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0
+},
+{
+"day": "2026-12-02",
+"views": 0,
+"engagedViews": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0
+},
+{
+"day": "2026-12-03",
+"views": 0,
+"engagedViews": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0
+},
+{
+"day": "2026-12-04",
+"views": 0,
+"engagedViews": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0
+},
+{
+"day": "2026-12-05",
+"views": 0,
+"engagedViews": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0
+},
+{
+"day": "2026-12-06",
+"views": 0,
+"engagedViews": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0
+}
+]
+},
 "VQFMHMC6OO4": {
 "traffic": [],
 "search_terms": [],
@@ -2863,8 +3283,8 @@
 "traffic": [
 {
 "insightTrafficSourceType": "SHORTS",
-"views": 1170,
-"averageViewPercentage": 51.13999999999999
+"views": 1169,
+"averageViewPercentage": 51.2
 },
 {
 "insightTrafficSourceType": "YT_SEARCH",
@@ -2880,6 +3300,11 @@
 "insightTrafficSourceType": "YT_CHANNEL",
 "views": 6,
 "averageViewPercentage": 6.7299999999999995
+},
+{
+"insightTrafficSourceType": "SOUND_PAGE",
+"views": 1,
+"averageViewPercentage": 9.29
 },
 {
 "insightTrafficSourceType": "NO_LINK_OTHER",
