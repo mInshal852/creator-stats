@@ -35,13 +35,13 @@
 "traffic": [
 {
 "insightTrafficSourceType": "SHORTS",
-"views": 3164,
-"estimatedMinutesWatched": 1549
+"views": 3160,
+"estimatedMinutesWatched": 1548
 },
 {
 "insightTrafficSourceType": "YT_SEARCH",
-"views": 88,
-"estimatedMinutesWatched": 29
+"views": 91,
+"estimatedMinutesWatched": 30
 },
 {
 "insightTrafficSourceType": "YT_CHANNEL",
@@ -262,7 +262,7 @@
 },
 {
 "deviceType": "MOBILE",
-"views": 2921
+"views": 2920
 },
 {
 "deviceType": "TABLET",
@@ -272,8 +272,8 @@
 "subscribed": [
 {
 "subscribedStatus": "UNSUBSCRIBED",
-"views": 3297,
-"averageViewPercentage": 48.37
+"views": 3296,
+"averageViewPercentage": 48.34
 },
 {
 "subscribedStatus": "SUBSCRIBED",
