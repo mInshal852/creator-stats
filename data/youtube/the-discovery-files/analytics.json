@@ -13,8 +13,8 @@
 },
 {
 "video": "oXO2UO4LJUo",
-"views": 1253,
-"engagedViews": 706,
+"views": 1252,
+"engagedViews": 707,
 "estimatedMinutesWatched": 633,
 "averageViewDuration": 50,
 "averageViewPercentage": 51.12,
@@ -45,18 +45,18 @@
 "traffic": [
 {
 "insightTrafficSourceType": "SHORTS",
-"views": 3698,
-"estimatedMinutesWatched": 1777
+"views": 3690,
+"estimatedMinutesWatched": 1773
 },
 {
 "insightTrafficSourceType": "YT_SEARCH",
-"views": 105,
+"views": 106,
 "estimatedMinutesWatched": 35
 },
 {
 "insightTrafficSourceType": "YT_CHANNEL",
-"views": 30,
-"estimatedMinutesWatched": 6
+"views": 33,
+"estimatedMinutesWatched": 9
 },
 {
 "insightTrafficSourceType": "YT_OTHER_PAGE",
@@ -75,6 +75,11 @@
 },
 {
 "insightTrafficSourceType": "SOUND_PAGE",
+"views": 2,
+"estimatedMinutesWatched": 0
+},
+{
+"insightTrafficSourceType": "NOTIFICATION",
 "views": 1,
 "estimatedMinutesWatched": 0
 }
@@ -122,6 +127,10 @@
 },
 {
 "insightTrafficSourceDetail": "125 wheeling",
+"views": 1
+},
+{
+"insightTrafficSourceDetail": "chicago alleyways",
 "views": 1
 },
 {
@@ -174,10 +183,6 @@
 },
 {
 "insightTrafficSourceDetail": "moj app series",
-"views": 1
-},
-{
-"insightTrafficSourceDetail": "pokemon cards",
 "views": 1
 }
 ],
@@ -272,7 +277,7 @@
 },
 {
 "deviceType": "MOBILE",
-"views": 3402
+"views": 3400
 },
 {
 "deviceType": "TABLET",
@@ -282,8 +287,8 @@
 "subscribed": [
 {
 "subscribedStatus": "UNSUBSCRIBED",
-"views": 3850,
-"averageViewPercentage": 47.98
+"views": 3848,
+"averageViewPercentage": 47.96
 },
 {
 "subscribedStatus": "SUBSCRIBED",
@@ -2601,6 +2606,421 @@
 ]
 },
 "per_video": {
+"UYqw6aPBq6Q": {
+"traffic": [],
+"search_terms": [],
+"subscribed": [],
+"countries": [],
+"age_gender": [],
+"daily": [
+{
+"day": "2026-10-12",
+"views": 0,
+"engagedViews": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0
+},
+{
+"day": "2026-10-13",
+"views": 0,
+"engagedViews": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0
+},
+{
+"day": "2026-10-14",
+"views": 0,
+"engagedViews": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0
+},
+{
+"day": "2026-10-15",
+"views": 0,
+"engagedViews": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0
+},
+{
+"day": "2026-10-16",
+"views": 0,
+"engagedViews": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0
+},
+{
+"day": "2026-10-17",
+"views": 0,
+"engagedViews": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0
+},
+{
+"day": "2026-10-18",
+"views": 0,
+"engagedViews": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0
+},
+{
+"day": "2026-10-19",
+"views": 0,
+"engagedViews": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0
+},
+{
+"day": "2026-10-20",
+"views": 0,
+"engagedViews": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0
+},
+{
+"day": "2026-10-21",
+"views": 0,
+"engagedViews": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0
+},
+{
+"day": "2026-10-22",
+"views": 0,
+"engagedViews": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0
+},
+{
+"day": "2026-10-23",
+"views": 0,
+"engagedViews": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0
+},
+{
+"day": "2026-10-24",
+"views": 0,
+"engagedViews": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0
+},
+{
+"day": "2026-10-25",
+"views": 0,
+"engagedViews": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0
+},
+{
+"day": "2026-10-26",
+"views": 0,
+"engagedViews": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0
+},
+{
+"day": "2026-10-27",
+"views": 0,
+"engagedViews": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0
+},
+{
+"day": "2026-10-28",
+"views": 0,
+"engagedViews": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0
+},
+{
+"day": "2026-10-29",
+"views": 0,
+"engagedViews": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0
+},
+{
+"day": "2026-10-30",
+"views": 0,
+"engagedViews": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0
+},
+{
+"day": "2026-10-31",
+"views": 0,
+"engagedViews": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0
+},
+{
+"day": "2026-11-01",
+"views": 0,
+"engagedViews": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0
+},
+{
+"day": "2026-11-02",
+"views": 0,
+"engagedViews": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0
+},
+{
+"day": "2026-11-03",
+"views": 0,
+"engagedViews": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0
+},
+{
+"day": "2026-11-04",
+"views": 0,
+"engagedViews": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0
+},
+{
+"day": "2026-11-05",
+"views": 0,
+"engagedViews": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0
+},
+{
+"day": "2026-11-06",
+"views": 0,
+"engagedViews": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0
+},
+{
+"day": "2026-11-07",
+"views": 0,
+"engagedViews": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0
+},
+{
+"day": "2026-11-08",
+"views": 0,
+"engagedViews": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0
+},
+{
+"day": "2026-11-09",
+"views": 0,
+"engagedViews": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0
+},
+{
+"day": "2026-11-10",
+"views": 0,
+"engagedViews": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0
+},
+{
+"day": "2026-11-11",
+"views": 0,
+"engagedViews": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0
+},
+{
+"day": "2026-11-12",
+"views": 0,
+"engagedViews": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0
+},
+{
+"day": "2026-11-13",
+"views": 0,
+"engagedViews": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0
+},
+{
+"day": "2026-11-14",
+"views": 0,
+"engagedViews": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0
+},
+{
+"day": "2026-11-15",
+"views": 0,
+"engagedViews": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0
+},
+{
+"day": "2026-11-16",
+"views": 0,
+"engagedViews": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0
+},
+{
+"day": "2026-11-17",
+"views": 0,
+"engagedViews": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0
+},
+{
+"day": "2026-11-18",
+"views": 0,
+"engagedViews": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0
+},
+{
+"day": "2026-11-19",
+"views": 0,
+"engagedViews": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0
+},
+{
+"day": "2026-11-20",
+"views": 0,
+"engagedViews": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0
+},
+{
+"day": "2026-11-21",
+"views": 0,
+"engagedViews": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0
+},
+{
+"day": "2026-11-22",
+"views": 0,
+"engagedViews": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0
+},
+{
+"day": "2026-11-23",
+"views": 0,
+"engagedViews": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0
+},
+{
+"day": "2026-11-24",
+"views": 0,
+"engagedViews": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0
+},
+{
+"day": "2026-11-25",
+"views": 0,
+"engagedViews": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0
+},
+{
+"day": "2026-11-26",
+"views": 0,
+"engagedViews": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0
+},
+{
+"day": "2026-11-27",
+"views": 0,
+"engagedViews": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0
+},
+{
+"day": "2026-11-28",
+"views": 0,
+"engagedViews": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0
+},
+{
+"day": "2026-11-29",
+"views": 0,
+"engagedViews": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0
+},
+{
+"day": "2026-11-30",
+"views": 0,
+"engagedViews": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0
+},
+{
+"day": "2026-12-01",
+"views": 0,
+"engagedViews": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0
+},
+{
+"day": "2026-12-02",
+"views": 0,
+"engagedViews": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0
+},
+{
+"day": "2026-12-03",
+"views": 0,
+"engagedViews": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0
+},
+{
+"day": "2026-12-04",
+"views": 0,
+"engagedViews": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0
+},
+{
+"day": "2026-12-05",
+"views": 0,
+"engagedViews": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0
+},
+{
+"day": "2026-12-06",
+"views": 0,
+"engagedViews": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0
+},
+{
+"day": "2026-12-07",
+"views": 0,
+"engagedViews": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0
+},
+{
+"day": "2026-12-08",
+"views": 0,
+"engagedViews": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0
+}
+]
+},
 "InbfK4nrkLA": {
 "traffic": [],
 "search_terms": [],
@@ -3462,8 +3882,8 @@
 "traffic": [
 {
 "insightTrafficSourceType": "SHORTS",
-"views": 1196,
-"averageViewPercentage": 42.58
+"views": 1192,
+"averageViewPercentage": 42.56
 },
 {
 "insightTrafficSourceType": "YT_SEARCH",
@@ -3472,13 +3892,18 @@
 },
 {
 "insightTrafficSourceType": "YT_CHANNEL",
-"views": 3,
-"averageViewPercentage": 8.97
+"views": 6,
+"averageViewPercentage": 47.95
 },
 {
 "insightTrafficSourceType": "YT_OTHER_PAGE",
 "views": 2,
 "averageViewPercentage": 9.61
+},
+{
+"insightTrafficSourceType": "SOUND_PAGE",
+"views": 1,
+"averageViewPercentage": 11.41
 },
 {
 "insightTrafficSourceType": "NO_LINK_OTHER",
@@ -3532,7 +3957,7 @@
 {
 "subscribedStatus": "UNSUBSCRIBED",
 "views": 1226,
-"averageViewPercentage": 42.28
+"averageViewPercentage": 42.34
 },
 {
 "subscribedStatus": "SUBSCRIBED",
@@ -4003,13 +4428,13 @@
 "traffic": [
 {
 "insightTrafficSourceType": "SHORTS",
-"views": 1297,
-"averageViewPercentage": 50.529999999999994
+"views": 1293,
+"averageViewPercentage": 50.49
 },
 {
 "insightTrafficSourceType": "YT_SEARCH",
-"views": 45,
-"averageViewPercentage": 34.19
+"views": 46,
+"averageViewPercentage": 33.39
 },
 {
 "insightTrafficSourceType": "YT_CHANNEL",
@@ -4030,6 +4455,11 @@
 "insightTrafficSourceType": "SUBSCRIBER",
 "views": 1,
 "averageViewPercentage": 8.92
+},
+{
+"insightTrafficSourceType": "NOTIFICATION",
+"views": 1,
+"averageViewPercentage": 0
 }
 ],
 "search_terms": [
@@ -4048,6 +4478,10 @@
 {
 "insightTrafficSourceDetail": "threading machine",
 "views": 2
+},
+{
+"insightTrafficSourceDetail": "chicago alleyways",
+"views": 1
 },
 {
 "insightTrafficSourceDetail": "descavory in hindi",
@@ -4081,8 +4515,8 @@
 "subscribed": [
 {
 "subscribedStatus": "UNSUBSCRIBED",
-"views": 1361,
-"averageViewPercentage": 49.9
+"views": 1359,
+"averageViewPercentage": 49.82
 },
 {
 "subscribedStatus": "SUBSCRIBED",
@@ -5096,8 +5530,8 @@
 },
 {
 "day": "2026-12-06",
-"views": 1036,
-"engagedViews": 589,
+"views": 1035,
+"engagedViews": 590,
 "averageViewPercentage": 52.54,
 "subscribersGained": 1
 },
