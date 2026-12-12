@@ -3,9 +3,9 @@
 "videos": [
 {
 "video": "MZHbit7HWtQ",
-"views": 1382,
-"engagedViews": 873,
-"estimatedMinutesWatched": 719,
+"views": 1380,
+"engagedViews": 872,
+"estimatedMinutesWatched": 718,
 "averageViewDuration": 46,
 "averageViewPercentage": 49.7,
 "subscribersGained": 3,
@@ -34,8 +34,8 @@
 {
 "video": "VQFMHMC6OO4",
 "views": 1232,
-"engagedViews": 841,
-"estimatedMinutesWatched": 478,
+"engagedViews": 842,
+"estimatedMinutesWatched": 479,
 "averageViewDuration": 32,
 "averageViewPercentage": 42.24,
 "subscribersGained": 2,
@@ -5053,7 +5053,7 @@
 {
 "day": "2026-12-07",
 "views": 731,
-"engagedViews": 508,
+"engagedViews": 509,
 "averageViewPercentage": 41.03,
 "subscribersGained": 2
 },
@@ -5621,8 +5621,8 @@
 },
 {
 "day": "2026-12-07",
-"views": 1257,
-"engagedViews": 801,
+"views": 1255,
+"engagedViews": 800,
 "averageViewPercentage": 49.19,
 "subscribersGained": 2
 },
