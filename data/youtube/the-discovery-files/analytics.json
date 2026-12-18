@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-17",
+"updated": "2026-12-18",
 "videos": [
 {
 "video": "HmvNGoYfm2g",
@@ -85,13 +85,13 @@
 "traffic": [
 {
 "insightTrafficSourceType": "SHORTS",
-"views": 9182,
+"views": 9180,
 "estimatedMinutesWatched": 4379
 },
 {
 "insightTrafficSourceType": "YT_SEARCH",
-"views": 306,
-"estimatedMinutesWatched": 117
+"views": 312,
+"estimatedMinutesWatched": 120
 },
 {
 "insightTrafficSourceType": "YT_CHANNEL",
@@ -333,7 +333,7 @@
 },
 {
 "deviceType": "TV",
-"views": 739
+"views": 743
 },
 {
 "deviceType": "MOBILE",
@@ -347,8 +347,8 @@
 "subscribed": [
 {
 "subscribedStatus": "UNSUBSCRIBED",
-"views": 9576,
-"averageViewPercentage": 47.5
+"views": 9580,
+"averageViewPercentage": 47.49
 },
 {
 "subscribedStatus": "SUBSCRIBED",
@@ -357,15 +357,6 @@
 }
 ],
 "daily": [
-{
-"day": "2026-09-18",
-"views": 0,
-"engagedViews": 0,
-"estimatedMinutesWatched": 0,
-"averageViewPercentage": 0,
-"subscribersGained": 0,
-"subscribersLost": 0
-},
 {
 "day": "2026-09-19",
 "views": 0,
@@ -1672,8 +1663,8 @@
 "HmvNGoYfm2g": [
 [
 0.01,
-1.132,
-0.479
+1.133,
+0.48
 ],
 [
 0.02,
@@ -1683,7 +1674,7 @@
 [
 0.03,
 1.05,
-0.322
+0.323
 ],
 [
 0.04,
@@ -1703,17 +1694,17 @@
 [
 0.07,
 0.949,
-0.226
+0.227
 ],
 [
 0.08,
 0.869,
-0.223
+0.224
 ],
 [
 0.09,
 0.82,
-0.222
+0.223
 ],
 [
 0.1,
@@ -1722,38 +1713,38 @@
 ],
 [
 0.11,
-0.745,
+0.746,
 0.225
 ],
 [
 0.12,
-0.713,
+0.714,
 0.228
 ],
 [
 0.13,
-0.698,
+0.699,
 0.232
 ],
 [
 0.14,
-0.689,
+0.69,
 0.235
 ],
 [
 0.15,
-0.685,
+0.686,
 0.239
 ],
 [
 0.16,
-0.674,
+0.675,
 0.243
 ],
 [
 0.17,
 0.66,
-0.249
+0.248
 ],
 [
 0.18,
@@ -1778,7 +1769,7 @@
 [
 0.22,
 0.627,
-0.289
+0.288
 ],
 [
 0.23,
@@ -1833,7 +1824,7 @@
 [
 0.33,
 0.572,
-0.322
+0.323
 ],
 [
 0.34,
@@ -1843,7 +1834,7 @@
 [
 0.35,
 0.553,
-0.319
+0.32
 ],
 [
 0.36,
@@ -1868,21 +1859,21 @@
 [
 0.4,
 0.533,
-0.297
+0.298
 ],
 [
 0.41,
 0.521,
-0.296
+0.297
 ],
 [
 0.42,
 0.515,
-0.297
+0.298
 ],
 [
 0.43,
-0.514,
+0.515,
 0.301
 ],
 [
@@ -1893,7 +1884,7 @@
 [
 0.45,
 0.505,
-0.308
+0.309
 ],
 [
 0.46,
@@ -1922,98 +1913,98 @@
 ],
 [
 0.51,
-0.474,
+0.475,
 0.321
 ],
 [
 0.52,
-0.454,
-0.324
+0.455,
+0.323
 ],
 [
 0.53,
-0.427,
-0.327
+0.428,
+0.326
 ],
 [
 0.54,
-0.422,
-0.33
+0.423,
+0.329
 ],
 [
 0.55,
-0.416,
-0.332
+0.417,
+0.331
 ],
 [
 0.56,
-0.412,
-0.335
+0.413,
+0.334
 ],
 [
 0.57,
-0.408,
-0.337
+0.409,
+0.336
 ],
 [
 0.58,
-0.406,
-0.34
+0.407,
+0.338
 ],
 [
 0.59,
 0.403,
-0.341
+0.34
 ],
 [
 0.6,
 0.401,
-0.341
+0.34
 ],
 [
 0.61,
 0.398,
-0.34
+0.338
 ],
 [
 0.62,
 0.392,
-0.337
+0.335
 ],
 [
 0.63,
 0.392,
-0.333
+0.331
 ],
 [
 0.64,
 0.39,
-0.328
+0.326
 ],
 [
 0.65,
 0.389,
-0.322
+0.32
 ],
 [
 0.66,
 0.388,
-0.313
+0.312
 ],
 [
 0.67,
 0.386,
-0.303
+0.302
 ],
 [
 0.68,
 0.38,
-0.291
+0.29
 ],
 [
 0.69,
 0.377,
-0.279
+0.278
 ],
 [
 0.7,
@@ -2043,12 +2034,12 @@
 [
 0.75,
 0.361,
-0.232
+0.233
 ],
 [
 0.76,
 0.352,
-0.228
+0.229
 ],
 [
 0.77,
@@ -2063,22 +2054,22 @@
 [
 0.79,
 0.318,
-0.223
+0.224
 ],
 [
 0.8,
 0.313,
-0.224
+0.225
 ],
 [
 0.81,
 0.31,
-0.226
+0.227
 ],
 [
 0.82,
 0.304,
-0.228
+0.229
 ],
 [
 0.83,
@@ -2088,87 +2079,87 @@
 [
 0.84,
 0.289,
-0.236
+0.237
 ],
 [
 0.85,
 0.276,
-0.243
+0.244
 ],
 [
 0.86,
 0.255,
-0.252
+0.253
 ],
 [
 0.87,
-0.247,
-0.263
+0.248,
+0.264
 ],
 [
 0.88,
-0.241,
-0.278
+0.242,
+0.279
 ],
 [
 0.89,
-0.237,
-0.294
+0.238,
+0.295
 ],
 [
 0.9,
 0.231,
-0.311
+0.312
 ],
 [
 0.91,
-0.221,
-0.326
+0.222,
+0.327
 ],
 [
 0.92,
-0.22,
-0.34
+0.221,
+0.341
 ],
 [
 0.93,
-0.219,
-0.353
+0.22,
+0.354
 ],
 [
 0.94,
-0.213,
-0.366
+0.214,
+0.367
 ],
 [
 0.95,
-0.202,
-0.38
+0.203,
+0.382
 ],
 [
 0.96,
-0.192,
-0.395
+0.193,
+0.396
 ],
 [
 0.97,
-0.189,
-0.41
+0.19,
+0.411
 ],
 [
 0.98,
-0.184,
-0.427
+0.185,
+0.428
 ],
 [
 0.99,
-0.182,
-0.444
+0.183,
+0.445
 ],
 [
 1,
-0.179,
-0.459
+0.18,
+0.46
 ]
 ],
 "UYqw6aPBq6Q": [
@@ -5306,13 +5297,6 @@
 ],
 "daily": [
 {
-"day": "2026-10-18",
-"views": 0,
-"engagedViews": 0,
-"averageViewPercentage": 0,
-"subscribersGained": 0
-},
-{
 "day": "2026-10-19",
 "views": 0,
 "engagedViews": 0,
@@ -5724,13 +5708,13 @@
 "traffic": [
 {
 "insightTrafficSourceType": "SHORTS",
-"views": 1394,
-"averageViewPercentage": 48.6
+"views": 1392,
+"averageViewPercentage": 48.5
 },
 {
 "insightTrafficSourceType": "YT_SEARCH",
-"views": 50,
-"averageViewPercentage": 43.27
+"views": 56,
+"averageViewPercentage": 45.3
 },
 {
 "insightTrafficSourceType": "YT_CHANNEL",
@@ -5791,7 +5775,7 @@
 "views": 1
 },
 {
-"insightTrafficSourceDetail": "main hun papa ki pari tu hai man ka magarmacch",
+"insightTrafficSourceDetail": "jalpari",
 "views": 1
 },
 {
@@ -5818,8 +5802,8 @@
 "subscribed": [
 {
 "subscribedStatus": "UNSUBSCRIBED",
-"views": 1455,
-"averageViewPercentage": 48.41
+"views": 1459,
+"averageViewPercentage": 48.36
 },
 {
 "subscribedStatus": "SUBSCRIBED",
@@ -5898,13 +5882,6 @@
 }
 ],
 "daily": [
-{
-"day": "2026-10-18",
-"views": 0,
-"engagedViews": 0,
-"averageViewPercentage": 0,
-"subscribersGained": 0
-},
 {
 "day": "2026-10-19",
 "views": 0,
@@ -6407,13 +6384,6 @@
 }
 ],
 "daily": [
-{
-"day": "2026-10-18",
-"views": 0,
-"engagedViews": 0,
-"averageViewPercentage": 0,
-"subscribersGained": 0
-},
 {
 "day": "2026-10-19",
 "views": 0,
@@ -6977,13 +6947,6 @@
 ],
 "daily": [
 {
-"day": "2026-10-18",
-"views": 0,
-"engagedViews": 0,
-"averageViewPercentage": 0,
-"subscribersGained": 0
-},
-{
 "day": "2026-10-19",
 "views": 0,
 "engagedViews": 0,
@@ -7414,52 +7377,6 @@
 "averageViewPercentage": 0
 }
 ],
-"search_terms": [
-{
-"insightTrafficSourceDetail": "marwat song",
-"views": 2
-},
-{
-"insightTrafficSourceDetail": "sheru bhai ka mystery box",
-"views": 2
-},
-{
-"insightTrafficSourceDetail": "gun",
-"views": 1
-},
-{
-"insightTrafficSourceDetail": "how to make rubber band car",
-"views": 1
-},
-{
-"insightTrafficSourceDetail": "i payal",
-"views": 1
-},
-{
-"insightTrafficSourceDetail": "rangdari wala",
-"views": 1
-},
-{
-"insightTrafficSourceDetail": "sheru bhai ka game",
-"views": 1
-},
-{
-"insightTrafficSourceDetail": "sheru wala",
-"views": 1
-},
-{
-"insightTrafficSourceDetail": "shorts",
-"views": 1
-},
-{
-"insightTrafficSourceDetail": "tum tum funny video",
-"views": 1
-},
-{
-"insightTrafficSourceDetail": "yeti",
-"views": 1
-}
-],
 "subscribed": [
 {
 "subscribedStatus": "UNSUBSCRIBED",
@@ -7543,13 +7460,6 @@
 }
 ],
 "daily": [
-{
-"day": "2026-10-18",
-"views": 0,
-"engagedViews": 0,
-"averageViewPercentage": 0,
-"subscribersGained": 0
-},
 {
 "day": "2026-10-19",
 "views": 0,
@@ -8120,13 +8030,6 @@
 ],
 "daily": [
 {
-"day": "2026-10-18",
-"views": 0,
-"engagedViews": 0,
-"averageViewPercentage": 0,
-"subscribersGained": 0
-},
-{
 "day": "2026-10-19",
 "views": 0,
 "engagedViews": 0,
@@ -8696,13 +8599,6 @@
 ],
 "daily": [
 {
-"day": "2026-10-18",
-"views": 0,
-"engagedViews": 0,
-"averageViewPercentage": 0,
-"subscribersGained": 0
-},
-{
 "day": "2026-10-19",
 "views": 0,
 "engagedViews": 0,
@@ -9264,13 +9160,6 @@
 }
 ],
 "daily": [
-{
-"day": "2026-10-18",
-"views": 0,
-"engagedViews": 0,
-"averageViewPercentage": 0,
-"subscribersGained": 0
-},
 {
 "day": "2026-10-19",
 "views": 0,
