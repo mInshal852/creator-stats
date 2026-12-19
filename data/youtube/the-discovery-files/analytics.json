@@ -1,11 +1,11 @@
 {
-"updated": "2026-12-18",
+"updated": "2026-12-19",
 "videos": [
 {
 "video": "HmvNGoYfm2g",
-"views": 1473,
-"engagedViews": 1011,
-"estimatedMinutesWatched": 796,
+"views": 1477,
+"engagedViews": 1012,
+"estimatedMinutesWatched": 799,
 "averageViewDuration": 44,
 "averageViewPercentage": 48.45,
 "subscribersGained": 2,
@@ -85,7 +85,7 @@
 "traffic": [
 {
 "insightTrafficSourceType": "SHORTS",
-"views": 9205,
+"views": 9201,
 "estimatedMinutesWatched": 4394
 },
 {
@@ -110,7 +110,7 @@
 },
 {
 "insightTrafficSourceType": "NOTIFICATION",
-"views": 4,
+"views": 5,
 "estimatedMinutesWatched": 0
 },
 {
@@ -337,7 +337,7 @@
 },
 {
 "deviceType": "MOBILE",
-"views": 8447
+"views": 8444
 },
 {
 "deviceType": "TABLET",
@@ -347,8 +347,8 @@
 "subscribed": [
 {
 "subscribedStatus": "UNSUBSCRIBED",
-"views": 9618,
-"averageViewPercentage": 47.5
+"views": 9615,
+"averageViewPercentage": 47.51
 },
 {
 "subscribedStatus": "SUBSCRIBED",
@@ -357,15 +357,6 @@
 }
 ],
 "daily": [
-{
-"day": "2026-09-19",
-"views": 0,
-"engagedViews": 0,
-"estimatedMinutesWatched": 0,
-"averageViewPercentage": 0,
-"subscribersGained": 0,
-"subscribersLost": 0
-},
 {
 "day": "2026-09-20",
 "views": 0,
@@ -1171,12 +1162,12 @@
 [
 0.01,
 1.09,
-0.436
+0.437
 ],
 [
 0.02,
-1.067,
-0.347
+1.068,
+0.348
 ],
 [
 0.03,
@@ -1191,12 +1182,12 @@
 [
 0.05,
 1.028,
-0.224
+0.225
 ],
 [
 0.06,
 0.958,
-0.211
+0.212
 ],
 [
 0.07,
@@ -1206,17 +1197,17 @@
 [
 0.08,
 0.872,
-0.194
+0.195
 ],
 [
 0.09,
-0.784,
+0.783,
 0.189
 ],
 [
 0.1,
-0.732,
-0.185
+0.731,
+0.186
 ],
 [
 0.11,
@@ -1225,13 +1216,13 @@
 ],
 [
 0.12,
-0.647,
+0.646,
 0.181
 ],
 [
 0.13,
-0.613,
-0.179
+0.612,
+0.18
 ],
 [
 0.14,
@@ -1240,68 +1231,68 @@
 ],
 [
 0.15,
-0.578,
+0.579,
 0.182
 ],
 [
 0.16,
-0.559,
-0.186
+0.56,
+0.187
 ],
 [
 0.17,
-0.547,
-0.193
+0.548,
+0.194
 ],
 [
 0.18,
-0.533,
-0.204
+0.534,
+0.205
 ],
 [
 0.19,
-0.529,
-0.217
+0.53,
+0.218
 ],
 [
 0.2,
-0.528,
-0.233
+0.529,
+0.234
 ],
 [
 0.21,
-0.528,
-0.253
+0.529,
+0.254
 ],
 [
 0.22,
-0.524,
-0.274
+0.525,
+0.275
 ],
 [
 0.23,
-0.519,
-0.297
+0.52,
+0.298
 ],
 [
 0.24,
-0.512,
-0.32
+0.513,
+0.322
 ],
 [
 0.25,
-0.509,
-0.345
+0.51,
+0.346
 ],
 [
 0.26,
-0.505,
-0.37
+0.506,
+0.371
 ],
 [
 0.27,
 0.504,
-0.395
+0.396
 ],
 [
 0.28,
@@ -1310,42 +1301,42 @@
 ],
 [
 0.29,
-0.502,
-0.44
+0.503,
+0.441
 ],
 [
 0.3,
-0.502,
-0.459
+0.503,
+0.46
 ],
 [
 0.31,
-0.5,
-0.474
+0.501,
+0.475
 ],
 [
 0.32,
-0.496,
-0.486
+0.497,
+0.487
 ],
 [
 0.33,
-0.495,
-0.496
+0.496,
+0.497
 ],
 [
 0.34,
-0.495,
+0.496,
 0.505
 ],
 [
 0.35,
-0.495,
+0.496,
 0.512
 ],
 [
 0.36,
-0.491,
+0.492,
 0.519
 ],
 [
@@ -1360,32 +1351,32 @@
 ],
 [
 0.39,
-0.488,
+0.489,
 0.533
 ],
 [
 0.4,
-0.481,
+0.482,
 0.536
 ],
 [
 0.41,
-0.479,
+0.48,
 0.536
 ],
 [
 0.42,
-0.476,
+0.477,
 0.535
 ],
 [
 0.43,
-0.474,
+0.475,
 0.534
 ],
 [
 0.44,
-0.472,
+0.473,
 0.534
 ],
 [
@@ -1395,22 +1386,22 @@
 ],
 [
 0.46,
-0.469,
+0.47,
 0.536
 ],
 [
 0.47,
-0.472,
+0.473,
 0.537
 ],
 [
 0.48,
-0.469,
+0.47,
 0.537
 ],
 [
 0.49,
-0.467,
+0.468,
 0.534
 ],
 [
@@ -1420,12 +1411,12 @@
 ],
 [
 0.51,
-0.455,
+0.456,
 0.524
 ],
 [
 0.52,
-0.453,
+0.454,
 0.517
 ],
 [
@@ -1435,22 +1426,22 @@
 ],
 [
 0.54,
-0.453,
+0.454,
 0.503
 ],
 [
 0.55,
-0.45,
+0.451,
 0.497
 ],
 [
 0.56,
-0.448,
+0.449,
 0.492
 ],
 [
 0.57,
-0.448,
+0.449,
 0.487
 ],
 [
@@ -1460,17 +1451,17 @@
 ],
 [
 0.59,
-0.436,
+0.437,
 0.479
 ],
 [
 0.6,
-0.432,
+0.433,
 0.477
 ],
 [
 0.61,
-0.432,
+0.433,
 0.477
 ],
 [
@@ -1480,52 +1471,52 @@
 ],
 [
 0.63,
-0.427,
+0.428,
 0.481
 ],
 [
 0.64,
-0.427,
+0.428,
 0.486
 ],
 [
 0.65,
-0.427,
+0.428,
 0.493
 ],
 [
 0.66,
-0.427,
+0.428,
 0.502
 ],
 [
 0.67,
-0.427,
+0.428,
 0.511
 ],
 [
 0.68,
-0.424,
+0.425,
 0.521
 ],
 [
 0.69,
-0.422,
+0.423,
 0.529
 ],
 [
 0.7,
-0.422,
+0.423,
 0.537
 ],
 [
 0.71,
-0.42,
+0.421,
 0.545
 ],
 [
 0.72,
-0.417,
+0.418,
 0.552
 ],
 [
@@ -1535,7 +1526,7 @@
 ],
 [
 0.74,
-0.41,
+0.411,
 0.567
 ],
 [
@@ -1555,7 +1546,7 @@
 ],
 [
 0.78,
-0.41,
+0.411,
 0.578
 ],
 [
@@ -1580,12 +1571,12 @@
 ],
 [
 0.83,
-0.403,
+0.404,
 0.527
 ],
 [
 0.84,
-0.401,
+0.402,
 0.501
 ],
 [
@@ -1605,37 +1596,37 @@
 ],
 [
 0.88,
-0.398,
+0.399,
 0.352
 ],
 [
 0.89,
-0.396,
+0.397,
 0.311
 ],
 [
 0.9,
-0.396,
+0.397,
 0.276
 ],
 [
 0.91,
-0.391,
+0.392,
 0.247
 ],
 [
 0.92,
-0.384,
+0.385,
 0.227
 ],
 [
 0.93,
-0.377,
+0.378,
 0.214
 ],
 [
 0.94,
-0.375,
+0.376,
 0.205
 ],
 [
@@ -1645,7 +1636,7 @@
 ],
 [
 0.96,
-0.325,
+0.326,
 0.197
 ],
 [
@@ -5189,8 +5180,8 @@
 "traffic": [
 {
 "insightTrafficSourceType": "SHORTS",
-"views": 844,
-"averageViewPercentage": 49.15
+"views": 840,
+"averageViewPercentage": 49.22
 },
 {
 "insightTrafficSourceType": "YT_CHANNEL",
@@ -5219,7 +5210,7 @@
 },
 {
 "insightTrafficSourceType": "NOTIFICATION",
-"views": 1,
+"views": 2,
 "averageViewPercentage": 0
 },
 {
@@ -5240,13 +5231,17 @@
 {
 "insightTrafficSourceDetail": "dash empire",
 "views": 1
+},
+{
+"insightTrafficSourceDetail": "papa papa child video",
+"views": 1
 }
 ],
 "subscribed": [
 {
 "subscribedStatus": "UNSUBSCRIBED",
-"views": 877,
-"averageViewPercentage": 48.73
+"views": 874,
+"averageViewPercentage": 48.79
 },
 {
 "subscribedStatus": "SUBSCRIBED",
@@ -5305,13 +5300,6 @@
 }
 ],
 "daily": [
-{
-"day": "2026-10-19",
-"views": 0,
-"engagedViews": 0,
-"averageViewPercentage": 0,
-"subscribersGained": 0
-},
 {
 "day": "2026-10-20",
 "views": 0,
@@ -5904,13 +5892,6 @@
 ],
 "daily": [
 {
-"day": "2026-10-19",
-"views": 0,
-"engagedViews": 0,
-"averageViewPercentage": 0,
-"subscribersGained": 0
-},
-{
 "day": "2026-10-20",
 "views": 0,
 "engagedViews": 0,
@@ -6297,8 +6278,8 @@
 },
 {
 "day": "2026-12-14",
-"views": 1381,
-"engagedViews": 957,
+"views": 1385,
+"engagedViews": 958,
 "averageViewPercentage": 47.57,
 "subscribersGained": 2
 },
@@ -6412,13 +6393,6 @@
 }
 ],
 "daily": [
-{
-"day": "2026-10-19",
-"views": 0,
-"engagedViews": 0,
-"averageViewPercentage": 0,
-"subscribersGained": 0
-},
 {
 "day": "2026-10-20",
 "views": 0,
@@ -6982,13 +6956,6 @@
 ],
 "daily": [
 {
-"day": "2026-10-19",
-"views": 0,
-"engagedViews": 0,
-"averageViewPercentage": 0,
-"subscribersGained": 0
-},
-{
 "day": "2026-10-20",
 "views": 0,
 "engagedViews": 0,
@@ -7419,6 +7386,52 @@
 "averageViewPercentage": 0
 }
 ],
+"search_terms": [
+{
+"insightTrafficSourceDetail": "marwat song",
+"views": 2
+},
+{
+"insightTrafficSourceDetail": "sheru bhai ka mystery box",
+"views": 2
+},
+{
+"insightTrafficSourceDetail": "gun",
+"views": 1
+},
+{
+"insightTrafficSourceDetail": "how to make rubber band car",
+"views": 1
+},
+{
+"insightTrafficSourceDetail": "i payal",
+"views": 1
+},
+{
+"insightTrafficSourceDetail": "rangdari wala",
+"views": 1
+},
+{
+"insightTrafficSourceDetail": "sheru bhai ka game",
+"views": 1
+},
+{
+"insightTrafficSourceDetail": "sheru wala",
+"views": 1
+},
+{
+"insightTrafficSourceDetail": "shorts",
+"views": 1
+},
+{
+"insightTrafficSourceDetail": "tum tum funny video",
+"views": 1
+},
+{
+"insightTrafficSourceDetail": "yeti",
+"views": 1
+}
+],
 "subscribed": [
 {
 "subscribedStatus": "UNSUBSCRIBED",
@@ -7502,13 +7515,6 @@
 }
 ],
 "daily": [
-{
-"day": "2026-10-19",
-"views": 0,
-"engagedViews": 0,
-"averageViewPercentage": 0,
-"subscribersGained": 0
-},
 {
 "day": "2026-10-20",
 "views": 0,
@@ -8079,13 +8085,6 @@
 ],
 "daily": [
 {
-"day": "2026-10-19",
-"views": 0,
-"engagedViews": 0,
-"averageViewPercentage": 0,
-"subscribersGained": 0
-},
-{
 "day": "2026-10-20",
 "views": 0,
 "engagedViews": 0,
@@ -8655,13 +8654,6 @@
 ],
 "daily": [
 {
-"day": "2026-10-19",
-"views": 0,
-"engagedViews": 0,
-"averageViewPercentage": 0,
-"subscribersGained": 0
-},
-{
 "day": "2026-10-20",
 "views": 0,
 "engagedViews": 0,
@@ -9223,13 +9215,6 @@
 }
 ],
 "daily": [
-{
-"day": "2026-10-19",
-"views": 0,
-"engagedViews": 0,
-"averageViewPercentage": 0,
-"subscribersGained": 0
-},
 {
 "day": "2026-10-20",
 "views": 0,
