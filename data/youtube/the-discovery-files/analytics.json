@@ -6,8 +6,8 @@
 "views": 1481,
 "engagedViews": 1014,
 "estimatedMinutesWatched": 800,
-"averageViewDuration": 44,
-"averageViewPercentage": 48.45,
+"averageViewDuration": 45,
+"averageViewPercentage": 48.41,
 "subscribersGained": 2,
 "shares": 0
 },
@@ -63,11 +63,11 @@
 },
 {
 "video": "fcbs5ye3lIY",
-"views": 882,
-"engagedViews": 579,
+"views": 879,
+"engagedViews": 578,
 "estimatedMinutesWatched": 518,
 "averageViewDuration": 51,
-"averageViewPercentage": 48.67,
+"averageViewPercentage": 48.74,
 "subscribersGained": 3,
 "shares": 1
 },
@@ -1118,7 +1118,7 @@
 "views": 1388,
 "engagedViews": 960,
 "estimatedMinutesWatched": 741,
-"averageViewPercentage": 47.57,
+"averageViewPercentage": 47.53,
 "subscribersGained": 2,
 "subscribersLost": 0
 },
@@ -1127,7 +1127,7 @@
 "views": 937,
 "engagedViews": 609,
 "estimatedMinutesWatched": 559,
-"averageViewPercentage": 49.97,
+"averageViewPercentage": 50.029999999999994,
 "subscribersGained": 4,
 "subscribersLost": 1
 },
@@ -5687,9 +5687,9 @@
 },
 {
 "day": "2026-12-15",
-"views": 861,
-"engagedViews": 565,
-"averageViewPercentage": 48.86,
+"views": 858,
+"engagedViews": 564,
+"averageViewPercentage": 48.93,
 "subscribersGained": 3
 },
 {
@@ -6273,7 +6273,7 @@
 "day": "2026-12-14",
 "views": 1385,
 "engagedViews": 958,
-"averageViewPercentage": 47.57,
+"averageViewPercentage": 47.52,
 "subscribersGained": 2
 },
 {
@@ -9097,6 +9097,44 @@
 "insightTrafficSourceType": "NO_LINK_OTHER",
 "views": 0,
 "averageViewPercentage": 0
+}
+],
+"search_terms": [
+{
+"insightTrafficSourceDetail": "discovery science",
+"views": 3
+},
+{
+"insightTrafficSourceDetail": "discovery",
+"views": 2
+},
+{
+"insightTrafficSourceDetail": "discovery machine",
+"views": 2
+},
+{
+"insightTrafficSourceDetail": "pichhwada cartoon",
+"views": 2
+},
+{
+"insightTrafficSourceDetail": "dhadkan machine",
+"views": 1
+},
+{
+"insightTrafficSourceDetail": "discovery science in hindi",
+"views": 1
+},
+{
+"insightTrafficSourceDetail": "mitti de baway drama 23 episode",
+"views": 1
+},
+{
+"insightTrafficSourceDetail": "pokemon cards",
+"views": 1
+},
+{
+"insightTrafficSourceDetail": "spin dost",
+"views": 1
 }
 ],
 "subscribed": [
