@@ -3,11 +3,11 @@
 "videos": [
 {
 "video": "HmvNGoYfm2g",
-"views": 1489,
-"engagedViews": 1016,
+"views": 1491,
+"engagedViews": 1017,
 "estimatedMinutesWatched": 803,
 "averageViewDuration": 45,
-"averageViewPercentage": 48.45,
+"averageViewPercentage": 48.41,
 "subscribersGained": 2,
 "shares": 0
 },
@@ -43,7 +43,7 @@
 },
 {
 "video": "InbfK4nrkLA",
-"views": 1250,
+"views": 1252,
 "engagedViews": 758,
 "estimatedMinutesWatched": 535,
 "averageViewDuration": 39,
@@ -53,7 +53,7 @@
 },
 {
 "video": "VQFMHMC6OO4",
-"views": 1243,
+"views": 1244,
 "engagedViews": 847,
 "estimatedMinutesWatched": 484,
 "averageViewDuration": 32,
@@ -73,7 +73,7 @@
 },
 {
 "video": "UYqw6aPBq6Q",
-"views": 728,
+"views": 729,
 "engagedViews": 410,
 "estimatedMinutesWatched": 369,
 "averageViewDuration": 50,
@@ -90,7 +90,7 @@
 },
 {
 "insightTrafficSourceType": "YT_SEARCH",
-"views": 327,
+"views": 332,
 "estimatedMinutesWatched": 127
 },
 {
@@ -105,7 +105,7 @@
 },
 {
 "insightTrafficSourceType": "SUBSCRIBER",
-"views": 9,
+"views": 10,
 "estimatedMinutesWatched": 3
 },
 {
@@ -337,7 +337,7 @@
 },
 {
 "deviceType": "MOBILE",
-"views": 8480
+"views": 8486
 },
 {
 "deviceType": "TABLET",
@@ -347,8 +347,8 @@
 "subscribed": [
 {
 "subscribedStatus": "UNSUBSCRIBED",
-"views": 9633,
-"averageViewPercentage": 47.5
+"views": 9639,
+"averageViewPercentage": 47.49
 },
 {
 "subscribedStatus": "SUBSCRIBED",
@@ -1148,6 +1148,15 @@
 "averageViewPercentage": 60.46,
 "subscribersGained": 2,
 "subscribersLost": 0
+},
+{
+"day": "2026-12-20",
+"views": 6,
+"engagedViews": 1,
+"estimatedMinutesWatched": 0,
+"averageViewPercentage": 1.94,
+"subscribersGained": 0,
+"subscribersLost": 0
 }
 ],
 "before": [
@@ -1664,82 +1673,82 @@
 [
 0.01,
 1.134,
-0.482
+0.481
 ],
 [
 0.02,
 1.066,
-0.4
+0.399
 ],
 [
 0.03,
-1.051,
+1.05,
 0.324
 ],
 [
 0.04,
-1.036,
-0.276
+1.035,
+0.275
 ],
 [
 0.05,
-1.025,
+1.024,
 0.248
 ],
 [
 0.06,
-0.987,
+0.986,
 0.234
 ],
 [
 0.07,
-0.95,
+0.949,
 0.227
 ],
 [
 0.08,
-0.868,
+0.867,
 0.224
 ],
 [
 0.09,
-0.819,
+0.818,
 0.223
 ],
 [
 0.1,
 0.788,
-0.224
+0.223
 ],
 [
 0.11,
-0.745,
+0.744,
 0.226
 ],
 [
 0.12,
-0.714,
+0.713,
 0.229
 ],
 [
 0.13,
-0.699,
+0.698,
 0.233
 ],
 [
 0.14,
-0.69,
+0.689,
 0.236
 ],
 [
 0.15,
-0.686,
+0.685,
 0.24
 ],
 [
 0.16,
-0.675,
-0.245
+0.674,
+0.244
 ],
 [
 0.17,
@@ -1748,28 +1757,28 @@
 ],
 [
 0.18,
-0.652,
+0.651,
 0.257
 ],
 [
 0.19,
-0.647,
+0.646,
 0.265
 ],
 [
 0.2,
-0.64,
+0.639,
 0.274
 ],
 [
 0.21,
-0.636,
-0.283
+0.635,
+0.282
 ],
 [
 0.22,
-0.628,
-0.292
+0.627,
+0.291
 ],
 [
 0.23,
@@ -1778,7 +1787,7 @@
 ],
 [
 0.24,
-0.617,
+0.616,
 0.308
 ],
 [
@@ -1798,37 +1807,37 @@
 ],
 [
 0.28,
-0.595,
+0.594,
 0.327
 ],
 [
 0.29,
-0.593,
+0.592,
 0.327
 ],
 [
 0.3,
-0.591,
+0.59,
 0.327
 ],
 [
 0.31,
-0.586,
+0.585,
 0.328
 ],
 [
 0.32,
-0.582,
+0.581,
 0.328
 ],
 [
 0.33,
-0.574,
+0.573,
 0.329
 ],
 [
 0.34,
-0.566,
+0.565,
 0.328
 ],
 [
@@ -1863,32 +1872,32 @@
 ],
 [
 0.41,
-0.523,
+0.522,
 0.298
 ],
 [
 0.42,
-0.517,
+0.516,
 0.299
 ],
 [
 0.43,
-0.516,
+0.515,
 0.302
 ],
 [
 0.44,
-0.513,
+0.512,
 0.306
 ],
 [
 0.45,
-0.507,
+0.506,
 0.31
 ],
 [
 0.46,
-0.499,
+0.498,
 0.312
 ],
 [
@@ -1918,7 +1927,7 @@
 ],
 [
 0.52,
-0.456,
+0.455,
 0.326
 ],
 [
@@ -1948,52 +1957,52 @@
 ],
 [
 0.58,
-0.409,
+0.408,
 0.343
 ],
 [
 0.59,
-0.405,
+0.404,
 0.345
 ],
 [
 0.6,
-0.403,
+0.402,
 0.345
 ],
 [
 0.61,
-0.4,
+0.399,
 0.343
 ],
 [
 0.62,
-0.394,
+0.393,
 0.341
 ],
 [
 0.63,
-0.394,
+0.393,
 0.337
 ],
 [
 0.64,
-0.392,
+0.391,
 0.332
 ],
 [
 0.65,
-0.391,
+0.39,
 0.326
 ],
 [
 0.66,
-0.39,
+0.389,
 0.318
 ],
 [
 0.67,
-0.388,
+0.387,
 0.308
 ],
 [
@@ -2043,12 +2052,12 @@
 ],
 [
 0.77,
-0.339,
+0.338,
 0.232
 ],
 [
 0.78,
-0.328,
+0.327,
 0.23
 ],
 [
@@ -2083,7 +2092,7 @@
 ],
 [
 0.85,
-0.278,
+0.277,
 0.25
 ],
 [
@@ -2123,12 +2132,12 @@
 ],
 [
 0.93,
-0.221,
+0.22,
 0.355
 ],
 [
 0.94,
-0.215,
+0.214,
 0.369
 ],
 [
@@ -5705,6 +5714,13 @@
 "engagedViews": 3,
 "averageViewPercentage": 58.47,
 "subscribersGained": 0
+},
+{
+"day": "2026-12-20",
+"views": 0,
+"engagedViews": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0
 }
 ]
 },
@@ -5717,8 +5733,8 @@
 },
 {
 "insightTrafficSourceType": "YT_SEARCH",
-"views": 67,
-"averageViewPercentage": 43.64
+"views": 69,
+"averageViewPercentage": 42.48
 },
 {
 "insightTrafficSourceType": "YT_CHANNEL",
@@ -5811,8 +5827,8 @@
 "subscribed": [
 {
 "subscribedStatus": "UNSUBSCRIBED",
-"views": 1483,
-"averageViewPercentage": 48.41
+"views": 1485,
+"averageViewPercentage": 48.36
 },
 {
 "subscribedStatus": "SUBSCRIBED",
@@ -6296,6 +6312,13 @@
 "engagedViews": 1,
 "averageViewPercentage": 135.65,
 "subscribersGained": 0
+},
+{
+"day": "2026-12-20",
+"views": 2,
+"engagedViews": 1,
+"averageViewPercentage": 1.94,
+"subscribersGained": 0
 }
 ]
 },
@@ -6308,7 +6331,7 @@
 },
 {
 "insightTrafficSourceType": "YT_SEARCH",
-"views": 25,
+"views": 26,
 "averageViewPercentage": 92.4
 },
 {
@@ -6348,7 +6371,7 @@
 "subscribed": [
 {
 "subscribedStatus": "UNSUBSCRIBED",
-"views": 721,
+"views": 722,
 "averageViewPercentage": 57.56
 },
 {
@@ -6803,6 +6826,13 @@
 "engagedViews": 1,
 "averageViewPercentage": 31.370000000000005,
 "subscribersGained": 0
+},
+{
+"day": "2026-12-20",
+"views": 1,
+"engagedViews": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0
 }
 ]
 },
@@ -6815,7 +6845,7 @@
 },
 {
 "insightTrafficSourceType": "YT_SEARCH",
-"views": 76,
+"views": 78,
 "averageViewPercentage": 49.91
 },
 {
@@ -6895,7 +6925,7 @@
 "subscribed": [
 {
 "subscribedStatus": "UNSUBSCRIBED",
-"views": 1245,
+"views": 1247,
 "averageViewPercentage": 48.81
 },
 {
@@ -7367,6 +7397,13 @@
 {
 "day": "2026-12-19",
 "views": 3,
+"engagedViews": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0
+},
+{
+"day": "2026-12-20",
+"views": 2,
 "engagedViews": 0,
 "averageViewPercentage": 0,
 "subscribersGained": 0
@@ -7935,6 +7972,13 @@
 "engagedViews": 0,
 "averageViewPercentage": 0,
 "subscribersGained": 0
+},
+{
+"day": "2026-12-20",
+"views": 0,
+"engagedViews": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0
 }
 ]
 },
@@ -7956,14 +8000,14 @@
 "averageViewPercentage": 47.5
 },
 {
+"insightTrafficSourceType": "SUBSCRIBER",
+"views": 2,
+"averageViewPercentage": 0
+},
+{
 "insightTrafficSourceType": "YT_OTHER_PAGE",
 "views": 2,
 "averageViewPercentage": 9.61
-},
-{
-"insightTrafficSourceType": "SUBSCRIBER",
-"views": 1,
-"averageViewPercentage": 0
 },
 {
 "insightTrafficSourceType": "NOTIFICATION",
@@ -8039,7 +8083,7 @@
 "subscribed": [
 {
 "subscribedStatus": "UNSUBSCRIBED",
-"views": 1241,
+"views": 1242,
 "averageViewPercentage": 42.28
 },
 {
@@ -8504,6 +8548,13 @@
 "engagedViews": 0,
 "averageViewPercentage": 0,
 "subscribersGained": 0
+},
+{
+"day": "2026-12-20",
+"views": 1,
+"engagedViews": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0
 }
 ]
 },
@@ -8543,6 +8594,56 @@
 "insightTrafficSourceType": "NOTIFICATION",
 "views": 1,
 "averageViewPercentage": 0
+}
+],
+"search_terms": [
+{
+"insightTrafficSourceDetail": "carbon and its compounds class 10",
+"views": 4
+},
+{
+"insightTrafficSourceDetail": "drawing",
+"views": 3
+},
+{
+"insightTrafficSourceDetail": "comedy videos",
+"views": 2
+},
+{
+"insightTrafficSourceDetail": "threading machine",
+"views": 2
+},
+{
+"insightTrafficSourceDetail": "chicago alleyways",
+"views": 1
+},
+{
+"insightTrafficSourceDetail": "descavory in hindi",
+"views": 1
+},
+{
+"insightTrafficSourceDetail": "discovery hindi",
+"views": 1
+},
+{
+"insightTrafficSourceDetail": "fairytail",
+"views": 1
+},
+{
+"insightTrafficSourceDetail": "ham radio",
+"views": 1
+},
+{
+"insightTrafficSourceDetail": "latest discovery",
+"views": 1
+},
+{
+"insightTrafficSourceDetail": "moj app series",
+"views": 1
+},
+{
+"insightTrafficSourceDetail": "\u0939\u0947\u0915\u0930",
+"views": 1
 }
 ],
 "subscribed": [
@@ -9023,6 +9124,13 @@
 "engagedViews": 1,
 "averageViewPercentage": 4.8,
 "subscribersGained": 0
+},
+{
+"day": "2026-12-20",
+"views": 0,
+"engagedViews": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0
 }
 ]
 },
@@ -9062,6 +9170,44 @@
 "insightTrafficSourceType": "NO_LINK_OTHER",
 "views": 0,
 "averageViewPercentage": 0
+}
+],
+"search_terms": [
+{
+"insightTrafficSourceDetail": "discovery science",
+"views": 3
+},
+{
+"insightTrafficSourceDetail": "discovery",
+"views": 2
+},
+{
+"insightTrafficSourceDetail": "discovery machine",
+"views": 2
+},
+{
+"insightTrafficSourceDetail": "pichhwada cartoon",
+"views": 2
+},
+{
+"insightTrafficSourceDetail": "dhadkan machine",
+"views": 1
+},
+{
+"insightTrafficSourceDetail": "discovery science in hindi",
+"views": 1
+},
+{
+"insightTrafficSourceDetail": "mitti de baway drama 23 episode",
+"views": 1
+},
+{
+"insightTrafficSourceDetail": "pokemon cards",
+"views": 1
+},
+{
+"insightTrafficSourceDetail": "spin dost",
+"views": 1
 }
 ],
 "subscribed": [
@@ -9546,6 +9692,13 @@
 "views": 3,
 "engagedViews": 2,
 "averageViewPercentage": 67.68,
+"subscribersGained": 0
+},
+{
+"day": "2026-12-20",
+"views": 0,
+"engagedViews": 0,
+"averageViewPercentage": 0,
 "subscribersGained": 0
 }
 ]
