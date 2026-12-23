@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-22",
+"updated": "2026-12-23",
 "videos": [
 {
 "video": "HmvNGoYfm2g",
@@ -90,7 +90,7 @@
 },
 {
 "insightTrafficSourceType": "YT_SEARCH",
-"views": 332,
+"views": 331,
 "estimatedMinutesWatched": 127
 },
 {
@@ -224,15 +224,15 @@
 "views": 2
 },
 {
-"insightTrafficSourceDetail": "rat poison",
-"views": 2
-},
-{
 "insightTrafficSourceDetail": "sheru bhai ka mystery box",
 "views": 2
 },
 {
 "insightTrafficSourceDetail": "techno gamer",
+"views": 2
+},
+{
+"insightTrafficSourceDetail": "threading machine",
 "views": 2
 }
 ],
@@ -337,7 +337,7 @@
 },
 {
 "deviceType": "MOBILE",
-"views": 8486
+"views": 8485
 },
 {
 "deviceType": "TABLET",
@@ -347,7 +347,7 @@
 "subscribed": [
 {
 "subscribedStatus": "UNSUBSCRIBED",
-"views": 9639,
+"views": 9638,
 "averageViewPercentage": 47.49
 },
 {
@@ -357,15 +357,6 @@
 }
 ],
 "daily": [
-{
-"day": "2026-09-23",
-"views": 0,
-"engagedViews": 0,
-"estimatedMinutesWatched": 0,
-"averageViewPercentage": 0,
-"subscribersGained": 0,
-"subscribersLost": 0
-},
 {
 "day": "2026-09-24",
 "views": 0,
@@ -5310,13 +5301,6 @@
 ],
 "daily": [
 {
-"day": "2026-10-23",
-"views": 0,
-"engagedViews": 0,
-"averageViewPercentage": 0,
-"subscribersGained": 0
-},
-{
 "day": "2026-10-24",
 "views": 0,
 "engagedViews": 0,
@@ -5733,7 +5717,7 @@
 },
 {
 "insightTrafficSourceType": "YT_SEARCH",
-"views": 69,
+"views": 68,
 "averageViewPercentage": 42.48
 },
 {
@@ -5784,10 +5768,6 @@
 "views": 2
 },
 {
-"insightTrafficSourceDetail": "rat poison",
-"views": 2
-},
-{
 "insightTrafficSourceDetail": "waleed family vlog",
 "views": 2
 },
@@ -5816,6 +5796,10 @@
 "views": 1
 },
 {
+"insightTrafficSourceDetail": "rat poison",
+"views": 1
+},
+{
 "insightTrafficSourceDetail": "sheru bhai song dj",
 "views": 1
 },
@@ -5827,7 +5811,7 @@
 "subscribed": [
 {
 "subscribedStatus": "UNSUBSCRIBED",
-"views": 1485,
+"views": 1484,
 "averageViewPercentage": 48.36
 },
 {
@@ -5907,13 +5891,6 @@
 }
 ],
 "daily": [
-{
-"day": "2026-10-23",
-"views": 0,
-"engagedViews": 0,
-"averageViewPercentage": 0,
-"subscribersGained": 0
-},
 {
 "day": "2026-10-24",
 "views": 0,
@@ -6421,13 +6398,6 @@
 }
 ],
 "daily": [
-{
-"day": "2026-10-23",
-"views": 0,
-"engagedViews": 0,
-"averageViewPercentage": 0,
-"subscribersGained": 0
-},
 {
 "day": "2026-10-24",
 "views": 0,
@@ -6996,13 +6966,6 @@
 ],
 "daily": [
 {
-"day": "2026-10-23",
-"views": 0,
-"engagedViews": 0,
-"averageViewPercentage": 0,
-"subscribersGained": 0
-},
-{
 "day": "2026-10-24",
 "views": 0,
 "engagedViews": 0,
@@ -7567,13 +7530,6 @@
 }
 ],
 "daily": [
-{
-"day": "2026-10-23",
-"views": 0,
-"engagedViews": 0,
-"averageViewPercentage": 0,
-"subscribersGained": 0
-},
 {
 "day": "2026-10-24",
 "views": 0,
@@ -8144,13 +8100,6 @@
 ],
 "daily": [
 {
-"day": "2026-10-23",
-"views": 0,
-"engagedViews": 0,
-"averageViewPercentage": 0,
-"subscribersGained": 0
-},
-{
 "day": "2026-10-24",
 "views": 0,
 "engagedViews": 0,
@@ -8720,13 +8669,6 @@
 ],
 "daily": [
 {
-"day": "2026-10-23",
-"views": 0,
-"engagedViews": 0,
-"averageViewPercentage": 0,
-"subscribersGained": 0
-},
-{
 "day": "2026-10-24",
 "views": 0,
 "engagedViews": 0,
@@ -9288,13 +9230,6 @@
 }
 ],
 "daily": [
-{
-"day": "2026-10-23",
-"views": 0,
-"engagedViews": 0,
-"averageViewPercentage": 0,
-"subscribersGained": 0
-},
 {
 "day": "2026-10-24",
 "views": 0,
