@@ -1148,6 +1148,15 @@
 "averageViewPercentage": 15.120000000000001,
 "subscribersGained": 0,
 "subscribersLost": 0
+},
+{
+"day": "2026-12-23",
+"views": 0,
+"engagedViews": 0,
+"estimatedMinutesWatched": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0,
+"subscribersLost": 0
 }
 ],
 "before": [
@@ -5705,6 +5714,13 @@
 "engagedViews": 0,
 "averageViewPercentage": 0,
 "subscribersGained": 0
+},
+{
+"day": "2026-12-23",
+"views": 0,
+"engagedViews": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0
 }
 ]
 },
@@ -6296,6 +6312,13 @@
 "engagedViews": 0,
 "averageViewPercentage": 0,
 "subscribersGained": 0
+},
+{
+"day": "2026-12-23",
+"views": 0,
+"engagedViews": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0
 }
 ]
 },
@@ -6802,6 +6825,13 @@
 "views": 1,
 "engagedViews": 1,
 "averageViewPercentage": 5.8,
+"subscribersGained": 0
+},
+{
+"day": "2026-12-23",
+"views": 0,
+"engagedViews": 0,
+"averageViewPercentage": 0,
 "subscribersGained": 0
 }
 ]
@@ -7370,6 +7400,13 @@
 "engagedViews": 0,
 "averageViewPercentage": 0,
 "subscribersGained": 0
+},
+{
+"day": "2026-12-23",
+"views": 0,
+"engagedViews": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0
 }
 ]
 },
@@ -7931,6 +7968,13 @@
 },
 {
 "day": "2026-12-22",
+"views": 0,
+"engagedViews": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0
+},
+{
+"day": "2026-12-23",
 "views": 0,
 "engagedViews": 0,
 "averageViewPercentage": 0,
@@ -8504,6 +8548,13 @@
 "engagedViews": 0,
 "averageViewPercentage": 0,
 "subscribersGained": 0
+},
+{
+"day": "2026-12-23",
+"views": 0,
+"engagedViews": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0
 }
 ]
 },
@@ -9073,6 +9124,13 @@
 "engagedViews": 0,
 "averageViewPercentage": 0,
 "subscribersGained": 0
+},
+{
+"day": "2026-12-23",
+"views": 0,
+"engagedViews": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0
 }
 ]
 },
@@ -9634,6 +9692,13 @@
 "views": 2,
 "engagedViews": 1,
 "averageViewPercentage": 23.41,
+"subscribersGained": 0
+},
+{
+"day": "2026-12-23",
+"views": 0,
+"engagedViews": 0,
+"averageViewPercentage": 0,
 "subscribersGained": 0
 }
 ]
