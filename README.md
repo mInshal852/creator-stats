@@ -2,7 +2,7 @@
 
 **Website:** `https://minshal852.github.io/creator-stats/`
 
-About every 15 minutes GitHub runs a small robot for free (it can start late or skip a run when GitHub is busy; YouTube Analytics details refresh every 6 hours):
+About every 15 minutes GitHub runs a small robot for free (one run stays on for about 5 hours, then starts the next; YouTube Analytics details refresh every 6 hours):
 1. it reads the numbers of every account in `accounts.json` from the **official** YouTube and Instagram APIs,
 2. saves today's row in the history files (each run updates today's row with the newest numbers, so every day keeps its final values) in [`data/`](data) (one row per day, kept forever),
 3. rebuilds the website with charts, a table of every post and simple tips.

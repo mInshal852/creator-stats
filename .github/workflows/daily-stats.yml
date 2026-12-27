@@ -1,20 +1,30 @@
 name: Daily stats
 
+# One run stays on for about 5 hours and updates every 15 minutes, then starts the next run.
+# To stop it: Actions -> Daily stats -> "..." -> Disable workflow, and cancel the run that is on.
 on:
   schedule:
-    - cron: "7,22,37,52 * * * *"   # every 15 minutes (GitHub may start a run late or skip one when busy)
-  workflow_dispatch: {}        # "Run workflow" button for a manual update
+    - cron: "22 * * * *"       # backup only: restarts the chain if it ever stops
+  workflow_dispatch:           # "Run workflow" button: refreshes everything now
+    inputs:
+      chain:
+        description: "Leave this off (the robot uses it to continue by itself)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
+  actions: write               # lets a run start the next one
 
 concurrency:
   group: daily-stats
-  cancel-in-progress: false
+  # the button replaces the run that is on; automatic runs wait for their turn
+  cancel-in-progress: ${{ github.event_name == 'workflow_dispatch' && !inputs.chain }}
 
 jobs:
   collect:
     runs-on: ubuntu-latest
+    timeout-minutes: 350
     steps:
       - uses: actions/checkout@v4
 
@@ -22,9 +32,9 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Collect today's stats
+      - name: Update every 15 minutes
         env:
-          FULL_RUN: ${{ github.event_name == 'workflow_dispatch' && '1' || '' }}   # manual run = refresh everything
+          FULL_RUN: ${{ github.event_name == 'workflow_dispatch' && !inputs.chain && '1' || '' }}   # manual run = refresh everything
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
@@ -36,26 +46,10 @@ jobs:
           IG_TOKEN_3: ${{ secrets.IG_TOKEN_3 }}
           IG_TOKEN_4: ${{ secrets.IG_TOKEN_4 }}
           IG_TOKEN_5: ${{ secrets.IG_TOKEN_5 }}
-        run: python collector/collect.py
+          GH_PAT: ${{ secrets.GH_PAT }}   # optional, keeps Instagram tokens alive
+        run: bash collector/loop.sh
 
-      - name: Build dashboard data
-        run: python collector/build_dashboard.py
-
-      - name: Keep Instagram tokens alive (optional, needs GH_PAT secret)
+      - name: Start the next run
         env:
-          GH_TOKEN: ${{ secrets.GH_PAT }}
-        run: |
-          if [ -f .new_tokens.json ] && [ -n "$GH_TOKEN" ]; then
-            python -c "import json;[print(k+'='+v) for k,v in json.load(open('.new_tokens.json')).items()]" | while IFS='=' read -r k v; do
-              gh secret set "$k" --body "$v" --repo "$GITHUB_REPOSITORY" && echo "refreshed $k"
-            done
-          fi
-          rm -f .new_tokens.json
-
-      - name: Save history
-        run: |
-          git config user.name "stats-bot"
-          git config user.email "stats-bot@users.noreply.github.com"
-          git add data docs/data
-          git diff --cached --quiet || git commit -m "stats: $(date -u +%F)"
-          git push
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run daily-stats.yml --repo "$GITHUB_REPOSITORY" --ref main -f chain=true
