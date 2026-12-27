@@ -2,9 +2,7 @@ name: Daily stats
 
 on:
   schedule:
-    - cron: "17 2 * * *"      # 07:17 AM Pakistan time
-    - cron: "17 10 * * *"     # 03:17 PM Pakistan time
-    - cron: "17 16 * * *"     # 09:17 PM Pakistan time
+    - cron: "7,22,37,52 * * * *"   # every 15 minutes (GitHub may start a run late or skip one when busy)
   workflow_dispatch: {}        # "Run workflow" button for a manual update
 
 permissions:
@@ -26,6 +24,7 @@ jobs:
 
       - name: Collect today's stats
         env:
+          FULL_RUN: ${{ github.event_name == 'workflow_dispatch' && '1' || '' }}   # manual run = refresh everything
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}

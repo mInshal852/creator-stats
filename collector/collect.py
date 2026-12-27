@@ -1,4 +1,4 @@
-"""Creator Stats collector - runs once a day (GitHub Actions) and saves a snapshot of every account.
+"""Creator Stats collector - runs every 15 minutes (GitHub Actions) and saves a snapshot of every account.
 
 Free official APIs only:
   * YouTube Data API v3 (one free API key)            -> channel + every video's public numbers
@@ -144,11 +144,23 @@ def yta(tok, **q):
     return [dict(zip(cols, row)) for row in d.get('rows', []) or []]
 
 
+ANALYTICS_EVERY_H = 6   # YouTube's detailed numbers are 2-3 days behind, so no need to ask every 15 minutes
+
+
+def analytics_due(folder):
+    if os.environ.get('FULL_RUN'): return True
+    try:
+        last = dt.datetime.fromisoformat(json.load(open(os.path.join(folder, 'analytics.json')))['updated_at'])
+        return dt.datetime.now(dt.timezone.utc) - last >= dt.timedelta(hours=ANALYTICS_EVERY_H)
+    except Exception:
+        return True   # never collected, or the last try had a problem
+
+
 def collect_youtube_analytics(acc, folder, refresh):
     """Retention, % viewed, traffic sources, search terms, who watches. Data from YouTube lags ~2 days."""
     tok = yt_access_token(refresh)
     since = '2015-01-01'; d28 = (dt.date.fromisoformat(TODAY) - dt.timedelta(days=28)).isoformat()
-    out = {'updated': TODAY}
+    out = {'updated': TODAY}; warned = len(WARN)
     def safe(name, fn):
         try: out[name] = fn()
         except Exception as e: WARN.append(f"YouTube Analytics {acc.get('name')}: {name}: {e}")
@@ -199,6 +211,7 @@ def collect_youtube_analytics(acc, folder, refresh):
         add('daily', startDate=d60, dimensions='day', filters=f, sort='day', metrics='views,engagedViews,averageViewPercentage,subscribersGained')
         pv[v] = one
     out['per_video'] = pv
+    if len(WARN) == warned: out['updated_at'] = dt.datetime.now(dt.timezone.utc).isoformat(timespec='seconds')   # with problems: try again next run
     json.dump(out, open(os.path.join(folder, 'analytics.json'), 'w'), indent=0)
     # keep a daily history of the per-video numbers too (any AI can read it)
     write_rows(os.path.join(folder, 'video_analytics.csv'),
@@ -319,7 +332,7 @@ def main():
         except Exception as e:
             WARN.append(f"YouTube {acc.get('name') or acc.get('handle')}: {e}"); continue
         ref = os.environ.get(acc.get('analytics_secret', 'YT_REFRESH_TOKEN_1'), '')
-        if ref and os.environ.get('YT_CLIENT_ID'):
+        if ref and os.environ.get('YT_CLIENT_ID') and analytics_due(folder):
             try: collect_youtube_analytics(acc, folder, ref)
             except Exception as e: WARN.append(f"YouTube Analytics {acc.get('name')}: {e}")
     for acc in cfg.get('instagram', []):
