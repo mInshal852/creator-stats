@@ -3,7 +3,7 @@
 "videos": [
 {
 "video": "HmvNGoYfm2g",
-"views": 1492,
+"views": 1494,
 "engagedViews": 1018,
 "estimatedMinutesWatched": 803,
 "averageViewDuration": 44,
@@ -63,21 +63,21 @@
 },
 {
 "video": "fcbs5ye3lIY",
-"views": 894,
-"engagedViews": 585,
-"estimatedMinutesWatched": 523,
+"views": 898,
+"engagedViews": 589,
+"estimatedMinutesWatched": 524,
 "averageViewDuration": 51,
-"averageViewPercentage": 48.62,
+"averageViewPercentage": 48.4,
 "subscribersGained": 3,
 "shares": 1
 },
 {
 "video": "UYqw6aPBq6Q",
-"views": 733,
-"engagedViews": 412,
+"views": 735,
+"engagedViews": 414,
 "estimatedMinutesWatched": 371,
 "averageViewDuration": 50,
-"averageViewPercentage": 57.78,
+"averageViewPercentage": 57.49999999999999,
 "subscribersGained": 1,
 "shares": 1
 }
@@ -85,13 +85,13 @@
 "traffic": [
 {
 "insightTrafficSourceType": "SHORTS",
-"views": 9207,
-"estimatedMinutesWatched": 4396
+"views": 9212,
+"estimatedMinutesWatched": 4397
 },
 {
 "insightTrafficSourceType": "YT_SEARCH",
-"views": 341,
-"estimatedMinutesWatched": 129
+"views": 343,
+"estimatedMinutesWatched": 130
 },
 {
 "insightTrafficSourceType": "YT_CHANNEL",
@@ -105,7 +105,7 @@
 },
 {
 "insightTrafficSourceType": "SUBSCRIBER",
-"views": 12,
+"views": 13,
 "estimatedMinutesWatched": 3
 },
 {
@@ -329,7 +329,7 @@
 "devices": [
 {
 "deviceType": "DESKTOP",
-"views": 169
+"views": 172
 },
 {
 "deviceType": "TV",
@@ -337,7 +337,7 @@
 },
 {
 "deviceType": "MOBILE",
-"views": 8498
+"views": 8503
 },
 {
 "deviceType": "TABLET",
@@ -347,8 +347,8 @@
 "subscribed": [
 {
 "subscribedStatus": "UNSUBSCRIBED",
-"views": 9653,
-"averageViewPercentage": 47.47
+"views": 9661,
+"averageViewPercentage": 47.43
 },
 {
 "subscribedStatus": "SUBSCRIBED",
@@ -1148,6 +1148,15 @@
 "averageViewPercentage": 9.84,
 "subscribersGained": 0,
 "subscribersLost": 0
+},
+{
+"day": "2026-12-25",
+"views": 8,
+"engagedViews": 6,
+"estimatedMinutesWatched": 1,
+"averageViewPercentage": 10.97,
+"subscribersGained": 0,
+"subscribersLost": 0
 }
 ],
 "before": [
@@ -1161,82 +1170,82 @@
 "fcbs5ye3lIY": [
 [
 0.01,
-1.093,
-0.439
+1.09,
+0.438
 ],
 [
 0.02,
-1.069,
-0.349
+1.065,
+0.348
 ],
 [
 0.03,
-1.05,
-0.279
+1.046,
+0.277
 ],
 [
 0.04,
-1.044,
-0.243
+1.039,
+0.242
 ],
 [
 0.05,
-1.027,
+1.022,
 0.223
 ],
 [
 0.06,
-0.957,
+0.952,
 0.21
 ],
 [
 0.07,
-0.901,
-0.201
+0.896,
+0.2
 ],
 [
 0.08,
-0.872,
+0.867,
 0.193
 ],
 [
 0.09,
-0.782,
+0.779,
 0.188
 ],
 [
 0.1,
-0.731,
+0.728,
 0.185
 ],
 [
 0.11,
-0.685,
+0.682,
 0.182
 ],
 [
 0.12,
-0.647,
+0.645,
 0.18
 ],
 [
 0.13,
-0.611,
+0.609,
 0.179
 ],
 [
 0.14,
-0.594,
+0.592,
 0.179
 ],
 [
 0.15,
-0.577,
-0.181
+0.575,
+0.182
 ],
 [
 0.16,
-0.558,
+0.556,
 0.186
 ],
 [
@@ -1256,407 +1265,407 @@
 ],
 [
 0.2,
-0.527,
-0.233
+0.525,
+0.234
 ],
 [
 0.21,
-0.527,
+0.525,
 0.253
 ],
 [
 0.22,
-0.524,
+0.522,
 0.274
 ],
 [
 0.23,
-0.519,
+0.517,
 0.297
 ],
 [
 0.24,
-0.512,
+0.51,
 0.321
 ],
 [
 0.25,
-0.509,
-0.346
+0.507,
+0.345
 ],
 [
 0.26,
-0.505,
-0.371
+0.503,
+0.37
 ],
 [
 0.27,
-0.503,
-0.396
+0.502,
+0.395
 ],
 [
 0.28,
-0.503,
-0.42
+0.502,
+0.419
 ],
 [
 0.29,
-0.502,
-0.442
+0.5,
+0.441
 ],
 [
 0.3,
-0.502,
+0.5,
 0.46
 ],
 [
 0.31,
-0.5,
+0.498,
 0.475
 ],
 [
 0.32,
-0.497,
-0.488
+0.495,
+0.487
 ],
 [
 0.33,
-0.495,
-0.498
+0.493,
+0.497
 ],
 [
 0.34,
-0.495,
+0.493,
 0.506
 ],
 [
 0.35,
-0.495,
+0.493,
 0.513
 ],
 [
 0.36,
-0.491,
+0.49,
 0.52
 ],
 [
 0.37,
-0.49,
+0.488,
 0.525
 ],
 [
 0.38,
-0.49,
+0.488,
 0.53
 ],
 [
 0.39,
-0.488,
+0.486,
 0.534
 ],
 [
 0.4,
-0.481,
+0.48,
 0.537
 ],
 [
 0.41,
-0.48,
-0.538
+0.478,
+0.537
 ],
 [
 0.42,
-0.476,
+0.475,
 0.536
 ],
 [
 0.43,
-0.474,
+0.473,
 0.535
 ],
 [
 0.44,
-0.473,
-0.535
+0.471,
+0.534
 ],
 [
 0.45,
-0.471,
+0.469,
 0.535
 ],
 [
 0.46,
-0.469,
-0.537
+0.468,
+0.536
 ],
 [
 0.47,
-0.473,
-0.538
+0.471,
+0.537
 ],
 [
 0.48,
-0.469,
-0.538
+0.468,
+0.536
 ],
 [
 0.49,
-0.468,
-0.535
+0.466,
+0.533
 ],
 [
 0.5,
-0.459,
-0.53
+0.458,
+0.528
 ],
 [
 0.51,
-0.455,
-0.524
+0.454,
+0.521
 ],
 [
 0.52,
-0.454,
-0.518
+0.452,
+0.514
 ],
 [
 0.53,
-0.452,
-0.511
+0.451,
+0.506
 ],
 [
 0.54,
-0.454,
-0.504
+0.452,
+0.499
 ],
 [
 0.55,
-0.45,
-0.498
-],
-[
-0.56,
 0.449,
 0.492
 ],
 [
+0.56,
+0.447,
+0.485
+],
+[
 0.57,
-0.449,
-0.486
+0.447,
+0.479
 ],
 [
 0.58,
-0.445,
-0.481
+0.442,
+0.474
 ],
 [
 0.59,
-0.437,
-0.478
+0.434,
+0.47
 ],
 [
 0.6,
-0.433,
-0.475
+0.43,
+0.468
 ],
 [
 0.61,
-0.433,
-0.474
+0.43,
+0.467
 ],
 [
 0.62,
-0.431,
-0.474
+0.429,
+0.468
 ],
 [
 0.63,
-0.428,
-0.477
+0.425,
+0.471
 ],
 [
 0.64,
-0.428,
-0.481
+0.425,
+0.476
 ],
 [
 0.65,
-0.428,
-0.487
+0.425,
+0.483
 ],
 [
 0.66,
-0.428,
-0.496
+0.425,
+0.492
 ],
 [
 0.67,
-0.428,
-0.505
+0.425,
+0.501
 ],
 [
 0.68,
-0.423,
-0.514
+0.42,
+0.511
 ],
 [
 0.69,
-0.421,
-0.523
+0.418,
+0.521
 ],
 [
 0.7,
-0.421,
-0.531
+0.418,
+0.53
 ],
 [
 0.71,
-0.42,
-0.539
+0.417,
+0.538
 ],
 [
 0.72,
-0.416,
-0.548
+0.413,
+0.547
 ],
 [
 0.73,
-0.411,
-0.556
+0.408,
+0.555
 ],
 [
 0.74,
-0.409,
-0.564
+0.406,
+0.563
 ],
 [
 0.75,
-0.411,
+0.408,
 0.571
 ],
 [
 0.76,
-0.411,
-0.576
+0.408,
+0.575
 ],
 [
 0.77,
-0.411,
-0.578
-],
-[
-0.78,
-0.409,
+0.408,
 0.577
 ],
 [
-0.79,
+0.78,
 0.406,
+0.576
+],
+[
+0.79,
+0.403,
 0.573
 ],
 [
 0.8,
-0.406,
+0.403,
 0.568
 ],
 [
 0.81,
-0.406,
+0.403,
 0.559
 ],
 [
 0.82,
-0.406,
+0.403,
 0.546
 ],
 [
 0.83,
-0.402,
+0.4,
 0.528
 ],
 [
 0.84,
-0.401,
+0.398,
 0.503
 ],
 [
 0.85,
-0.399,
+0.396,
 0.472
 ],
 [
 0.86,
-0.399,
+0.396,
 0.437
 ],
 [
 0.87,
-0.399,
+0.396,
 0.397
 ],
 [
 0.88,
-0.397,
+0.395,
 0.355
 ],
 [
 0.89,
-0.395,
+0.393,
 0.315
 ],
 [
 0.9,
-0.395,
+0.393,
 0.279
 ],
 [
 0.91,
-0.39,
+0.388,
 0.25
 ],
 [
 0.92,
-0.384,
+0.381,
 0.23
 ],
 [
 0.93,
-0.377,
+0.374,
 0.216
 ],
 [
 0.94,
-0.375,
+0.372,
 0.207
 ],
 [
 0.95,
-0.361,
+0.359,
 0.201
 ],
 [
 0.96,
-0.325,
+0.323,
 0.198
 ],
 [
 0.97,
-0.324,
+0.321,
 0.198
 ],
 [
 0.98,
-0.296,
+0.294,
 0.199
 ],
 [
 0.99,
-0.233,
+0.231,
 0.203
 ],
 [
 1,
-0.134,
+0.133,
 0.207
 ]
 ],
@@ -5588,6 +5597,13 @@
 "engagedViews": 0,
 "averageViewPercentage": 0,
 "subscribersGained": 0
+},
+{
+"day": "2026-12-25",
+"views": 0,
+"engagedViews": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0
 }
 ]
 },
@@ -5595,8 +5611,8 @@
 "traffic": [
 {
 "insightTrafficSourceType": "SHORTS",
-"views": 843,
-"averageViewPercentage": 49.15
+"views": 846,
+"averageViewPercentage": 48.99
 },
 {
 "insightTrafficSourceType": "YT_CHANNEL",
@@ -5610,8 +5626,8 @@
 },
 {
 "insightTrafficSourceType": "SUBSCRIBER",
-"views": 6,
-"averageViewPercentage": 22.84
+"views": 7,
+"averageViewPercentage": 18.4
 },
 {
 "insightTrafficSourceType": "EXT_URL",
@@ -5655,8 +5671,8 @@
 "subscribed": [
 {
 "subscribedStatus": "UNSUBSCRIBED",
-"views": 888,
-"averageViewPercentage": 48.64
+"views": 892,
+"averageViewPercentage": 48.41
 },
 {
 "subscribedStatus": "SUBSCRIBED",
@@ -6120,6 +6136,13 @@
 "engagedViews": 2,
 "averageViewPercentage": 6.6000000000000005,
 "subscribersGained": 0
+},
+{
+"day": "2026-12-25",
+"views": 4,
+"engagedViews": 4,
+"averageViewPercentage": 15.52,
+"subscribersGained": 0
 }
 ]
 },
@@ -6132,7 +6155,7 @@
 },
 {
 "insightTrafficSourceType": "YT_SEARCH",
-"views": 70,
+"views": 72,
 "averageViewPercentage": 41.8
 },
 {
@@ -6226,7 +6249,7 @@
 "subscribed": [
 {
 "subscribedStatus": "UNSUBSCRIBED",
-"views": 1486,
+"views": 1488,
 "averageViewPercentage": 48.33
 },
 {
@@ -6711,6 +6734,13 @@
 "engagedViews": 1,
 "averageViewPercentage": 17.2,
 "subscribersGained": 0
+},
+{
+"day": "2026-12-25",
+"views": 2,
+"engagedViews": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0
 }
 ]
 },
@@ -6718,8 +6748,8 @@
 "traffic": [
 {
 "insightTrafficSourceType": "SHORTS",
-"views": 699,
-"averageViewPercentage": 56.79
+"views": 701,
+"averageViewPercentage": 56.49999999999999
 },
 {
 "insightTrafficSourceType": "YT_SEARCH",
@@ -6763,8 +6793,8 @@
 "subscribed": [
 {
 "subscribedStatus": "UNSUBSCRIBED",
-"views": 726,
-"averageViewPercentage": 57.57
+"views": 728,
+"averageViewPercentage": 57.29
 },
 {
 "subscribedStatus": "SUBSCRIBED",
@@ -7216,6 +7246,13 @@
 "day": "2026-12-24",
 "views": 0,
 "engagedViews": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0
+},
+{
+"day": "2026-12-25",
+"views": 2,
+"engagedViews": 2,
 "averageViewPercentage": 0,
 "subscribersGained": 0
 }
@@ -7785,6 +7822,13 @@
 "engagedViews": 0,
 "averageViewPercentage": 0,
 "subscribersGained": 0
+},
+{
+"day": "2026-12-25",
+"views": 0,
+"engagedViews": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0
 }
 ]
 },
@@ -8346,6 +8390,13 @@
 },
 {
 "day": "2026-12-24",
+"views": 0,
+"engagedViews": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0
+},
+{
+"day": "2026-12-25",
 "views": 0,
 "engagedViews": 0,
 "averageViewPercentage": 0,
@@ -8919,6 +8970,13 @@
 "engagedViews": 0,
 "averageViewPercentage": 0,
 "subscribersGained": 0
+},
+{
+"day": "2026-12-25",
+"views": 0,
+"engagedViews": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0
 }
 ]
 },
@@ -9488,6 +9546,13 @@
 "engagedViews": 0,
 "averageViewPercentage": 0,
 "subscribersGained": 0
+},
+{
+"day": "2026-12-25",
+"views": 0,
+"engagedViews": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0
 }
 ]
 },
@@ -10050,9 +10115,16 @@
 "engagedViews": 0,
 "averageViewPercentage": 0,
 "subscribersGained": 0
+},
+{
+"day": "2026-12-25",
+"views": 0,
+"engagedViews": 0,
+"averageViewPercentage": 0,
+"subscribersGained": 0
 }
 ]
 }
 },
-"updated_at": "2026-12-27T15:53:24+00:00"
+"updated_at": "2026-12-27T22:07:50+00:00"
 }
