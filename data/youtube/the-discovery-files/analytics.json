@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-27",
+"updated": "2026-12-28",
 "videos": [
 {
 "video": "HmvNGoYfm2g",
@@ -357,15 +357,6 @@
 }
 ],
 "daily": [
-{
-"day": "2026-09-28",
-"views": 0,
-"engagedViews": 0,
-"estimatedMinutesWatched": 0,
-"averageViewPercentage": 0,
-"subscribersGained": 0,
-"subscribersLost": 0
-},
 {
 "day": "2026-09-29",
 "views": 0,
@@ -5193,13 +5184,6 @@
 "age_gender": [],
 "daily": [
 {
-"day": "2026-10-28",
-"views": 0,
-"engagedViews": 0,
-"averageViewPercentage": 0,
-"subscribersGained": 0
-},
-{
 "day": "2026-10-29",
 "views": 0,
 "engagedViews": 0,
@@ -5731,13 +5715,6 @@
 }
 ],
 "daily": [
-{
-"day": "2026-10-28",
-"views": 0,
-"engagedViews": 0,
-"averageViewPercentage": 0,
-"subscribersGained": 0
-},
 {
 "day": "2026-10-29",
 "views": 0,
@@ -6276,66 +6253,7 @@
 "views": 34
 }
 ],
-"age_gender": [
-{
-"ageGroup": "age13-17",
-"gender": "female",
-"viewerPercentage": 1.8
-},
-{
-"ageGroup": "age13-17",
-"gender": "male",
-"viewerPercentage": 2.8
-},
-{
-"ageGroup": "age18-24",
-"gender": "female",
-"viewerPercentage": 4.7
-},
-{
-"ageGroup": "age18-24",
-"gender": "male",
-"viewerPercentage": 13.6
-},
-{
-"ageGroup": "age25-34",
-"gender": "female",
-"viewerPercentage": 10.8
-},
-{
-"ageGroup": "age25-34",
-"gender": "male",
-"viewerPercentage": 30.7
-},
-{
-"ageGroup": "age35-44",
-"gender": "female",
-"viewerPercentage": 7.8
-},
-{
-"ageGroup": "age35-44",
-"gender": "male",
-"viewerPercentage": 21.4
-},
-{
-"ageGroup": "age45-54",
-"gender": "female",
-"viewerPercentage": 1.6
-},
-{
-"ageGroup": "age45-54",
-"gender": "male",
-"viewerPercentage": 4.7
-}
-],
 "daily": [
-{
-"day": "2026-10-28",
-"views": 0,
-"engagedViews": 0,
-"averageViewPercentage": 0,
-"subscribersGained": 0
-},
 {
 "day": "2026-10-29",
 "views": 0,
@@ -6843,13 +6761,6 @@
 }
 ],
 "daily": [
-{
-"day": "2026-10-28",
-"views": 0,
-"engagedViews": 0,
-"averageViewPercentage": 0,
-"subscribersGained": 0
-},
 {
 "day": "2026-10-29",
 "views": 0,
@@ -7418,13 +7329,6 @@
 ],
 "daily": [
 {
-"day": "2026-10-28",
-"views": 0,
-"engagedViews": 0,
-"averageViewPercentage": 0,
-"subscribersGained": 0
-},
-{
 "day": "2026-10-29",
 "views": 0,
 "engagedViews": 0,
@@ -7989,13 +7893,6 @@
 }
 ],
 "daily": [
-{
-"day": "2026-10-28",
-"views": 0,
-"engagedViews": 0,
-"averageViewPercentage": 0,
-"subscribersGained": 0
-},
 {
 "day": "2026-10-29",
 "views": 0,
@@ -8566,13 +8463,6 @@
 ],
 "daily": [
 {
-"day": "2026-10-28",
-"views": 0,
-"engagedViews": 0,
-"averageViewPercentage": 0,
-"subscribersGained": 0
-},
-{
 "day": "2026-10-29",
 "views": 0,
 "engagedViews": 0,
@@ -9142,13 +9032,6 @@
 ],
 "daily": [
 {
-"day": "2026-10-28",
-"views": 0,
-"engagedViews": 0,
-"averageViewPercentage": 0,
-"subscribersGained": 0
-},
-{
 "day": "2026-10-29",
 "views": 0,
 "engagedViews": 0,
@@ -9711,13 +9594,6 @@
 ],
 "daily": [
 {
-"day": "2026-10-28",
-"views": 0,
-"engagedViews": 0,
-"averageViewPercentage": 0,
-"subscribersGained": 0
-},
-{
 "day": "2026-10-29",
 "views": 0,
 "engagedViews": 0,
@@ -10126,5 +10002,5 @@
 ]
 }
 },
-"updated_at": "2026-12-27T22:07:50+00:00"
+"updated_at": "2026-12-28T04:19:30+00:00"
 }
