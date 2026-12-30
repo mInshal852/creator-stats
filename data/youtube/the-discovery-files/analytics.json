@@ -105,13 +105,13 @@
 "traffic": [
 {
 "insightTrafficSourceType": "SHORTS",
-"views": 66494,
-"estimatedMinutesWatched": 69481
+"views": 66481,
+"estimatedMinutesWatched": 69473
 },
 {
 "insightTrafficSourceType": "YT_SEARCH",
-"views": 3013,
-"estimatedMinutesWatched": 2931
+"views": 3023,
+"estimatedMinutesWatched": 2940
 },
 {
 "insightTrafficSourceType": "YT_CHANNEL",
@@ -120,8 +120,8 @@
 },
 {
 "insightTrafficSourceType": "YT_OTHER_PAGE",
-"views": 232,
-"estimatedMinutesWatched": 207
+"views": 231,
+"estimatedMinutesWatched": 205
 },
 {
 "insightTrafficSourceType": "SUBSCRIBER",
@@ -396,7 +396,7 @@
 },
 {
 "deviceType": "MOBILE",
-"views": 47297
+"views": 47293
 },
 {
 "deviceType": "TABLET",
@@ -406,7 +406,7 @@
 "subscribed": [
 {
 "subscribedStatus": "UNSUBSCRIBED",
-"views": 70231,
+"views": 70227,
 "averageViewPercentage": 65.24
 },
 {
@@ -1778,7 +1778,7 @@
 [
 0.12,
 0.794,
-0.391
+0.392
 ],
 [
 0.13,
@@ -8079,18 +8079,18 @@
 "traffic": [
 {
 "insightTrafficSourceType": "SHORTS",
-"views": 56022,
-"averageViewPercentage": 67.39
+"views": 56009,
+"averageViewPercentage": 67.4
 },
 {
 "insightTrafficSourceType": "YT_SEARCH",
-"views": 2628,
-"averageViewPercentage": 66.87
+"views": 2638,
+"averageViewPercentage": 66.77
 },
 {
 "insightTrafficSourceType": "YT_OTHER_PAGE",
-"views": 195,
-"averageViewPercentage": 61.82
+"views": 194,
+"averageViewPercentage": 61.529999999999994
 },
 {
 "insightTrafficSourceType": "YT_CHANNEL",
@@ -8198,7 +8198,7 @@
 "subscribed": [
 {
 "subscribedStatus": "UNSUBSCRIBED",
-"views": 59029,
+"views": 59025,
 "averageViewPercentage": 67.28
 },
 {
@@ -13182,5 +13182,5 @@
 ]
 }
 },
-"updated_at": "2026-12-30T00:06:59+00:00"
+"updated_at": "2026-12-30T06:23:52+00:00"
 }
