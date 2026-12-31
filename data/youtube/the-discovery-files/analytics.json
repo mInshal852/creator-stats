@@ -125,38 +125,33 @@
 "traffic": [
 {
 "insightTrafficSourceType": "SHORTS",
-"views": 96678,
-"estimatedMinutesWatched": 98937
+"views": 96450,
+"estimatedMinutesWatched": 98498
 },
 {
 "insightTrafficSourceType": "YT_SEARCH",
-"views": 4742,
-"estimatedMinutesWatched": 4521
+"views": 4901,
+"estimatedMinutesWatched": 4918
 },
 {
 "insightTrafficSourceType": "YT_CHANNEL",
-"views": 781,
-"estimatedMinutesWatched": 310
+"views": 787,
+"estimatedMinutesWatched": 316
 },
 {
 "insightTrafficSourceType": "YT_OTHER_PAGE",
-"views": 340,
-"estimatedMinutesWatched": 285
+"views": 343,
+"estimatedMinutesWatched": 289
 },
 {
 "insightTrafficSourceType": "SUBSCRIBER",
-"views": 198,
-"estimatedMinutesWatched": 173
+"views": 195,
+"estimatedMinutesWatched": 171
 },
 {
 "insightTrafficSourceType": "NOTIFICATION",
-"views": 24,
-"estimatedMinutesWatched": 2
-},
-{
-"insightTrafficSourceType": "NO_LINK_OTHER",
-"views": 16,
-"estimatedMinutesWatched": 6
+"views": 29,
+"estimatedMinutesWatched": 3
 },
 {
 "insightTrafficSourceType": "EXT_URL",
@@ -164,14 +159,19 @@
 "estimatedMinutesWatched": 6
 },
 {
-"insightTrafficSourceType": "PLAYLIST",
-"views": 7,
+"insightTrafficSourceType": "NO_LINK_OTHER",
+"views": 15,
 "estimatedMinutesWatched": 6
 },
 {
 "insightTrafficSourceType": "SOUND_PAGE",
-"views": 6,
-"estimatedMinutesWatched": 5
+"views": 8,
+"estimatedMinutesWatched": 8
+},
+{
+"insightTrafficSourceType": "PLAYLIST",
+"views": 7,
+"estimatedMinutesWatched": 6
 },
 {
 "insightTrafficSourceType": "SHORTS_CONTENT_LINKS",
@@ -187,7 +187,7 @@
 "search_terms": [
 {
 "insightTrafficSourceDetail": "shorts",
-"views": 32
+"views": 34
 },
 {
 "insightTrafficSourceDetail": "aayu and pihu show",
@@ -262,6 +262,10 @@
 "views": 5
 },
 {
+"insightTrafficSourceDetail": "normal videos",
+"views": 5
+},
+{
 "insightTrafficSourceDetail": "shorts shorts",
 "views": 5
 },
@@ -279,10 +283,6 @@
 },
 {
 "insightTrafficSourceDetail": "2026 trend recap",
-"views": 4
-},
-{
-"insightTrafficSourceDetail": "abhijan",
 "views": 4
 }
 ],
@@ -408,25 +408,25 @@
 "devices": [
 {
 "deviceType": "DESKTOP",
-"views": 1672
+"views": 1671
 },
 {
 "deviceType": "TV",
-"views": 30297
+"views": 30276
 },
 {
 "deviceType": "MOBILE",
-"views": 68173
+"views": 68139
 },
 {
 "deviceType": "TABLET",
-"views": 2389
+"views": 2388
 }
 ],
 "subscribed": [
 {
 "subscribedStatus": "UNSUBSCRIBED",
-"views": 102590,
+"views": 102533,
 "averageViewPercentage": 64.76
 },
 {
@@ -2265,7 +2265,7 @@
 [
 0.05,
 1.032,
-0.37
+0.369
 ],
 [
 0.06,
@@ -2280,7 +2280,7 @@
 [
 0.08,
 0.956,
-0.328
+0.327
 ],
 [
 0.09,
@@ -2299,13 +2299,13 @@
 ],
 [
 0.12,
-0.921,
-0.286
+0.92,
+0.285
 ],
 [
 0.13,
 0.913,
-0.276
+0.275
 ],
 [
 0.14,
@@ -2315,27 +2315,27 @@
 [
 0.15,
 0.89,
-0.257
+0.256
 ],
 [
 0.16,
 0.889,
-0.248
+0.247
 ],
 [
 0.17,
-0.878,
+0.877,
 0.239
 ],
 [
 0.18,
 0.825,
-0.232
+0.231
 ],
 [
 0.19,
-0.748,
-0.226
+0.747,
+0.225
 ],
 [
 0.2,
@@ -2344,8 +2344,8 @@
 ],
 [
 0.21,
-0.692,
-0.219
+0.691,
+0.218
 ],
 [
 0.22,
@@ -2359,13 +2359,13 @@
 ],
 [
 0.24,
-0.646,
+0.645,
 0.222
 ],
 [
 0.25,
 0.639,
-0.227
+0.226
 ],
 [
 0.26,
@@ -2374,8 +2374,8 @@
 ],
 [
 0.27,
-0.631,
-0.241
+0.63,
+0.24
 ],
 [
 0.28,
@@ -2389,7 +2389,7 @@
 ],
 [
 0.3,
-0.62,
+0.619,
 0.273
 ],
 [
@@ -2410,27 +2410,27 @@
 [
 0.34,
 0.609,
-0.332
+0.331
 ],
 [
 0.35,
-0.607,
+0.606,
 0.349
 ],
 [
 0.36,
-0.607,
+0.606,
 0.367
 ],
 [
 0.37,
-0.605,
+0.604,
 0.386
 ],
 [
 0.38,
 0.601,
-0.405
+0.404
 ],
 [
 0.39,
@@ -2439,7 +2439,7 @@
 ],
 [
 0.4,
-0.592,
+0.591,
 0.44
 ],
 [
@@ -2494,33 +2494,33 @@
 ],
 [
 0.51,
-0.576,
+0.575,
 0.547
 ],
 [
 0.52,
-0.577,
-0.55
+0.576,
+0.549
 ],
 [
 0.53,
-0.575,
-0.551
+0.574,
+0.55
 ],
 [
 0.54,
-0.575,
+0.574,
 0.55
 ],
 [
 0.55,
-0.575,
+0.574,
 0.549
 ],
 [
 0.56,
 0.572,
-0.548
+0.547
 ],
 [
 0.57,
@@ -2534,23 +2534,23 @@
 ],
 [
 0.59,
-0.565,
+0.564,
 0.539
 ],
 [
 0.6,
-0.565,
+0.564,
 0.535
 ],
 [
 0.61,
-0.563,
-0.532
+0.562,
+0.531
 ],
 [
 0.62,
-0.559,
-0.528
+0.558,
+0.527
 ],
 [
 0.63,
@@ -2559,12 +2559,12 @@
 ],
 [
 0.64,
-0.545,
+0.544,
 0.519
 ],
 [
 0.65,
-0.544,
+0.543,
 0.513
 ],
 [
@@ -2584,23 +2584,23 @@
 ],
 [
 0.69,
-0.534,
+0.533,
 0.483
 ],
 [
 0.7,
-0.533,
+0.532,
 0.472
 ],
 [
 0.71,
-0.529,
+0.528,
 0.461
 ],
 [
 0.72,
-0.529,
-0.449
+0.528,
+0.448
 ],
 [
 0.73,
@@ -2609,28 +2609,28 @@
 ],
 [
 0.74,
-0.521,
+0.52,
 0.421
 ],
 [
 0.75,
-0.519,
+0.518,
 0.406
 ],
 [
 0.76,
-0.518,
+0.517,
 0.391
 ],
 [
 0.77,
-0.517,
+0.516,
 0.376
 ],
 [
 0.78,
 0.512,
-0.362
+0.361
 ],
 [
 0.79,
@@ -2644,7 +2644,7 @@
 ],
 [
 0.81,
-0.502,
+0.501,
 0.32
 ],
 [
@@ -2664,7 +2664,7 @@
 ],
 [
 0.85,
-0.471,
+0.47,
 0.267
 ],
 [
@@ -2674,13 +2674,13 @@
 ],
 [
 0.87,
-0.446,
+0.445,
 0.246
 ],
 [
 0.88,
 0.442,
-0.238
+0.239
 ],
 [
 0.89,
@@ -2689,18 +2689,18 @@
 ],
 [
 0.9,
-0.432,
+0.431,
 0.228
 ],
 [
 0.91,
-0.429,
+0.428,
 0.224
 ],
 [
 0.92,
 0.424,
-0.22
+0.221
 ],
 [
 0.93,
@@ -2709,7 +2709,7 @@
 ],
 [
 0.94,
-0.416,
+0.415,
 0.214
 ],
 [
@@ -2719,7 +2719,7 @@
 ],
 [
 0.96,
-0.394,
+0.393,
 0.207
 ],
 [
@@ -2752,7 +2752,7 @@
 [
 0.02,
 1.07,
-0.472
+0.473
 ],
 [
 0.03,
@@ -2817,7 +2817,7 @@
 [
 0.15,
 0.764,
-0.391
+0.39
 ],
 [
 0.16,
@@ -2847,7 +2847,7 @@
 [
 0.21,
 0.725,
-0.467
+0.466
 ],
 [
 0.22,
@@ -3052,12 +3052,12 @@
 [
 0.62,
 0.628,
-0.632
+0.631
 ],
 [
 0.63,
 0.627,
-0.635
+0.634
 ],
 [
 0.64,
@@ -3077,7 +3077,7 @@
 [
 0.67,
 0.623,
-0.644
+0.643
 ],
 [
 0.68,
@@ -3117,7 +3117,7 @@
 [
 0.75,
 0.618,
-0.638
+0.637
 ],
 [
 0.76,
@@ -3192,7 +3192,7 @@
 [
 0.9,
 0.573,
-0.284
+0.283
 ],
 [
 0.91,
@@ -3212,7 +3212,7 @@
 [
 0.94,
 0.552,
-0.249
+0.248
 ],
 [
 0.95,
@@ -9678,8 +9678,8 @@
 "traffic": [
 {
 "insightTrafficSourceType": "SHORTS",
-"views": 1515,
-"averageViewPercentage": 60.77
+"views": 1511,
+"averageViewPercentage": 60.699999999999996
 },
 {
 "insightTrafficSourceType": "YT_CHANNEL",
@@ -9688,8 +9688,8 @@
 },
 {
 "insightTrafficSourceType": "YT_SEARCH",
-"views": 53,
-"averageViewPercentage": 55.92
+"views": 54,
+"averageViewPercentage": 57.440000000000005
 },
 {
 "insightTrafficSourceType": "SUBSCRIBER",
@@ -9703,7 +9703,7 @@
 },
 {
 "insightTrafficSourceType": "NOTIFICATION",
-"views": 2,
+"views": 3,
 "averageViewPercentage": 6.17
 },
 {
@@ -9759,6 +9759,10 @@
 "views": 1
 },
 {
+"insightTrafficSourceDetail": "girls vs boys bike stunt",
+"views": 1
+},
+{
 "insightTrafficSourceDetail": "glue under microscope 400x",
 "views": 1
 },
@@ -9773,17 +9777,13 @@
 {
 "insightTrafficSourceDetail": "king deleted scene",
 "views": 1
-},
-{
-"insightTrafficSourceDetail": "kitchen appliance",
-"views": 1
 }
 ],
 "subscribed": [
 {
 "subscribedStatus": "UNSUBSCRIBED",
-"views": 1623,
-"averageViewPercentage": 60.24
+"views": 1621,
+"averageViewPercentage": 60.209999999999994
 },
 {
 "subscribedStatus": "SUBSCRIBED",
@@ -10274,28 +10274,28 @@
 "traffic": [
 {
 "insightTrafficSourceType": "SHORTS",
-"views": 77597,
-"averageViewPercentage": 66.22
+"views": 77373,
+"averageViewPercentage": 66.04
 },
 {
 "insightTrafficSourceType": "YT_SEARCH",
-"views": 4125,
-"averageViewPercentage": 64.78
+"views": 4283,
+"averageViewPercentage": 68.6
 },
 {
 "insightTrafficSourceType": "YT_OTHER_PAGE",
-"views": 274,
-"averageViewPercentage": 62.27
-},
-{
-"insightTrafficSourceType": "SUBSCRIBER",
-"views": 147,
-"averageViewPercentage": 56.81
+"views": 277,
+"averageViewPercentage": 62.36000000000001
 },
 {
 "insightTrafficSourceType": "YT_CHANNEL",
-"views": 145,
-"averageViewPercentage": 25.66
+"views": 151,
+"averageViewPercentage": 27.33
+},
+{
+"insightTrafficSourceType": "SUBSCRIBER",
+"views": 144,
+"averageViewPercentage": 56.92
 },
 {
 "insightTrafficSourceType": "EXT_URL",
@@ -10303,14 +10303,14 @@
 "averageViewPercentage": 30.680000000000003
 },
 {
-"insightTrafficSourceType": "NO_LINK_OTHER",
-"views": 9,
-"averageViewPercentage": 23.86
+"insightTrafficSourceType": "NOTIFICATION",
+"views": 13,
+"averageViewPercentage": 4.93
 },
 {
-"insightTrafficSourceType": "NOTIFICATION",
-"views": 9,
-"averageViewPercentage": 5.25
+"insightTrafficSourceType": "NO_LINK_OTHER",
+"views": 8,
+"averageViewPercentage": 23.86
 },
 {
 "insightTrafficSourceType": "PLAYLIST",
@@ -10319,8 +10319,8 @@
 },
 {
 "insightTrafficSourceType": "SOUND_PAGE",
-"views": 4,
-"averageViewPercentage": 57.13
+"views": 6,
+"averageViewPercentage": 81.5
 },
 {
 "insightTrafficSourceType": "RELATED_VIDEO",
@@ -10331,7 +10331,7 @@
 "search_terms": [
 {
 "insightTrafficSourceDetail": "shorts",
-"views": 26
+"views": 28
 },
 {
 "insightTrafficSourceDetail": "aayu and pihu show",
@@ -10393,7 +10393,7 @@
 "subscribed": [
 {
 "subscribedStatus": "UNSUBSCRIBED",
-"views": 82305,
+"views": 82250,
 "averageViewPercentage": 66.07
 },
 {
@@ -15377,5 +15377,5 @@
 ]
 }
 },
-"updated_at": "2026-12-31T01:06:41+00:00"
+"updated_at": "2026-12-31T07:28:24+00:00"
 }
