@@ -145,32 +145,32 @@
 "traffic": [
 {
 "insightTrafficSourceType": "SHORTS",
-"views": 123411,
-"estimatedMinutesWatched": 122892
+"views": 123294,
+"estimatedMinutesWatched": 122789
 },
 {
 "insightTrafficSourceType": "YT_SEARCH",
-"views": 6144,
-"estimatedMinutesWatched": 5980
+"views": 6224,
+"estimatedMinutesWatched": 6056
 },
 {
 "insightTrafficSourceType": "YT_CHANNEL",
-"views": 961,
+"views": 964,
 "estimatedMinutesWatched": 413
 },
 {
 "insightTrafficSourceType": "YT_OTHER_PAGE",
-"views": 407,
-"estimatedMinutesWatched": 330
+"views": 404,
+"estimatedMinutesWatched": 325
 },
 {
 "insightTrafficSourceType": "SUBSCRIBER",
-"views": 261,
-"estimatedMinutesWatched": 211
+"views": 266,
+"estimatedMinutesWatched": 219
 },
 {
 "insightTrafficSourceType": "NOTIFICATION",
-"views": 52,
+"views": 55,
 "estimatedMinutesWatched": 7
 },
 {
@@ -180,13 +180,13 @@
 },
 {
 "insightTrafficSourceType": "NO_LINK_OTHER",
-"views": 17,
+"views": 16,
 "estimatedMinutesWatched": 7
 },
 {
 "insightTrafficSourceType": "SOUND_PAGE",
-"views": 10,
-"estimatedMinutesWatched": 10
+"views": 13,
+"estimatedMinutesWatched": 14
 },
 {
 "insightTrafficSourceType": "PLAYLIST",
@@ -207,11 +207,11 @@
 "search_terms": [
 {
 "insightTrafficSourceDetail": "shorts",
-"views": 50
+"views": 53
 },
 {
 "insightTrafficSourceDetail": "aayu and pihu show",
-"views": 23
+"views": 22
 },
 {
 "insightTrafficSourceDetail": "funny video",
@@ -247,6 +247,10 @@
 },
 {
 "insightTrafficSourceDetail": "surgery video",
+"views": 8
+},
+{
+"insightTrafficSourceDetail": "taarak mehta ka ooltah chashmah yesterday episode",
 "views": 8
 },
 {
@@ -299,10 +303,6 @@
 },
 {
 "insightTrafficSourceDetail": "drawing",
-"views": 5
-},
-{
-"insightTrafficSourceDetail": "factoholic",
 "views": 5
 }
 ],
@@ -433,25 +433,25 @@
 "devices": [
 {
 "deviceType": "DESKTOP",
-"views": 2146
+"views": 2145
 },
 {
 "deviceType": "TV",
-"views": 40061
+"views": 40046
 },
 {
 "deviceType": "MOBILE",
-"views": 85753
+"views": 85741
 },
 {
 "deviceType": "TABLET",
-"views": 2997
+"views": 2998
 }
 ],
 "subscribed": [
 {
 "subscribedStatus": "UNSUBSCRIBED",
-"views": 130908,
+"views": 130881,
 "averageViewPercentage": 65.16
 },
 {
@@ -2275,11 +2275,11 @@
 [
 0.02,
 1.066,
-0.368
+0.369
 ],
 [
 0.03,
-1.051,
+1.05,
 0.314
 ],
 [
@@ -2305,7 +2305,7 @@
 [
 0.08,
 0.898,
-0.247
+0.248
 ],
 [
 0.09,
@@ -2315,12 +2315,12 @@
 [
 0.1,
 0.832,
-0.241
+0.242
 ],
 [
 0.11,
 0.814,
-0.239
+0.24
 ],
 [
 0.12,
@@ -2329,8 +2329,8 @@
 ],
 [
 0.13,
-0.77,
-0.236
+0.771,
+0.237
 ],
 [
 0.14,
@@ -2339,13 +2339,13 @@
 ],
 [
 0.15,
-0.67,
-0.237
+0.671,
+0.238
 ],
 [
 0.16,
-0.651,
-0.24
+0.652,
+0.241
 ],
 [
 0.17,
@@ -2359,192 +2359,192 @@
 ],
 [
 0.19,
-0.625,
+0.626,
 0.259
 ],
 [
 0.2,
-0.618,
-0.267
+0.619,
+0.268
 ],
 [
 0.21,
-0.615,
-0.278
+0.616,
+0.279
 ],
 [
 0.22,
-0.61,
-0.29
+0.611,
+0.291
 ],
 [
 0.23,
-0.602,
-0.303
+0.603,
+0.304
 ],
 [
 0.24,
-0.595,
+0.596,
 0.316
 ],
 [
 0.25,
-0.594,
-0.328
+0.595,
+0.329
 ],
 [
 0.26,
-0.59,
-0.34
+0.591,
+0.341
 ],
 [
 0.27,
-0.586,
+0.587,
 0.352
 ],
 [
 0.28,
-0.582,
+0.583,
 0.364
 ],
 [
 0.29,
-0.58,
+0.581,
 0.375
 ],
 [
 0.3,
-0.575,
-0.388
+0.576,
+0.387
 ],
 [
 0.31,
 0.571,
-0.401
+0.4
 ],
 [
 0.32,
-0.561,
+0.562,
 0.414
 ],
 [
 0.33,
-0.558,
+0.559,
 0.427
 ],
 [
 0.34,
-0.551,
-0.439
+0.552,
+0.438
 ],
 [
 0.35,
-0.543,
-0.45
+0.544,
+0.449
 ],
 [
 0.36,
-0.538,
-0.46
+0.539,
+0.459
 ],
 [
 0.37,
-0.535,
-0.47
+0.536,
+0.468
 ],
 [
 0.38,
 0.535,
-0.48
+0.478
 ],
 [
 0.39,
 0.534,
-0.49
+0.489
 ],
 [
 0.4,
-0.533,
-0.501
+0.534,
+0.499
 ],
 [
 0.41,
 0.531,
-0.513
+0.511
 ],
 [
 0.42,
 0.53,
-0.525
+0.523
 ],
 [
 0.43,
 0.527,
-0.538
+0.536
 ],
 [
 0.44,
 0.526,
-0.551
+0.549
 ],
 [
 0.45,
 0.521,
-0.564
+0.562
 ],
 [
 0.46,
 0.519,
-0.576
+0.574
 ],
 [
 0.47,
 0.517,
-0.587
+0.586
 ],
 [
 0.48,
-0.514,
-0.596
+0.515,
+0.595
 ],
 [
 0.49,
-0.514,
-0.604
+0.515,
+0.603
 ],
 [
 0.5,
-0.514,
-0.611
+0.515,
+0.61
 ],
 [
 0.51,
 0.513,
-0.616
+0.615
 ],
 [
 0.52,
 0.508,
-0.62
+0.619
 ],
 [
 0.53,
-0.505,
-0.623
+0.506,
+0.622
 ],
 [
 0.54,
-0.505,
+0.506,
 0.625
 ],
 [
 0.55,
-0.504,
+0.505,
 0.627
 ],
 [
 0.56,
-0.504,
+0.505,
 0.628
 ],
 [
@@ -2589,7 +2589,7 @@
 ],
 [
 0.65,
-0.49,
+0.491,
 0.61
 ],
 [
@@ -2599,22 +2599,22 @@
 ],
 [
 0.67,
-0.489,
+0.49,
 0.605
 ],
 [
 0.68,
-0.489,
+0.49,
 0.603
 ],
 [
 0.69,
-0.489,
+0.49,
 0.603
 ],
 [
 0.7,
-0.487,
+0.488,
 0.603
 ],
 [
@@ -2639,7 +2639,7 @@
 ],
 [
 0.75,
-0.472,
+0.473,
 0.609
 ],
 [
@@ -2649,27 +2649,27 @@
 ],
 [
 0.77,
-0.468,
+0.469,
 0.601
 ],
 [
 0.78,
-0.468,
+0.469,
 0.592
 ],
 [
 0.79,
-0.467,
+0.468,
 0.578
 ],
 [
 0.8,
-0.465,
+0.466,
 0.559
 ],
 [
 0.81,
-0.464,
+0.465,
 0.536
 ],
 [
@@ -2734,7 +2734,7 @@
 ],
 [
 0.94,
-0.424,
+0.425,
 0.253
 ],
 [
@@ -2786,7 +2786,7 @@
 ],
 [
 0.04,
-1.092,
+1.093,
 0.499
 ],
 [
@@ -2797,7 +2797,7 @@
 [
 0.06,
 1.078,
-0.464
+0.463
 ],
 [
 0.07,
@@ -2821,12 +2821,12 @@
 ],
 [
 0.11,
-0.996,
+0.995,
 0.424
 ],
 [
 0.12,
-0.923,
+0.922,
 0.419
 ],
 [
@@ -2871,12 +2871,12 @@
 ],
 [
 0.21,
-0.792,
+0.791,
 0.42
 ],
 [
 0.22,
-0.788,
+0.787,
 0.428
 ],
 [
@@ -2891,17 +2891,17 @@
 ],
 [
 0.25,
-0.764,
+0.763,
 0.456
 ],
 [
 0.26,
-0.76,
+0.759,
 0.466
 ],
 [
 0.27,
-0.753,
+0.752,
 0.476
 ],
 [
@@ -2926,7 +2926,7 @@
 ],
 [
 0.32,
-0.735,
+0.734,
 0.534
 ],
 [
@@ -2946,7 +2946,7 @@
 ],
 [
 0.36,
-0.72,
+0.719,
 0.587
 ],
 [
@@ -2966,7 +2966,7 @@
 ],
 [
 0.4,
-0.71,
+0.709,
 0.633
 ],
 [
@@ -2976,7 +2976,7 @@
 ],
 [
 0.42,
-0.705,
+0.704,
 0.652
 ],
 [
@@ -3021,7 +3021,7 @@
 ],
 [
 0.51,
-0.695,
+0.694,
 0.722
 ],
 [
@@ -3121,7 +3121,7 @@
 ],
 [
 0.71,
-0.674,
+0.673,
 0.695
 ],
 [
@@ -3131,7 +3131,7 @@
 ],
 [
 0.73,
-0.673,
+0.672,
 0.669
 ],
 [
@@ -3166,17 +3166,17 @@
 ],
 [
 0.8,
-0.659,
+0.658,
 0.485
 ],
 [
 0.81,
-0.658,
+0.657,
 0.455
 ],
 [
 0.82,
-0.656,
+0.655,
 0.427
 ],
 [
@@ -3232,7 +3232,7 @@
 [
 0.93,
 0.514,
-0.347
+0.348
 ],
 [
 0.94,
@@ -3251,7 +3251,7 @@
 ],
 [
 0.97,
-0.349,
+0.348,
 0.402
 ],
 [
@@ -3266,7 +3266,7 @@
 ],
 [
 1,
-0.138,
+0.139,
 0.464
 ]
 ],
@@ -3846,7 +3846,7 @@
 [
 0.15,
 0.762,
-0.389
+0.388
 ],
 [
 0.16,
@@ -3856,7 +3856,7 @@
 [
 0.17,
 0.746,
-0.411
+0.41
 ],
 [
 0.18,
@@ -3950,7 +3950,7 @@
 ],
 [
 0.36,
-0.683,
+0.682,
 0.59
 ],
 [
@@ -4015,8 +4015,8 @@
 ],
 [
 0.49,
-0.643,
-0.61
+0.642,
+0.609
 ],
 [
 0.5,
@@ -4070,7 +4070,7 @@
 ],
 [
 0.6,
-0.628,
+0.627,
 0.626
 ],
 [
@@ -4105,7 +4105,7 @@
 ],
 [
 0.67,
-0.622,
+0.621,
 0.643
 ],
 [
@@ -4145,7 +4145,7 @@
 ],
 [
 0.75,
-0.617,
+0.616,
 0.637
 ],
 [
@@ -4210,7 +4210,7 @@
 ],
 [
 0.88,
-0.594,
+0.593,
 0.329
 ],
 [
@@ -7794,6 +7794,7 @@
 "traffic": [],
 "search_terms": [],
 "subscribed": [],
+"countries": [],
 "age_gender": [],
 "daily": [
 {
@@ -9276,10 +9277,6 @@
 "views": 3
 },
 {
-"insightTrafficSourceDetail": "boys shorts",
-"views": 2
-},
-{
 "insightTrafficSourceDetail": "cigarette house",
 "views": 2
 },
@@ -9305,6 +9302,10 @@
 },
 {
 "insightTrafficSourceDetail": "japanese omelette recipe",
+"views": 2
+},
+{
+"insightTrafficSourceDetail": "jin ki shadi unki shadi drama episode 1",
 "views": 2
 }
 ],
@@ -9827,18 +9828,18 @@
 "traffic": [
 {
 "insightTrafficSourceType": "SHORTS",
-"views": 2396,
-"averageViewPercentage": 54.52
+"views": 2389,
+"averageViewPercentage": 54.510000000000005
 },
 {
 "insightTrafficSourceType": "YT_CHANNEL",
-"views": 67,
+"views": 68,
 "averageViewPercentage": 81.54
 },
 {
 "insightTrafficSourceType": "YT_SEARCH",
-"views": 60,
-"averageViewPercentage": 55.88999999999999
+"views": 62,
+"averageViewPercentage": 56.89999999999999
 },
 {
 "insightTrafficSourceType": "YT_OTHER_PAGE",
@@ -9854,6 +9855,11 @@
 "insightTrafficSourceType": "NO_LINK_OTHER",
 "views": 3,
 "averageViewPercentage": 31.04
+},
+{
+"insightTrafficSourceType": "SOUND_PAGE",
+"views": 1,
+"averageViewPercentage": 97.68
 }
 ],
 "search_terms": [
@@ -9906,23 +9912,23 @@
 "views": 1
 },
 {
+"insightTrafficSourceDetail": "harshu harshu harshu harshu",
+"views": 1
+},
+{
 "insightTrafficSourceDetail": "horror cartoon",
 "views": 1
 },
 {
 "insightTrafficSourceDetail": "mysterio",
 "views": 1
-},
-{
-"insightTrafficSourceDetail": "nusrat fateh ali khan",
-"views": 1
 }
 ],
 "subscribed": [
 {
 "subscribedStatus": "UNSUBSCRIBED",
-"views": 2494,
-"averageViewPercentage": 53.92
+"views": 2491,
+"averageViewPercentage": 53.959999999999994
 },
 {
 "subscribedStatus": "SUBSCRIBED",
@@ -10413,13 +10419,13 @@
 "traffic": [
 {
 "insightTrafficSourceType": "SHORTS",
-"views": 14189,
-"averageViewPercentage": 71.08
+"views": 14159,
+"averageViewPercentage": 71.07
 },
 {
 "insightTrafficSourceType": "YT_SEARCH",
-"views": 437,
-"averageViewPercentage": 66.4
+"views": 464,
+"averageViewPercentage": 66.63
 },
 {
 "insightTrafficSourceType": "YT_CHANNEL",
@@ -10433,12 +10439,12 @@
 },
 {
 "insightTrafficSourceType": "YT_OTHER_PAGE",
-"views": 30,
-"averageViewPercentage": 48.16
+"views": 29,
+"averageViewPercentage": 45.44
 },
 {
 "insightTrafficSourceType": "NOTIFICATION",
-"views": 16,
+"views": 18,
 "averageViewPercentage": 29.830000000000002
 },
 {
@@ -10479,6 +10485,10 @@
 "views": 4
 },
 {
+"insightTrafficSourceDetail": "madrachod gali",
+"views": 4
+},
+{
 "insightTrafficSourceDetail": "pakistan",
 "views": 4
 },
@@ -10503,27 +10513,23 @@
 "views": 3
 },
 {
+"insightTrafficSourceDetail": "aayu and pihu show",
+"views": 2
+},
+{
 "insightTrafficSourceDetail": "aayu and pihu show ha ha",
 "views": 2
 },
 {
 "insightTrafficSourceDetail": "aayu and pihu show new video",
 "views": 2
-},
-{
-"insightTrafficSourceDetail": "amla cubes",
-"views": 2
-},
-{
-"insightTrafficSourceDetail": "chhota bheem",
-"views": 2
 }
 ],
 "subscribed": [
 {
 "subscribedStatus": "UNSUBSCRIBED",
-"views": 14748,
-"averageViewPercentage": 70.77
+"views": 14746,
+"averageViewPercentage": 70.75
 },
 {
 "subscribedStatus": "SUBSCRIBED",
@@ -11634,32 +11640,32 @@
 "traffic": [
 {
 "insightTrafficSourceType": "SHORTS",
-"views": 85505,
-"averageViewPercentage": 65.8
+"views": 85425,
+"averageViewPercentage": 65.79
 },
 {
 "insightTrafficSourceType": "YT_SEARCH",
-"views": 4914,
+"views": 4965,
 "averageViewPercentage": 68.21
 },
 {
 "insightTrafficSourceType": "YT_OTHER_PAGE",
-"views": 304,
-"averageViewPercentage": 62.34
+"views": 302,
+"averageViewPercentage": 62.36000000000001
 },
 {
 "insightTrafficSourceType": "YT_CHANNEL",
-"views": 178,
+"views": 179,
 "averageViewPercentage": 31.180000000000003
 },
 {
 "insightTrafficSourceType": "SUBSCRIBER",
-"views": 155,
-"averageViewPercentage": 57.3
+"views": 160,
+"averageViewPercentage": 57.879999999999995
 },
 {
 "insightTrafficSourceType": "NOTIFICATION",
-"views": 20,
+"views": 21,
 "averageViewPercentage": 4.93
 },
 {
@@ -11673,14 +11679,14 @@
 "averageViewPercentage": 24.08
 },
 {
+"insightTrafficSourceType": "SOUND_PAGE",
+"views": 8,
+"averageViewPercentage": 73.16
+},
+{
 "insightTrafficSourceType": "PLAYLIST",
 "views": 6,
 "averageViewPercentage": 52.45000000000001
-},
-{
-"insightTrafficSourceType": "SOUND_PAGE",
-"views": 6,
-"averageViewPercentage": 81.5
 },
 {
 "insightTrafficSourceType": "RELATED_VIDEO",
@@ -11691,11 +11697,11 @@
 "search_terms": [
 {
 "insightTrafficSourceDetail": "shorts",
-"views": 31
+"views": 34
 },
 {
 "insightTrafficSourceDetail": "aayu and pihu show",
-"views": 19
+"views": 18
 },
 {
 "insightTrafficSourceDetail": "sachi kahani",
@@ -11726,6 +11732,10 @@
 "views": 8
 },
 {
+"insightTrafficSourceDetail": "taarak mehta ka ooltah chashmah yesterday episode",
+"views": 8
+},
+{
 "insightTrafficSourceDetail": "beach buggy racing",
 "views": 6
 },
@@ -11738,22 +11748,18 @@
 "views": 6
 },
 {
-"insightTrafficSourceDetail": "kawaii sticker book",
-"views": 6
-},
-{
 "insightTrafficSourceDetail": "sourabh joshi blog",
 "views": 6
 },
 {
-"insightTrafficSourceDetail": "anant rastogi",
+"insightTrafficSourceDetail": "ghumi ghumi karne ka man kar raha hai",
 "views": 5
 }
 ],
 "subscribed": [
 {
 "subscribedStatus": "UNSUBSCRIBED",
-"views": 91080,
+"views": 91058,
 "averageViewPercentage": 65.83
 },
 {
@@ -12283,7 +12289,7 @@
 },
 {
 "insightTrafficSourceType": "YT_CHANNEL",
-"views": 107,
+"views": 108,
 "averageViewPercentage": 40.84
 },
 {
@@ -12313,7 +12319,7 @@
 },
 {
 "insightTrafficSourceType": "NO_LINK_OTHER",
-"views": 1,
+"views": 0,
 "averageViewPercentage": 0
 }
 ],
@@ -16175,5 +16181,5 @@
 ]
 }
 },
-"updated_at": "2027-01-01T02:10:22+00:00"
+"updated_at": "2027-01-01T08:27:37+00:00"
 }
