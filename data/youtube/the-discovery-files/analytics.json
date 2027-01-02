@@ -1,14 +1,14 @@
 {
-"updated": "2027-01-01",
+"updated": "2027-01-02",
 "videos": [
 {
 "video": "hm_E4UfypsU",
-"views": 99551,
-"engagedViews": 67458,
-"estimatedMinutesWatched": 110360,
+"views": 99529,
+"engagedViews": 67452,
+"estimatedMinutesWatched": 110339,
 "averageViewDuration": 83,
-"averageViewPercentage": 65.54,
-"subscribersGained": 127,
+"averageViewPercentage": 65.53,
+"subscribersGained": 128,
 "shares": 31
 },
 {
@@ -23,21 +23,21 @@
 },
 {
 "video": "PVC9aH6uoGY",
-"views": 19533,
-"engagedViews": 13123,
-"estimatedMinutesWatched": 15035,
+"views": 19531,
+"engagedViews": 13124,
+"estimatedMinutesWatched": 15034,
 "averageViewDuration": 57,
-"averageViewPercentage": 69.82,
+"averageViewPercentage": 69.81,
 "subscribersGained": 45,
 "shares": 10
 },
 {
 "video": "bHn9tLTF0Yg",
-"views": 6646,
-"engagedViews": 4597,
-"estimatedMinutesWatched": 5561,
+"views": 6643,
+"engagedViews": 4598,
+"estimatedMinutesWatched": 5562,
 "averageViewDuration": 65,
-"averageViewPercentage": 66.31,
+"averageViewPercentage": 66.32,
 "subscribersGained": 23,
 "shares": 3
 },
@@ -471,15 +471,6 @@
 }
 ],
 "daily": [
-{
-"day": "2026-10-03",
-"views": 0,
-"engagedViews": 0,
-"estimatedMinutesWatched": 0,
-"averageViewPercentage": 0,
-"subscribersGained": 0,
-"subscribersLost": 0
-},
 {
 "day": "2026-10-04",
 "views": 0,
@@ -1250,7 +1241,7 @@
 "views": 32446,
 "engagedViews": 21936,
 "estimatedMinutesWatched": 31329,
-"averageViewPercentage": 63.68000000000001,
+"averageViewPercentage": 63.66,
 "subscribersGained": 57,
 "subscribersLost": 9
 },
@@ -8319,13 +8310,6 @@
 "age_gender": [],
 "daily": [
 {
-"day": "2026-11-02",
-"views": 0,
-"engagedViews": 0,
-"averageViewPercentage": 0,
-"subscribersGained": 0
-},
-{
 "day": "2026-11-03",
 "views": 0,
 "engagedViews": 0,
@@ -8767,13 +8751,6 @@
 "countries": [],
 "age_gender": [],
 "daily": [
-{
-"day": "2026-11-02",
-"views": 0,
-"engagedViews": 0,
-"averageViewPercentage": 0,
-"subscribersGained": 0
-},
 {
 "day": "2026-11-03",
 "views": 0,
@@ -9365,13 +9342,6 @@
 }
 ],
 "daily": [
-{
-"day": "2026-11-02",
-"views": 0,
-"engagedViews": 0,
-"averageViewPercentage": 0,
-"subscribersGained": 0
-},
 {
 "day": "2026-11-03",
 "views": 0,
@@ -10002,13 +9972,6 @@
 ],
 "daily": [
 {
-"day": "2026-11-02",
-"views": 0,
-"engagedViews": 0,
-"averageViewPercentage": 0,
-"subscribersGained": 0
-},
-{
 "day": "2026-11-03",
 "views": 0,
 "engagedViews": 0,
@@ -10625,13 +10588,6 @@
 ],
 "daily": [
 {
-"day": "2026-11-02",
-"views": 0,
-"engagedViews": 0,
-"averageViewPercentage": 0,
-"subscribersGained": 0
-},
-{
 "day": "2026-11-03",
 "views": 0,
 "engagedViews": 0,
@@ -11018,9 +10974,9 @@
 },
 {
 "day": "2026-12-28",
-"views": 1510,
-"engagedViews": 1000,
-"averageViewPercentage": 48.12,
+"views": 1507,
+"engagedViews": 1001,
+"averageViewPercentage": 48.19,
 "subscribersGained": 5
 },
 {
@@ -11257,13 +11213,6 @@
 ],
 "daily": [
 {
-"day": "2026-11-02",
-"views": 0,
-"engagedViews": 0,
-"averageViewPercentage": 0,
-"subscribersGained": 0
-},
-{
 "day": "2026-11-03",
 "views": 0,
 "engagedViews": 0,
@@ -11650,9 +11599,9 @@
 },
 {
 "day": "2026-12-28",
-"views": 7201,
-"engagedViews": 4996,
-"averageViewPercentage": 70.81,
+"views": 7199,
+"engagedViews": 4997,
+"averageViewPercentage": 70.78,
 "subscribersGained": 20
 },
 {
@@ -11776,18 +11725,6 @@
 "views": 1
 }
 ],
-"subscribed": [
-{
-"subscribedStatus": "UNSUBSCRIBED",
-"views": 1711,
-"averageViewPercentage": 61.09
-},
-{
-"subscribedStatus": "SUBSCRIBED",
-"views": 36,
-"averageViewPercentage": 81.89
-}
-],
 "countries": [
 {
 "country": "PK",
@@ -11859,13 +11796,6 @@
 }
 ],
 "daily": [
-{
-"day": "2026-11-02",
-"views": 0,
-"engagedViews": 0,
-"averageViewPercentage": 0,
-"subscribersGained": 0
-},
 {
 "day": "2026-11-03",
 "views": 0,
@@ -12386,12 +12316,12 @@
 "views": 6
 },
 {
-"insightTrafficSourceDetail": "sourabh joshi blog",
+"insightTrafficSourceDetail": "kawaii sticker book",
 "views": 6
 },
 {
-"insightTrafficSourceDetail": "ghumi ghumi karne ka man kar raha hai",
-"views": 5
+"insightTrafficSourceDetail": "sourabh joshi blog",
+"views": 6
 }
 ],
 "subscribed": [
@@ -12510,13 +12440,6 @@
 }
 ],
 "daily": [
-{
-"day": "2026-11-02",
-"views": 0,
-"engagedViews": 0,
-"averageViewPercentage": 0,
-"subscribersGained": 0
-},
 {
 "day": "2026-11-03",
 "views": 0,
@@ -12904,10 +12827,10 @@
 },
 {
 "day": "2026-12-28",
-"views": 23290,
-"engagedViews": 15668,
-"averageViewPercentage": 62.94,
-"subscribersGained": 26
+"views": 23268,
+"engagedViews": 15662,
+"averageViewPercentage": 62.93,
+"subscribersGained": 27
 },
 {
 "day": "2026-12-29",
@@ -13049,13 +12972,6 @@
 }
 ],
 "daily": [
-{
-"day": "2026-11-02",
-"views": 0,
-"engagedViews": 0,
-"averageViewPercentage": 0,
-"subscribersGained": 0
-},
 {
 "day": "2026-11-03",
 "views": 0,
@@ -13648,13 +13564,6 @@
 ],
 "daily": [
 {
-"day": "2026-11-02",
-"views": 0,
-"engagedViews": 0,
-"averageViewPercentage": 0,
-"subscribersGained": 0
-},
-{
 "day": "2026-11-03",
 "views": 0,
 "engagedViews": 0,
@@ -14161,13 +14070,6 @@
 }
 ],
 "daily": [
-{
-"day": "2026-11-02",
-"views": 0,
-"engagedViews": 0,
-"averageViewPercentage": 0,
-"subscribersGained": 0
-},
 {
 "day": "2026-11-03",
 "views": 0,
@@ -14736,13 +14638,6 @@
 ],
 "daily": [
 {
-"day": "2026-11-02",
-"views": 0,
-"engagedViews": 0,
-"averageViewPercentage": 0,
-"subscribersGained": 0
-},
-{
 "day": "2026-11-03",
 "views": 0,
 "engagedViews": 0,
@@ -15307,13 +15202,6 @@
 }
 ],
 "daily": [
-{
-"day": "2026-11-02",
-"views": 0,
-"engagedViews": 0,
-"averageViewPercentage": 0,
-"subscribersGained": 0
-},
 {
 "day": "2026-11-03",
 "views": 0,
@@ -15884,13 +15772,6 @@
 ],
 "daily": [
 {
-"day": "2026-11-02",
-"views": 0,
-"engagedViews": 0,
-"averageViewPercentage": 0,
-"subscribersGained": 0
-},
-{
 "day": "2026-11-03",
 "views": 0,
 "engagedViews": 0,
@@ -16460,13 +16341,6 @@
 ],
 "daily": [
 {
-"day": "2026-11-02",
-"views": 0,
-"engagedViews": 0,
-"averageViewPercentage": 0,
-"subscribersGained": 0
-},
-{
 "day": "2026-11-03",
 "views": 0,
 "engagedViews": 0,
@@ -16875,5 +16749,5 @@
 ]
 }
 },
-"updated_at": "2027-01-01T20:46:35+00:00"
+"updated_at": "2027-01-02T03:05:04+00:00"
 }
